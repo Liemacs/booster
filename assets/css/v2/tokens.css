@@ -1,0 +1,126 @@
+/* =============================================================================
+ * FOXCO Bloggers — VARIANTA 2 · design tokens
+ *
+ * Set complet și INDEPENDENT de varianta 1. Nu importă nimic din `assets/css/`
+ * și nimic din el nu ajunge acolo: cele două variante sunt propuneri paralele,
+ * iar un token comun ar face ca o ajustare cerută pe una să miște tăcut și
+ * cealaltă în ședința de prezentare.
+ *
+ * Culorile sunt aceleași — brandbook §05, cinci valori aprobate. Tot restul
+ * diferă, și diferă deliberat:
+ *
+ *   Varianta 1 împrumută structura Hey Roger Smith — radius 40 px, benzi crem
+ *   late, ritm de 144 px, carduri mari cu contur punctat.
+ *
+ *   Varianta 2 urmează macheta clientului, care se întâmplă să respecte
+ *   brandbook-ul FOXCO mai literal: radius 12–16 px (§07.03), alternanță
+ *   alb/închis fără crem dominant, badge-uri conturate, densitate de produs.
+ * ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+    /* ---------------------------------------------------------------------
+     * Culoare — brandbook §05, aprobate
+     * ------------------------------------------------------------------ */
+    --color-primary: #ff7f02;
+    --color-dark: #202020;
+    --color-cream: #fffcd9;
+    --color-white: #ffffff;
+    --color-black: #000000;
+
+    --brand-burgundy: #5c120d;
+    --brand-red-mid: #bb1c15;
+    --brand-red: #ff281c;
+
+    /* ---------------------------------------------------------------------
+     * Culoare — derivate pentru varianta 2
+     *
+     * Neutre RECI, spre gri, nu spre crem ca în varianta 1. Aici cremul nu mai
+     * este fundal de secțiune, ci accent rar; un gri cald lângă atâta alb ar
+     * arăta ca hârtie îngălbenită, nu ca o suprafață de produs.
+     * ------------------------------------------------------------------ */
+    --color-copy: #202020;
+    --color-muted: #6e6e73;        /* text secundar, 5,4:1 pe alb */
+
+    /*
+     * Accentul, ca TEXT pe suprafață deschisă. #FF7F02 pe alb este 2,53:1 și pică
+     * AA chiar și pentru text mare, al cărui prag este 3:1 — iar titlul în două
+     * tonuri din machetă pune un cuvânt portocaliu în fiecare titlu de secțiune,
+     * deci este text care trebuie citit, nu decor. Valoarea asta dă 3,61:1 pe alb.
+     *
+     * Exclusiv pentru text pe fond deschis. Pe fond închis rămâne #FF7F02
+     * (6,43:1), iar pe fill-uri rămâne tot #FF7F02 — acolo portocaliul este
+     * suprafață, nu literă. Abatere de la brandbook §05, de confirmat.
+     */
+    --color-accent-ink: #d96500;
+    --color-soft: #8a8a90;         /* etichete, unități */
+    --color-line: #e6e6e8;         /* hairline pe alb */
+    --color-surface: #f7f7f8;      /* panou neutru, rândul de logouri */
+    --color-copy-dim: #a1a1a6;     /* corp pe fundal închis, 6,1:1 */
+    --color-line-dark: rgba(255, 255, 255, 0.12);
+    --color-surface-dark: #2a2a2a; /* card pe fundal închis */
+
+    /* ---------------------------------------------------------------------
+     * Tipografie
+     *
+     * Poppins, ca în varianta 1 — instrucțiune de client. Diferă însă greutățile:
+     * varianta 1 nu are 700 nicăieri, varianta 2 îl folosește pe titluri, pentru
+     * că macheta cere titluri mai grele într-o pagină mai densă. Ierarhia de
+     * dimensiuni respectă caietul de sarcini §3.2 în ambele.
+     * ------------------------------------------------------------------ */
+    --font-sans: 'Poppins', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-emoji: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+
+    /* H1 de landing. §3.2 cere 40–48 px; se oprește la 44 pe desktop, pentru că
+       titlul din machetă are două rânduri lungi și la 48 al doilea rând iese
+       din coloana de 620 px pe care o lasă cardul de chat din dreapta. */
+    --text-h1: clamp(1.75rem, 1.05rem + 2.9vw, 2.75rem);
+    --text-h2: clamp(1.5rem, 1.1rem + 1.7vw, 2rem);   /* §3.2: 28–32 px */
+    --text-h3: clamp(1.125rem, 1rem + 0.5vw, 1.25rem);/* §3.2: 20–24 px */
+
+    /* ---------------------------------------------------------------------
+     * Layout
+     * ------------------------------------------------------------------ */
+    --container: 1280px;   /* sub plafonul de 1440 din §3.3 */
+    --gutter: clamp(1.25rem, 3.2vw, 2.5rem);
+
+    /* ---------------------------------------------------------------------
+     * Radius — brandbook §07.03, „12–16 px", respectat literal
+     *
+     * Aceasta este diferența structurală cea mai vizibilă față de varianta 1,
+     * care rulează scara Hey Roger Smith de 40/28/20. Aici nimic nu depășește
+     * 16 px, cu excepția pastilelor complet rotunde.
+     * ------------------------------------------------------------------ */
+    --radius-lg: 16px;   /* carduri mari, panouri, hero */
+    --radius-md: 12px;   /* carduri, butoane mari, câmpuri */
+    --radius-sm: 10px;   /* butoane mici, badge-uri */
+    --radius-pill: 999px;
+
+    /* ---------------------------------------------------------------------
+     * Spațiere
+     *
+     * Pas de 4, bază 8 — §3.3. Ritmul vertical este 64/80/96, adică două treimi
+     * din varianta 1: macheta pune mai multe blocuri pe același derulaj.
+     * ------------------------------------------------------------------ */
+    --section-y: 4rem;
+    --section-y-lg: 6rem;
+
+    /* ---------------------------------------------------------------------
+     * Umbre
+     *
+     * Varianta 1 este complet plată — cardurile se separă prin fill și contur.
+     * Varianta 2 folosește o umbră discretă, pentru că macheta suprapune
+     * cardul de chat peste hero și cardul de cereri peste marginea secțiunii:
+     * fără elevație, suprapunerea se citește ca o eroare de aliniere.
+     * ------------------------------------------------------------------ */
+    --shadow-card: 0 4px 16px rgba(32, 32, 32, 0.06);
+    --shadow-float: 0 18px 48px rgba(0, 0, 0, 0.32);
+
+    /* ---------------------------------------------------------------------
+     * Motion
+     * ------------------------------------------------------------------ */
+    --duration: 220ms;
+    --ease: cubic-bezier(0.2, 0, 0.2, 1);
+    --demo-clock: 8s;
+}

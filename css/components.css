@@ -1,0 +1,931 @@
+/* =============================================================================
+ * FOXCO Bloggers — components
+ *
+ * Buttons, pills, the card tone system, icon tiles, the accordion, the tab set,
+ * the header and the footer. Anything used by more than one section lives here.
+ * ========================================================================== */
+
+/* -----------------------------------------------------------------------------
+ * Emoji glyphs
+ *
+ * The client asked for Apple's emoji as the icon set, which suits a site about
+ * creators far better than a line-icon library would. One consequence to know:
+ * an emoji is a full-colour bitmap glyph, so unlike an SF Symbol it CANNOT take
+ * currentColor. Every hover state below therefore swaps the *tile* underneath
+ * the glyph, never the glyph itself.
+ *
+ * Decorative by default — each one is followed by real text that says the same
+ * thing — so they carry aria-hidden in the markup. Left audible, a screen
+ * reader announces "rocket" before every heading on the page.
+ * -------------------------------------------------------------------------- */
+.emoji {
+    font-family: var(--font-emoji);
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1;
+
+    /* Emoji sit high on the baseline in Poppins' metrics; this drops them onto
+       the optical centre of a flex row without touching line-height. */
+    display: inline-block;
+    transform: translateY(0.05em);
+}
+
+
+/* -----------------------------------------------------------------------------
+ * Buttons
+ *
+ * Every button lifts 2px on hover — transform, not colour. Minimum height 48px;
+ * the 44px floor from brief §6.4 is the absolute minimum, not the target.
+ *
+ * On the primary button the fill is orange and the label is DARK, not white.
+ * Brandbook §09 asks for white: that pairing is 2.53:1, which fails WCAG AA for
+ * both normal and large text and contradicts the accessibility clause on the
+ * same brandbook page. Dark on orange is 6.43:1. Flagged in the README.
+ * -------------------------------------------------------------------------- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding-inline: 1.5rem;
+    border-radius: var(--radius-button);
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.2;
+    text-align: center;
+    transition: transform var(--duration) var(--ease),
+                background-color var(--duration) var(--ease),
+                border-color var(--duration) var(--ease);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn--primary {
+    background-color: var(--color-primary);
+    color: var(--color-dark);
+}
+
+.btn--dark {
+    background-color: var(--color-dark);
+    color: var(--color-white);
+}
+
+/* Outline on a light surface. The stroke is the line token, not orange: an
+   orange outline beside an orange fill reads as two primary actions. */
+.btn--outline {
+    border: 1px solid var(--color-line);
+    background-color: var(--color-white);
+    color: var(--color-copy);
+}
+
+.btn--outline:hover {
+    border-color: var(--color-dark);
+}
+
+/* On a dark surface. Frosted rather than a bare outline — over the hero's
+   gradient wash an unfilled button loses its label on the lighter half. */
+.btn--ghost {
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background-color: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    color: var(--color-white);
+}
+
+.btn--ghost:hover {
+    border-color: rgba(255, 255, 255, 0.55);
+    background-color: rgba(255, 255, 255, 0.14);
+}
+
+.btn--block {
+    width: 100%;
+}
+
+/* A row of buttons that stacks full-width on a phone. 480px rather than the
+   usual 640px breakpoint: two Romanian labels side by side still fit at 480,
+   and stacking them any longer wastes the fold on a section that is mostly
+   call to action. */
+.actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+@media (min-width: 480px) {
+    .actions {
+        flex-direction: row;
+        align-items: center;
+    }
+}
+
+.btn--sm {
+    min-height: 2.75rem;
+    padding-inline: 1.125rem;
+    font-size: 0.9375rem;
+}
+
+
+/* -----------------------------------------------------------------------------
+ * Pill — step numbers, audience labels, small badges
+ * -------------------------------------------------------------------------- */
+.pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-dark);
+    color: var(--color-primary);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+/* The fill flips on a dark card. Note this is a real pair, not derivable from
+   the tile colour — see the card tone table below. */
+.pill--invert {
+    background-color: var(--color-primary);
+    color: var(--color-dark);
+}
+
+.pill--quiet {
+    background-color: var(--color-white);
+    color: var(--color-copy);
+}
+
+/* Status badge — brief §4.4 catalogues these for the product; here it is only
+   the campaign demo card that needs one. */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.1875rem 0.625rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.badge--active {
+    background-color: rgba(255, 127, 2, 0.16);
+    color: var(--color-primary);
+}
+
+.badge--locked {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: var(--color-copy-dim);
+}
+
+/* Sticker — a tilted label that tucks over the thing it annotates. A brand
+   signature, used sparingly. Keep the rotation odd; a round number reads as an
+   accident rather than a decision. */
+.sticker {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-primary);
+    color: var(--color-dark);
+    font-size: 0.75rem;
+    font-weight: 500;
+    rotate: -6.9deg;
+}
+
+
+/* -----------------------------------------------------------------------------
+ * Dashed stroke — see tokens.css for why this is not `border: dashed`.
+ *
+ * --dash-mask must match the element's own border-radius, or the mask clips the
+ * corner dashes away and the card appears to have four broken corners.
+ * -------------------------------------------------------------------------- */
+.dashed-stroke {
+    position: relative;
+}
+
+.dashed-stroke::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-color: var(--dash-color, currentColor);
+    pointer-events: none;
+    -webkit-mask-image: var(--dash-mask, var(--dash-mask-40));
+    mask-image: var(--dash-mask, var(--dash-mask-40));
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+}
+
+
+/* -----------------------------------------------------------------------------
+ * Card tone system
+ *
+ * Four tones. Use them in this order across a set so the emphasis lands on the
+ * middle of the row rather than at one end:
+ *
+ *   outline → cream → sand → dark
+ *
+ * Two things the table hides and that cost time on the reference site:
+ *
+ *   The pill and the tile are NOT one fixed pair. A tone gets its own value for
+ *   each. Deriving the pill from the tile makes every dark card's step number
+ *   orange-on-orange.
+ *
+ *   A transparent card is wrong wherever cards overlap. An unfilled card is
+ *   identical to the page on white and disappears the moment anything stacks
+ *   behind it — so every tone carries a real fill, including "outline".
+ * -------------------------------------------------------------------------- */
+.card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.75rem;
+    border-radius: var(--radius-card);
+    background-color: var(--color-white);
+}
+
+@media (min-width: 640px) {
+    .card {
+        padding: 2rem;
+    }
+}
+
+.card--outline {
+    --dash-color: var(--color-line);
+
+    background-color: var(--color-white);
+}
+
+.card--cream {
+    background-color: var(--color-tint-cream);
+}
+
+.card--sand {
+    background-color: var(--color-tint-sand);
+}
+
+.card--dark {
+    background-color: var(--color-dark);
+}
+
+.card--panel {
+    border-radius: var(--radius-panel);
+    padding: 1.25rem;
+}
+
+
+/* -----------------------------------------------------------------------------
+ * Dark surfaces
+ *
+ * `.on-dark` resets the three things that do not inherit correctly onto a dark
+ * fill: the heading colour (which the base layer pins to --color-copy and which
+ * therefore beats an inherited white), the body colour, and the focus ring.
+ * -------------------------------------------------------------------------- */
+.on-dark {
+    color: var(--color-copy-dim);
+}
+
+.on-dark h1,
+.on-dark h2,
+.on-dark h3,
+.on-dark h4 {
+    color: var(--color-white);
+}
+
+.on-dark .eyebrow {
+    color: var(--color-primary);
+}
+
+.on-dark .section-intro,
+.on-dark .card-body {
+    color: var(--color-copy-dim);
+}
+
+.on-dark .note {
+    color: var(--color-copy-dim);
+}
+
+
+/* -----------------------------------------------------------------------------
+ * Icon tile
+ *
+ * 48px tile, emoji inside, lifts and scales on hover with the tile changing
+ * colour beneath it. The whole card is the hover target (`.group`), not the
+ * tile — a hover state you can only trigger by landing on a 48px square is a
+ * hover state most people never see.
+ * -------------------------------------------------------------------------- */
+.tile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    flex: none;
+    border-radius: var(--radius-button);
+    background-color: var(--color-dark);
+    font-size: 1.375rem;
+    transition: transform var(--duration) var(--ease),
+                background-color var(--duration) var(--ease);
+}
+
+.group:hover .tile {
+    transform: translateY(-4px) scale(1.1);
+    background-color: var(--color-primary);
+}
+
+/* On a dark card the tile is already the accent, so hover goes the other way. */
+.card--dark .tile {
+    background-color: var(--color-primary);
+}
+
+.card--dark.group:hover .tile,
+.on-dark .group:hover .tile {
+    background-color: var(--color-cream);
+}
+
+.tile--lg {
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: var(--radius-panel);
+    font-size: 1.625rem;
+}
+
+
+/* -----------------------------------------------------------------------------
+ * Feature list
+ *
+ * The ✦ character in the running font, not an icon. `align-items: flex-start`
+ * so a wrapped line keeps its bullet on the first row.
+ * -------------------------------------------------------------------------- */
+.feature-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.feature-list li + li {
+    margin-top: 0.75rem;
+}
+
+.feature-list .bullet {
+    flex: none;
+    color: var(--color-primary);
+    line-height: 1.5;
+}
+
+
+/* -----------------------------------------------------------------------------
+ * Header
+ *
+ * Sits INSIDE the hero as a real flex row, not as an absolutely positioned
+ * overlay — that way it inherits the hero container's width and padding and the
+ * hero's other rows size themselves around it. Get this wrong and the bar sits
+ * at a different width than the content beneath it.
+ * -------------------------------------------------------------------------- */
+.site-header {
+    position: relative;
+    z-index: 40;
+    flex: none;
+}
+
+.site-header__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 1rem 0.75rem 1.25rem;
+    border-radius: 24px;
+    background-color: rgba(32, 32, 32, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(16px);
+    color: var(--color-white);
+}
+
+@media (min-width: 640px) {
+    .site-header__bar {
+        padding-inline: 1.5rem;
+    }
+}
+
+.site-header__nav {
+    display: none;
+    align-items: center;
+    gap: 1.5rem;
+    font-size: 0.9375rem;
+    font-weight: 400;
+}
+
+/* The label is 23px tall; the target is 44. Padding rather than a taller line
+   box, so the bar's height is still set by the buttons beside it and the row
+   does not grow. Same treatment on every piece of chrome below. */
+.site-header__nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    white-space: nowrap;
+    transition: color var(--duration) var(--ease);
+}
+
+.site-header__nav a:hover {
+    color: var(--color-primary);
+}
+
+.site-header__actions {
+    display: none;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+@media (min-width: 1100px) {
+    .site-header__nav,
+    .site-header__actions {
+        display: flex;
+    }
+}
+
+/* Language switcher — brief §5.2. A <details> so it opens with no JavaScript;
+   the current locale stays visible in the summary when it is closed, which is
+   the requirement (the control must show which language is active, not just
+   offer the list). */
+.lang {
+    position: relative;
+}
+
+.lang__toggle {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    gap: 0.375rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    list-style: none;
+    transition: background-color var(--duration) var(--ease);
+}
+
+.lang__toggle::-webkit-details-marker {
+    display: none;
+}
+
+.lang__toggle:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.lang__chevron {
+    font-size: 0.625rem;
+    transition: transform var(--duration) var(--ease);
+}
+
+.lang[open] .lang__chevron {
+    transform: rotate(180deg);
+}
+
+.lang__menu {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    right: 0;
+    min-width: 9rem;
+    padding: 0.375rem;
+    border-radius: var(--radius-panel);
+    background-color: var(--color-dark);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.lang__menu a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    transition: background-color var(--duration) var(--ease);
+}
+
+.lang__menu a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.lang__menu a[aria-current='true'] {
+    color: var(--color-primary);
+}
+
+/* Mobile drawer, on a checkbox. No JavaScript in this build, so the checkbox
+   carries the open state; the label is the visible control and the input is
+   sr-only rather than display:none so it stays focusable and announced. */
+.nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-right: -0.5rem;
+    border-radius: var(--radius-button);
+    color: var(--color-white);
+    cursor: pointer;
+}
+
+@media (min-width: 1100px) {
+    .nav-toggle {
+        display: none;
+    }
+}
+
+.nav-toggle__glyph {
+    position: relative;
+    display: block;
+    width: 18px;
+    height: 2px;
+    background-color: currentColor;
+    border-radius: 2px;
+    transition: background-color var(--duration) var(--ease);
+}
+
+.nav-toggle__glyph::before,
+.nav-toggle__glyph::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    width: 18px;
+    height: 2px;
+    background-color: currentColor;
+    border-radius: 2px;
+    transition: transform var(--duration) var(--ease);
+}
+
+.nav-toggle__glyph::before {
+    top: -6px;
+}
+
+.nav-toggle__glyph::after {
+    top: 6px;
+}
+
+.nav-drawer {
+    display: grid;
+    grid-template-rows: 0fr;
+    overflow: hidden;
+    transition: grid-template-rows var(--duration) var(--ease);
+}
+
+/* A grid item's default min-height is its content, so without this the row
+   never actually collapses to zero and the drawer stays half open. */
+.nav-drawer > div {
+    min-height: 0;
+}
+
+#nav-state:checked ~ .site-header__drawer .nav-drawer {
+    grid-template-rows: 1fr;
+}
+
+#nav-state:checked ~ .site-header__bar .nav-toggle__glyph {
+    background-color: transparent;
+}
+
+#nav-state:checked ~ .site-header__bar .nav-toggle__glyph::before {
+    transform: translateY(6px) rotate(45deg);
+}
+
+#nav-state:checked ~ .site-header__bar .nav-toggle__glyph::after {
+    transform: translateY(-6px) rotate(-45deg);
+}
+
+.nav-drawer__inner {
+    margin-top: 0.5rem;
+    padding: 1rem;
+    border-radius: var(--radius-panel);
+    background-color: var(--color-dark);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* `nav a`, nu `a`. Ca `.nav-drawer__inner a` regula avea specificitate mai mare
+   decât `.btn--primary` și îi suprascria culoarea: butonul portocaliu din sertarul
+   mobil primea etichetă ALBĂ, adică 2,53:1 — exact perechea pe care restul
+   paginii o evită. Vizibil doar sub 1100 px, deci se strecoară ușor. */
+.nav-drawer__inner nav a {
+    display: block;
+    padding: 0.75rem 0.5rem;
+    color: var(--color-white);
+    font-size: 1rem;
+}
+
+.nav-drawer__inner hr {
+    margin: 0.5rem 0;
+    border: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.nav-drawer__cta {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+
+/* -----------------------------------------------------------------------------
+ * Logo lockup
+ *
+ * PLACEHOLDER. Brief §12.1 lists the vector source as a blocker: there is no
+ * SVG/AI/PDF yet, only a raster on a solid background, and the dark-background
+ * version still needs its FOX CO half lightened for contrast.
+ *
+ * The brandbook is explicit that the lettering is artwork, not type — it may not
+ * be re-set in another face. So this is a stand-in that holds the right size,
+ * proportion and colour relationship until the real asset lands, and it is
+ * deliberately built to be deleted. Swap in <img> or inline <svg> here and
+ * nothing else on the page moves.
+ * -------------------------------------------------------------------------- */
+.logo {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 2.75rem;
+    gap: 2px;
+    line-height: 1;
+}
+
+.logo__mark {
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+
+    /* The brand gradient, on the mark only — brandbook §07.02 confines it to
+       brand elements and covers, never to a functional control. */
+    background-image: var(--gradient-brand);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* On the dark bar the burgundy end of the gradient goes nearly invisible —
+   which is precisely the contrast defect the brief flags on the supplied
+   dark-background logo. Cream, as the brandbook instructs. */
+.on-dark .logo__mark,
+.site-header .logo__mark,
+.site-footer .logo__mark {
+    background-image: none;
+    color: var(--color-cream);
+}
+
+.logo__word {
+    font-size: 0.625rem;
+    font-weight: 500;
+    letter-spacing: 0.34em;
+    color: var(--color-primary);
+}
+
+.logo--lg .logo__mark {
+    font-size: 1.75rem;
+}
+
+.logo--lg .logo__word {
+    font-size: 0.8125rem;
+    letter-spacing: 0.3em;
+}
+
+
+/* -----------------------------------------------------------------------------
+ * Tabs — CSS only, on radio inputs
+ *
+ * The inputs come first in the DOM so `:checked ~` can reach both the labels
+ * and the panels. They are sr-only rather than hidden, which keeps them
+ * keyboard-reachable and announced as a radio group — the closest a
+ * JavaScript-free build gets to a real tablist.
+ * -------------------------------------------------------------------------- */
+.tabs__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+}
+
+.tabs__label {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: 1.25rem;
+    border-radius: var(--radius-button);
+    border: 1px solid var(--color-line);
+    background-color: var(--color-white);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color var(--duration) var(--ease),
+                color var(--duration) var(--ease),
+                border-color var(--duration) var(--ease);
+}
+
+.tabs__label:hover {
+    border-color: var(--color-dark);
+}
+
+.tabs__panel {
+    display: none;
+}
+
+/* One rule per tab. Written out rather than generated: there are four, and a
+   loop here would be less readable than the four lines it replaced. */
+#tab-brief:checked ~ .tabs__list [for='tab-brief'],
+#tab-creators:checked ~ .tabs__list [for='tab-creators'],
+#tab-content:checked ~ .tabs__list [for='tab-content'],
+#tab-results:checked ~ .tabs__list [for='tab-results'] {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-dark);
+}
+
+#tab-brief:checked ~ .tabs__panels #panel-brief,
+#tab-creators:checked ~ .tabs__panels #panel-creators,
+#tab-content:checked ~ .tabs__panels #panel-content,
+#tab-results:checked ~ .tabs__panels #panel-results {
+    display: block;
+}
+
+/* The focus ring belongs on the label, since the input itself is off-screen.
+   Written per-tab rather than as `input:focus-visible ~ .tabs__list label`,
+   which would ring all four labels at once and tell the visitor nothing about
+   where they are. */
+#tab-brief:focus-visible ~ .tabs__list [for='tab-brief'],
+#tab-creators:focus-visible ~ .tabs__list [for='tab-creators'],
+#tab-content:focus-visible ~ .tabs__list [for='tab-content'],
+#tab-results:focus-visible ~ .tabs__list [for='tab-results'] {
+    outline: 2px solid var(--color-dark);
+    outline-offset: 2px;
+}
+
+
+/* -----------------------------------------------------------------------------
+ * Accordion — native <details>, one open at a time
+ *
+ * The shared `name` attribute makes this an exclusive accordion in the browser,
+ * with no JavaScript: opening one closes its siblings. Older browsers ignore
+ * the attribute and simply allow several open at once, which degrades cleanly.
+ *
+ * `::details-content` animates the open/close. Where it is unsupported the
+ * panel snaps instead of gliding — the content is never hidden either way.
+ * -------------------------------------------------------------------------- */
+.accordion {
+    border-top: 1px solid var(--color-line);
+}
+
+.accordion__item {
+    border-bottom: 1px solid var(--color-line);
+}
+
+.accordion__summary {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-block: 1.5rem;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    list-style: none;
+}
+
+.accordion__summary::-webkit-details-marker {
+    display: none;
+}
+
+/* The control is a diagonal arrow that rotates rather than a glyph that swaps —
+   one continuous motion instead of two states. */
+.accordion__icon {
+    flex: none;
+    margin-top: 0.125rem;
+    width: 1.5rem;
+    height: 1.5rem;
+    display: grid;
+    place-items: center;
+    color: var(--color-primary);
+    transform: rotate(90deg);
+    transition: transform var(--duration) var(--ease);
+}
+
+.accordion__item[open] .accordion__icon {
+    transform: rotate(0deg);
+}
+
+.accordion__answer {
+    padding-bottom: 1.5rem;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--color-muted);
+    max-width: 46rem;
+}
+
+.accordion__item::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition: block-size var(--duration) var(--ease),
+                content-visibility var(--duration) var(--ease) allow-discrete;
+}
+
+.accordion__item[open]::details-content {
+    block-size: auto;
+}
+
+
+/* -----------------------------------------------------------------------------
+ * Footer
+ * -------------------------------------------------------------------------- */
+.site-footer {
+    background-color: var(--color-dark);
+    color: var(--color-white);
+}
+
+.site-footer__grid {
+    display: grid;
+    gap: 2.5rem;
+}
+
+@media (min-width: 640px) {
+    .site-footer__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 3rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .site-footer__grid {
+        grid-template-columns: 1.4fr repeat(4, minmax(0, 1fr));
+    }
+}
+
+.site-footer h2 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-white);
+}
+
+.site-footer nav {
+    margin-top: 1.25rem;
+}
+
+/* Padding, not margin: the gap between two footer links is dead space you can
+   tap through, where padding makes it part of the link above or below it. The
+   column reads at the same rhythm and every row clears 44px. */
+.site-footer nav a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-size: 0.9375rem;
+    color: rgba(255, 255, 255, 0.72);
+    transition: color var(--duration) var(--ease);
+}
+
+.site-footer nav a:hover {
+    color: var(--color-primary);
+}
+
+.site-footer__legal {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 2.5rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 0.8125rem;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+/* These two sit inline in a line of fine print, which WCAG 2.5.8 exempts from
+   the minimum target size — padding them to 44px would break the line box for
+   no gain. A little vertical padding still widens the hit area. */
+.site-footer__legal a {
+    display: inline-block;
+    padding-block: 0.5rem;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: rgba(255, 255, 255, 0.3);
+}
+
+.site-footer__legal a:hover {
+    color: var(--color-primary);
+}
+
+.social {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+.social a {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--radius-button);
+    background-color: rgba(255, 255, 255, 0.08);
+    font-size: 1.125rem;
+    transition: background-color var(--duration) var(--ease),
+                transform var(--duration) var(--ease);
+}
+
+.social a:hover {
+    background-color: var(--color-primary);
+    transform: translateY(-2px);
+}

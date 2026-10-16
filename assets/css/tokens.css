@@ -1,0 +1,172 @@
+/* =============================================================================
+ * FOXCO Bloggers — design tokens
+ *
+ * Two sources feed this file and they are deliberately kept apart:
+ *
+ *   COLOUR comes from FOXCO Brandbook v1.0 (05.08.2026), §05. Those five hex
+ *   values are client-approved and must not drift. Everything else in the
+ *   palette below is *derived* and marked as such — neutrals, tints and card
+ *   body colours have no brandbook value, so they were mixed to sit with the
+ *   cream rather than guessed against white.
+ *
+ *   STRUCTURE — the scale, the rhythm, the radii, the motion — comes from the
+ *   Hey Roger Smith brandbook. Same skeleton, FOXCO's skin.
+ *
+ * Use the token, never the hex. A rebrand should be one edit in this file.
+ * ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+:root {
+    /* ---------------------------------------------------------------------
+     * Colour — brandbook §05. These five are approved; do not change them.
+     * ------------------------------------------------------------------ */
+
+    /* The accent. CTA buttons, active states, links, indicators, key accents.
+       Never a background for long-form text — see the note on --color-copy. */
+    --color-primary: #ff7f02;
+
+    /* The only dark. Every dark surface, and body text on light surfaces.
+       There is no second dark; a "softer" grey would read as a bug. */
+    --color-dark: #202020;
+
+    /* The warm surface. Alternates with dark down the page — brandbook §07.01,
+       "cream and dark alternate; orange stays a point accent". */
+    --color-cream: #fffcd9;
+
+    --color-white: #ffffff;
+    --color-black: #000000;
+
+    /* Brand gradient — brandbook §05. Logo, covers, brand furniture ONLY.
+       §07.02 is explicit: never on a functional control. No button, no field,
+       no tile carries this. It exists so the mark and the page agree. */
+    --brand-burgundy: #5c120d;
+    --brand-red-mid: #bb1c15;
+    --brand-red: #ff281c;
+    --gradient-brand: linear-gradient(
+        135deg,
+        var(--brand-burgundy) 0%,
+        var(--brand-red-mid) 52%,
+        var(--brand-red) 100%
+    );
+
+    /* ---------------------------------------------------------------------
+     * Colour — DERIVED. Not in the brandbook; needs client sign-off.
+     *
+     * Every one of these is a neutral mixed toward the cream rather than
+     * toward grey. A true grey (#6b6b6b) next to #FFFCD9 reads cold and makes
+     * the cream look like a mistake; these carry a trace of the same yellow.
+     * ------------------------------------------------------------------ */
+
+    /* Body text. Same value as --color-dark, different intent: dark is a
+       surface, copy is text. If the brand ever softens body text, only one of
+       the two moves. Borrowed straight from the HRS forest/copy split. */
+    --color-copy: #202020;
+
+    /* Secondary text, notes, captions, footer links. 5.9:1 on white. */
+    --color-muted: #6b6659;
+
+    /* Body copy on a tinted card — cream or sand. Darker than muted because
+       the card fill lifts the background luminance out from under it. */
+    --color-copy-soft: #4a453a;
+
+    /* Body copy on a dark card. 5.2:1 on #202020. Any lighter and the card
+       stops reading as one block; any darker and it fails AA. */
+    --color-copy-dim: #a09a8b;
+
+    /* Hairlines and dividers. Cream drained of most of its chroma, so a rule
+       on white and a rule on cream look like the same rule. */
+    --color-line: #e6e1cd;
+
+    /* Surface tints — the light-card rhythm. Two, not one: a set of cards
+       needs a middle tone to land emphasis on, and cream alone cannot do it.
+       Sand is cream with the yellow pulled back, so they read as siblings. */
+    --color-tint-cream: #fffcd9;
+    --color-tint-sand: #f3f0e2;
+
+    /* The wash over hero media. Same value as --color-dark today, but a
+       separate token on purpose: it holds text legible over a photograph, it
+       does not carry the brand. It stays put if the brand ever shifts. */
+    --color-scrim: #202020;
+
+    /* ---------------------------------------------------------------------
+     * Typography
+     *
+     * Poppins across the whole marketing site — a client instruction that
+     * supersedes the brandbook's Roboto Condensed + Inter pairing, which was
+     * written for the product UI and dense tables, not for a landing page.
+     * ------------------------------------------------------------------ */
+    --font-display: 'Poppins', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-sans: 'Poppins', ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+    /* Apple's colour emoji, named first so macOS and iOS serve the set the
+       client asked for. The rest are fallbacks for everyone else — an emoji
+       is a glyph like any other and will substitute silently otherwise. */
+    --font-emoji: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+
+    /* Hero type. Scales with viewport HEIGHT as well as width, because the
+       hero is one screen tall and its content is stacked — headline, lead,
+       buttons, proof row, then the AI widget. A width-only clamp hands a
+       360x640 Android the same 44px headline as a taller iPhone and the
+       widget runs past the rounded bottom edge, where overflow eats it.
+       min() takes whichever budget is tighter; max() is a legibility floor. */
+    --text-hero: max(1.5rem, min(clamp(2.25rem, 1.4rem + 2.6vw, 3.25rem), 0.375rem + 4.6svh));
+    --text-hero-sub: max(0.875rem, min(clamp(1rem, 0.94rem + 0.35vw, 1.125rem), 0.4rem + 1.5svh));
+
+    /* Section headings, phones only. sm and up keeps the 48px from the scale.
+       36px strands a word on its own line in the two longest Romanian
+       headings, and Romanian runs ~15% longer than the Russian mockups. */
+    --text-section: clamp(1.75rem, 0.9rem + 4.2vw, 2rem);
+
+    /* ---------------------------------------------------------------------
+     * Layout
+     * ------------------------------------------------------------------ */
+
+    /* Brief §3.3 caps content at 1440px. 1400 is the HRS container and lands
+       within it; at a 1500px viewport this yields 1320px of content. */
+    --container-site: 1400px;
+    --gutter-site: clamp(1.25rem, 3.6vw, 2.5rem);
+
+    /* ---------------------------------------------------------------------
+     * Radius
+     *
+     * The HRS scale, per the instruction to keep that brandbook's structure.
+     * Note this departs from FOXCO brandbook §07.03 ("12–16 px"): that value
+     * belongs to the product UI, where a 40px radius on a data table would be
+     * absurd. The marketing site is a different surface and runs the larger
+     * scale. Flagged for approval — see README.
+     * ------------------------------------------------------------------ */
+    --radius-card: 40px;   /* Large cards: steps, cases, panels */
+    --radius-hero: 40px;   /* Hero and full-bleed dark blocks (28px on phones) */
+    --radius-panel: 20px;  /* Inner panels, demo surfaces */
+    --radius-button: 12px;
+    --radius-pill: 10px;
+
+    /* ---------------------------------------------------------------------
+     * Motion
+     *
+     * One duration, one easing. Section demos share a 7s clock so columns
+     * that animate feel related rather than merely simultaneous.
+     * ------------------------------------------------------------------ */
+    --duration: 300ms;
+    --ease: cubic-bezier(0, 0, 0.2, 1); /* ease-out */
+    --demo-clock: 7s;
+}
+
+/* -----------------------------------------------------------------------------
+ * Dashed strokes.
+ *
+ * The design's dashed outlines are 10px dashes, 10px gaps, flat caps, stroke
+ * inside. `border-style: dashed` expresses none of that — Chrome derives dash
+ * length from border width (a 2px border gives ~6px dashes) and mitres the
+ * pattern at the corners instead of running it round the radius.
+ *
+ * So: a filled pseudo-element masked by an SVG rect. The radius has to be baked
+ * into the SVG because CSS cannot interpolate a variable inside url(), which is
+ * why each radius in the system gets its own named mask. --dash-mask MUST match
+ * the element's own border-radius or the mask clips the corner dashes away.
+ * -------------------------------------------------------------------------- */
+:root {
+    --dash-mask-20: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Crect width='100%25' height='100%25' rx='20' ry='20' fill='none' stroke='%23000' stroke-width='4' stroke-dasharray='10 10'/%3E%3C/svg%3E");
+    --dash-mask-40: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Crect width='100%25' height='100%25' rx='40' ry='40' fill='none' stroke='%23000' stroke-width='4' stroke-dasharray='10 10'/%3E%3C/svg%3E");
+}

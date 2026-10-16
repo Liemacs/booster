@@ -1,0 +1,820 @@
+/* =============================================================================
+ * FOXCO Bloggers — VARIANTA 2 · componente
+ *
+ * Butoane, badge-uri, carduri, header, acordeon, tab-uri, footer.
+ * ========================================================================== */
+
+/* -----------------------------------------------------------------------------
+ * Emoji
+ *
+ * Aceeași direcție ca varianta 1 — instrucțiune de client, și potrivită pentru
+ * un site despre creatori. Macheta arată iconițe liniare în badge-uri conturate;
+ * aici se păstrează BADGE-ul din machetă și se schimbă doar gliful din el, ca
+ * ritmul vizual să fie cel cerut fără să contrazicem instrucțiunea.
+ *
+ * De reținut: un emoji este un glif bitmap color și NU preia `currentColor`.
+ * De aceea fiecare hover schimbă conturul sau fundalul badge-ului, niciodată
+ * gliful. Dacă se trece pe iconițe liniare (brandbook §07), se schimbă doar
+ * conținutul din `.badge-icon` — geometria rămâne.
+ * -------------------------------------------------------------------------- */
+.emoji {
+    font-family: var(--font-emoji);
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1;
+    display: inline-block;
+}
+
+
+/* -----------------------------------------------------------------------------
+ * Butoane
+ *
+ * Ca în varianta 1, butonul principal are text ÎNCHIS pe portocaliu: 6,43:1,
+ * față de 2,53:1 pentru alb pe portocaliu, care nu trece WCAG AA nici pentru
+ * text mare. Vezi README.
+ *
+ * Diferența față de varianta 1 este mișcarea: acolo fiecare buton se ridică
+ * 2 px. Aici se închide la culoare, pentru că macheta pune butoane peste un
+ * card care deja plutește cu umbră, iar două elevații suprapuse se citesc ca un
+ * tremur, nu ca un răspuns.
+ * -------------------------------------------------------------------------- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding-inline: 1.5rem;
+    border-radius: var(--radius-md);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.2;
+    text-align: center;
+    white-space: nowrap;
+    transition: background-color var(--duration) var(--ease),
+                border-color var(--duration) var(--ease),
+                color var(--duration) var(--ease);
+}
+
+.btn--primary {
+    background-color: var(--color-primary);
+    color: var(--color-dark);
+}
+
+.btn--primary:hover {
+    background-color: #e67102;
+}
+
+.btn--dark {
+    background-color: var(--color-dark);
+    color: var(--color-white);
+}
+
+.btn--dark:hover {
+    background-color: #000;
+}
+
+/* Conturat pe fundal deschis. Conturul este linia neutră, nu portocaliul: un
+   contur portocaliu lângă un fill portocaliu ar anunța două acțiuni primare. */
+.btn--outline {
+    border: 1px solid var(--color-line);
+    background-color: var(--color-white);
+    color: var(--color-copy);
+}
+
+.btn--outline:hover {
+    border-color: var(--color-dark);
+}
+
+/* Conturat pe fundal închis — „Войти" din machetă, cu contur portocaliu. Aici
+   portocaliul este corect: nu concurează cu niciun fill portocaliu în bara de
+   navigație, iar pe #202020 are 6,43:1. */
+.btn--outline-accent {
+    border: 1px solid var(--color-primary);
+    background-color: transparent;
+    color: var(--color-primary);
+}
+
+.btn--outline-accent:hover {
+    background-color: var(--color-primary);
+    color: var(--color-dark);
+}
+
+.btn--ghost-dark {
+    border: 1px solid var(--color-line-dark);
+    background-color: rgba(255, 255, 255, 0.06);
+    color: var(--color-white);
+}
+
+.btn--ghost-dark:hover {
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.btn--sm {
+    min-height: 2.75rem;
+    padding-inline: 1.125rem;
+    font-size: 0.875rem;
+}
+
+.btn--block {
+    width: 100%;
+}
+
+/* Legătură-text cu săgeată. Nu este un buton: nu are fundal, nu are contur, și
+   duce spre o pagină, nu declanșează o acțiune. */
+.link-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 2.75rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--color-copy);
+    transition: color var(--duration) var(--ease), gap var(--duration) var(--ease);
+}
+
+.link-arrow:hover {
+    color: var(--color-primary);
+    gap: 0.625rem;
+}
+
+.on-dark .link-arrow {
+    color: var(--color-white);
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+
+/* -----------------------------------------------------------------------------
+ * Badge-uri și pastile
+ * -------------------------------------------------------------------------- */
+
+/* Badge-ul de iconiță al machetei: cerc conturat portocaliu, glif în mijloc.
+   Înlocuiește tile-ul plin de 48 px din varianta 1. Conturul, nu fillul, este
+   ceea ce face pagina să pară mai ușoară la aceeași densitate de conținut. */
+.badge-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--radius-pill);
+    border: 1.5px solid rgba(255, 127, 2, 0.45);
+    background-color: rgba(255, 127, 2, 0.08);
+    font-size: 1.125rem;
+    transition: border-color var(--duration) var(--ease),
+                background-color var(--duration) var(--ease);
+}
+
+.group:hover .badge-icon {
+    border-color: var(--color-primary);
+    background-color: rgba(255, 127, 2, 0.16);
+}
+
+.badge-icon--lg {
+    width: 3.25rem;
+    height: 3.25rem;
+    font-size: 1.375rem;
+}
+
+/* Numărul de pas: pastilă portocalie plină, text închis. */
+.step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2rem;
+    height: 1.75rem;
+    padding-inline: 0.5rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-primary);
+    color: var(--color-dark);
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+
+.pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.3125rem 0.75rem;
+    border-radius: var(--radius-pill);
+    background-color: rgba(255, 127, 2, 0.12);
+    color: #a34f00; /* portocaliu întunecat: 4,6:1 pe fondul de mai sus */
+    font-size: 0.8125rem;
+    font-weight: 500;
+}
+
+.pill--dark {
+    background-color: rgba(255, 127, 2, 0.16);
+    color: var(--color-primary);
+}
+
+.pill--quiet {
+    background-color: var(--color-surface);
+    color: var(--color-muted);
+}
+
+.badge-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.1875rem 0.625rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.75rem;
+    font-weight: 500;
+    background-color: var(--color-surface);
+    color: var(--color-muted);
+}
+
+
+/* -----------------------------------------------------------------------------
+ * Carduri
+ * -------------------------------------------------------------------------- */
+.card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-line);
+    background-color: var(--color-white);
+    transition: border-color var(--duration) var(--ease),
+                box-shadow var(--duration) var(--ease);
+}
+
+.card.group:hover {
+    border-color: rgba(255, 127, 2, 0.5);
+    box-shadow: var(--shadow-card);
+}
+
+.card__title {
+    font-size: 0.9375rem;
+    font-weight: 600;
+}
+
+.card__body {
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--color-muted);
+}
+
+/* Card pe fundal închis. Fundal propriu, nu transparent: peste secțiunea închisă
+   un card fără fill dispare, iar în locurile unde cardurile se suprapun peste
+   marginea secțiunii se vede prin el. */
+.card--dark {
+    border-color: var(--color-line-dark);
+    background-color: var(--color-surface-dark);
+}
+
+.card--dark .card__body {
+    color: var(--color-copy-dim);
+}
+
+.card--flat {
+    border: 0;
+    background-color: transparent;
+    padding: 0;
+}
+
+/* Panoul care plutește peste marginea unei secțiuni — cardul de chat din hero,
+   cardul de cereri. Umbra este singurul motiv pentru care suprapunerea se
+   citește ca intenție și nu ca o greșeală de aliniere. */
+.panel-float {
+    border-radius: var(--radius-lg);
+    background-color: var(--color-white);
+    border: 1px solid var(--color-line);
+    box-shadow: var(--shadow-card);
+}
+
+
+/* -----------------------------------------------------------------------------
+ * Header
+ *
+ * Ca în varianta 1, bara stă ÎN interiorul hero-ului ca rând real de flex, ca să
+ * moștenească lățimea containerului. Diferența: aici nu are fundal propriu — se
+ * așază direct pe hero, cum arată macheta.
+ * -------------------------------------------------------------------------- */
+.site-header {
+    position: relative;
+    z-index: 40;
+    flex: none;
+}
+
+.site-header__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-block: 1rem;
+    color: var(--color-white);
+}
+
+.site-header__nav {
+    display: none;
+    align-items: center;
+    gap: 1.75rem;
+    font-size: 0.9375rem;
+}
+
+.site-header__nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    white-space: nowrap;
+    color: rgba(255, 255, 255, 0.82);
+    transition: color var(--duration) var(--ease);
+}
+
+.site-header__nav a:hover {
+    color: var(--color-primary);
+}
+
+.site-header__actions {
+    display: none;
+    align-items: center;
+    gap: 0.625rem;
+}
+
+@media (min-width: 1080px) {
+    .site-header__nav,
+    .site-header__actions {
+        display: flex;
+    }
+}
+
+/* Logo. SUBSTITUT — caietul de sarcini §12.1 marchează sursa vectorială ca
+   blocant, iar brandbook-ul §02 interzice re-setarea letteringului cu alt font.
+   Emoji-ul de vulpe ține locul semnului compact, care oricum este „de dezvoltat
+   și aprobat". Construit ca să fie șters. */
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 2.75rem;
+}
+
+.logo__mark {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: var(--radius-sm);
+    background-color: rgba(255, 127, 2, 0.14);
+    font-size: 1.25rem;
+}
+
+.logo__text {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    line-height: 1;
+}
+
+.logo__name {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--color-white);
+}
+
+.logo__sub {
+    font-size: 0.5625rem;
+    font-weight: 500;
+    letter-spacing: 0.26em;
+    color: var(--color-primary);
+}
+
+.site-footer .logo__name {
+    color: var(--color-white);
+}
+
+/* Comutator de limbă — §5.2: limba activă rămâne vizibilă când e închis. */
+.lang {
+    position: relative;
+}
+
+.lang__toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    min-height: 2.75rem;
+    padding-inline: 0.875rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-line-dark);
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    list-style: none;
+    transition: border-color var(--duration) var(--ease);
+}
+
+.lang__toggle::-webkit-details-marker {
+    display: none;
+}
+
+.lang__toggle:hover {
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.lang__chevron {
+    font-size: 0.5rem;
+    transition: transform var(--duration) var(--ease);
+}
+
+.lang[open] .lang__chevron {
+    transform: rotate(180deg);
+}
+
+.lang__menu {
+    position: absolute;
+    top: calc(100% + 0.375rem);
+    right: 0;
+    min-width: 9rem;
+    padding: 0.25rem;
+    border-radius: var(--radius-md);
+    background-color: var(--color-dark);
+    border: 1px solid var(--color-line-dark);
+    box-shadow: var(--shadow-float);
+}
+
+.lang__menu a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: 0.75rem;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    transition: background-color var(--duration) var(--ease);
+}
+
+.lang__menu a:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.lang__menu a[aria-current='true'] {
+    color: var(--color-primary);
+}
+
+/* Meniu mobil pe checkbox — build fără JavaScript, ca varianta 1. */
+.nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-right: -0.5rem;
+    border-radius: var(--radius-sm);
+    color: var(--color-white);
+    cursor: pointer;
+}
+
+@media (min-width: 1080px) {
+    .nav-toggle {
+        display: none;
+    }
+}
+
+.nav-toggle__glyph,
+.nav-toggle__glyph::before,
+.nav-toggle__glyph::after {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background-color: currentColor;
+    border-radius: 2px;
+}
+
+.nav-toggle__glyph {
+    position: relative;
+    transition: background-color var(--duration) var(--ease);
+}
+
+.nav-toggle__glyph::before,
+.nav-toggle__glyph::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    transition: transform var(--duration) var(--ease);
+}
+
+.nav-toggle__glyph::before { top: -6px; }
+.nav-toggle__glyph::after  { top: 6px; }
+
+.nav-drawer {
+    display: grid;
+    grid-template-rows: 0fr;
+    overflow: hidden;
+    transition: grid-template-rows var(--duration) var(--ease);
+}
+
+/* Înălțimea minimă implicită a unui element de grid este conținutul lui — fără
+   asta rândul nu ajunge niciodată la zero și sertarul rămâne întredeschis. */
+.nav-drawer > div {
+    min-height: 0;
+}
+
+#nav-state:checked ~ .site-header__drawer .nav-drawer {
+    grid-template-rows: 1fr;
+}
+
+#nav-state:checked ~ .site-header__bar .nav-toggle__glyph {
+    background-color: transparent;
+}
+
+#nav-state:checked ~ .site-header__bar .nav-toggle__glyph::before {
+    transform: translateY(6px) rotate(45deg);
+}
+
+#nav-state:checked ~ .site-header__bar .nav-toggle__glyph::after {
+    transform: translateY(-6px) rotate(-45deg);
+}
+
+.nav-drawer__inner {
+    margin-bottom: 1rem;
+    padding: 0.75rem;
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface-dark);
+    border: 1px solid var(--color-line-dark);
+}
+
+/* `nav a`, nu `a`. Ca `.nav-drawer__inner a` regula avea specificitate mai mare
+   decât `.btn--primary` și îi suprascria culoarea: butonul portocaliu din sertarul
+   mobil primea etichetă ALBĂ, adică 2,53:1. Vizibil doar sub 1080 px. */
+.nav-drawer__inner nav a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: 0.5rem;
+    color: var(--color-white);
+    font-size: 0.9375rem;
+}
+
+.nav-drawer__inner hr {
+    margin: 0.5rem 0;
+    border: 0;
+    border-top: 1px solid var(--color-line-dark);
+}
+
+.nav-drawer__cta {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+
+/* -----------------------------------------------------------------------------
+ * Tab-uri — pe input-uri radio, fără JavaScript
+ *
+ * Input-urile stau primele în DOM ca `:checked ~` să ajungă și la etichete, și
+ * la panouri. Sunt sr-only, nu ascunse, deci rămân accesibile de la tastatură.
+ * -------------------------------------------------------------------------- */
+.tabs__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    padding: 0.3125rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-line);
+    background-color: var(--color-white);
+}
+
+.tabs__label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    min-width: 6rem;
+    min-height: 2.75rem;
+    padding-inline: 1rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-muted);
+    cursor: pointer;
+    transition: background-color var(--duration) var(--ease),
+                color var(--duration) var(--ease);
+}
+
+.tabs__label:hover {
+    color: var(--color-copy);
+}
+
+.tabs__panel {
+    display: none;
+}
+
+#tab-brief:checked    ~ .tabs__list [for='tab-brief'],
+#tab-creators:checked ~ .tabs__list [for='tab-creators'],
+#tab-content:checked  ~ .tabs__list [for='tab-content'],
+#tab-results:checked  ~ .tabs__list [for='tab-results'] {
+    background-color: var(--color-primary);
+    color: var(--color-dark);
+}
+
+#tab-brief:checked    ~ .tabs__panels #panel-brief,
+#tab-creators:checked ~ .tabs__panels #panel-creators,
+#tab-content:checked  ~ .tabs__panels #panel-content,
+#tab-results:checked  ~ .tabs__panels #panel-results {
+    display: block;
+}
+
+/* Inelul de focus merge pe etichetă, pentru că input-ul e în afara ecranului.
+   Scris pe fiecare tab, nu global: un inel pe toate patru deodată nu spune
+   nimănui unde se află. */
+#tab-brief:focus-visible    ~ .tabs__list [for='tab-brief'],
+#tab-creators:focus-visible ~ .tabs__list [for='tab-creators'],
+#tab-content:focus-visible  ~ .tabs__list [for='tab-content'],
+#tab-results:focus-visible  ~ .tabs__list [for='tab-results'] {
+    outline: 2px solid var(--color-dark);
+    outline-offset: 2px;
+}
+
+
+/* -----------------------------------------------------------------------------
+ * Acordeon
+ *
+ * `<details name>` face acordeonul exclusiv nativ. Macheta arată „+" care devine
+ * „−", nu săgeata rotativă din varianta 1 — o linie verticală care dispare.
+ * -------------------------------------------------------------------------- */
+.accordion__item {
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-md);
+    background-color: var(--color-white);
+    transition: border-color var(--duration) var(--ease);
+}
+
+.accordion__item + .accordion__item {
+    margin-top: 0.625rem;
+}
+
+.accordion__item[open] {
+    border-color: rgba(255, 127, 2, 0.5);
+}
+
+.accordion__summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 3.25rem;
+    padding: 0.75rem 1.125rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    cursor: pointer;
+    list-style: none;
+}
+
+.accordion__summary::-webkit-details-marker {
+    display: none;
+}
+
+.accordion__icon {
+    position: relative;
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+}
+
+.accordion__icon::before,
+.accordion__icon::after {
+    content: '';
+    position: absolute;
+    inset: 50% 0 auto 0;
+    height: 1.5px;
+    background-color: var(--color-primary);
+    border-radius: 2px;
+    transition: transform var(--duration) var(--ease);
+}
+
+/* Bara verticală se rotește la orizontală, unde se suprapune peste cealaltă —
+   „+" devine „−" într-o singură mișcare, fără schimb de glif. */
+.accordion__icon::after {
+    transform: rotate(90deg);
+}
+
+.accordion__item[open] .accordion__icon::after {
+    transform: rotate(0deg);
+}
+
+.accordion__answer {
+    padding: 0 1.125rem 1.125rem;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--color-muted);
+}
+
+.accordion__item::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition: block-size var(--duration) var(--ease),
+                content-visibility var(--duration) var(--ease) allow-discrete;
+}
+
+.accordion__item[open]::details-content {
+    block-size: auto;
+}
+
+
+/* -----------------------------------------------------------------------------
+ * Footer
+ * -------------------------------------------------------------------------- */
+.site-footer {
+    background-color: var(--color-dark);
+    color: var(--color-white);
+}
+
+.site-footer__grid {
+    display: grid;
+    gap: 2rem;
+}
+
+@media (min-width: 640px) {
+    .site-footer__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2.5rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .site-footer__grid {
+        grid-template-columns: 1.6fr repeat(4, minmax(0, 1fr));
+    }
+}
+
+.site-footer h2 {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-white);
+}
+
+.site-footer nav {
+    margin-top: 0.75rem;
+}
+
+.site-footer nav a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.62);
+    transition: color var(--duration) var(--ease);
+}
+
+.site-footer nav a:hover {
+    color: var(--color-primary);
+}
+
+.site-footer__legal {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-line-dark);
+    font-size: 0.8125rem;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.site-footer__legal a {
+    display: inline-block;
+    padding-block: 0.5rem;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: rgba(255, 255, 255, 0.28);
+}
+
+.site-footer__legal a:hover {
+    color: var(--color-primary);
+}
+
+/* Rețele sociale: cerc conturat, ca badge-urile de iconiță ale machetei. */
+.social {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+}
+
+.social a {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-line-dark);
+    font-size: 1rem;
+    transition: border-color var(--duration) var(--ease),
+                background-color var(--duration) var(--ease);
+}
+
+.social a:hover {
+    border-color: var(--color-primary);
+    background-color: rgba(255, 127, 2, 0.12);
+}

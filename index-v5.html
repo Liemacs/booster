@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>FOXCO Bloggers — lansați campanii publicitare cu creatori din toată Moldova</title>
+    <meta name="description" content="Descrieți sarcina în cuvinte obișnuite. FOXCO AI formează brief-ul, creatorii depun singuri cereri, iar dumneavoastră alegeți cu cine lucrați. Buget, termene și rezultate — vizibile de la prima zi.">
+
+    <link rel="alternate" hreflang="ro" href="/">
+    <link rel="alternate" hreflang="x-default" href="/">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link rel="stylesheet" href="assets/css/v5/tokens.css">
+    <link rel="stylesheet" href="assets/css/v5/base.css">
+    <link rel="stylesheet" href="assets/css/v5/components.css">
+    <link rel="stylesheet" href="assets/css/v5/sections.css">
+
+    <meta name="theme-color" content="#151516">
+</head>
+<body>
+
+<!-- =========================================================================
+     SPRITE DE ICONIȚE
+
+     Iconițele marcate „(machetă)" sunt path-urile exportate din Figma, nu
+     redesenate. Cele patru controale de fereastră ale browser-ului (bară
+     laterală, înainte/înapoi, partajare, tab nou) nu există în export și sunt
+     desenate aici ca decor de crom — nu transportă informație, fiecare are
+     `aria-hidden`.
+     ====================================================================== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+        <!-- (machetă) săgeata din butonul primar -->
+        <symbol id="i-arrow" viewBox="0 0 6.75 6.75"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.875,0.75c-0.21,0 -0.38,-0.1679 -0.38,-0.375c0,-0.2071 0.17,-0.375 0.38,-0.375h4.5c0.21,0 0.37,0.1679 0.37,0.375v4.5c0,0.2071 -0.16,0.375 -0.37,0.375c-0.21,0 -0.38,-0.1679 -0.38,-0.375v-3.5947l-5.35,5.3599c-0.15,0.1464 -0.39,0.1464 -0.54,0c-0.14,-0.1465 -0.14,-0.3839 0,-0.5304l5.36,-5.3598z"/></symbol>
+
+        <!-- (machetă) comutatorul de preferințe din antet. Path-urile sunt
+             exact cele din export; singura schimbare este scoaterea lui
+             `fill="white"` de pe fiecare, ca iconița să ia culoarea din
+             `currentColor` — altfel ar rămâne albă și la hover, și pe orice
+             fundal deschis de mai târziu. -->
+        <symbol id="i-sliders" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M5.25 10C5.25 8.48122 6.48122 7.25 8 7.25C9.51878 7.25 10.75 8.48122 10.75 10C10.75 11.5188 9.51878 12.75 8 12.75C6.48122 12.75 5.25 11.5188 5.25 10ZM8 8.75C7.30964 8.75 6.75 9.30964 6.75 10C6.75 10.6904 7.30964 11.25 8 11.25C8.69036 11.25 9.25 10.6904 9.25 10C9.25 9.30964 8.69036 8.75 8 8.75Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M16 16.75C14.4812 16.75 13.25 15.5188 13.25 14C13.25 12.4812 14.4812 11.25 16 11.25C17.5188 11.25 18.75 12.4812 18.75 14C18.75 15.5188 17.5188 16.75 16 16.75ZM14.75 14C14.75 14.6904 15.3096 15.25 16 15.25C16.6904 15.25 17.25 14.6904 17.25 14C17.25 13.3096 16.6904 12.75 16 12.75C15.3096 12.75 14.75 13.3096 14.75 14Z"/><path d="M8 13.25C8.41421 13.25 8.75 13.5858 8.75 14V19C8.75 19.4142 8.41421 19.75 8 19.75C7.58579 19.75 7.25 19.4142 7.25 19V14C7.25 13.5858 7.58579 13.25 8 13.25Z"/><path d="M16.75 10C16.75 10.4142 16.4142 10.75 16 10.75C15.5858 10.75 15.25 10.4142 15.25 10V5C15.25 4.58579 15.5858 4.25 16 4.25C16.4142 4.25 16.75 4.58579 16.75 5V10Z"/><path d="M8 4.25C8.41421 4.25 8.75 4.58579 8.75 5V6C8.75 6.41421 8.41421 6.75 8 6.75C7.58579 6.75 7.25 6.41421 7.25 6V5C7.25 4.58579 7.58579 4.25 8 4.25Z"/><path d="M16.75 19C16.75 19.4142 16.4142 19.75 16 19.75C15.5858 19.75 15.25 19.4142 15.25 19V18C15.25 17.5858 15.5858 17.25 16 17.25C16.4142 17.25 16.75 17.5858 16.75 18V19Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M11.9426 1.25H12.0574C14.3658 1.24999 16.1748 1.24998 17.5863 1.43975C19.031 1.63399 20.1711 2.03933 21.0659 2.93414C21.9607 3.82895 22.366 4.96897 22.5603 6.41371C22.75 7.82519 22.75 9.63423 22.75 11.9426V12.0574C22.75 14.3658 22.75 16.1748 22.5603 17.5863C22.366 19.031 21.9607 20.1711 21.0659 21.0659C20.1711 21.9607 19.031 22.366 17.5863 22.5603C16.1748 22.75 14.3658 22.75 12.0574 22.75H11.9426C9.63423 22.75 7.82519 22.75 6.41371 22.5603C4.96897 22.366 3.82895 21.9607 2.93414 21.0659C2.03933 20.1711 1.63399 19.031 1.43975 17.5863C1.24998 16.1748 1.24999 14.3658 1.25 12.0574V11.9426C1.24999 9.63423 1.24998 7.82519 1.43975 6.41371C1.63399 4.96897 2.03933 3.82895 2.93414 2.93414C3.82895 2.03933 4.96897 1.63399 6.41371 1.43975C7.82519 1.24998 9.63423 1.24999 11.9426 1.25ZM6.61358 2.92637C5.33517 3.09825 4.56445 3.42514 3.9948 3.9948C3.42514 4.56445 3.09825 5.33517 2.92637 6.61358C2.75159 7.91356 2.75 9.62178 2.75 12C2.75 14.3782 2.75159 16.0864 2.92637 17.3864C3.09825 18.6648 3.42514 19.4355 3.9948 20.0052C4.56445 20.5749 5.33517 20.9018 6.61358 21.0736C7.91356 21.2484 9.62178 21.25 12 21.25C14.3782 21.25 16.0864 21.2484 17.3864 21.0736C18.6648 20.9018 19.4355 20.5749 20.0052 20.0052C20.5749 19.4355 20.9018 18.6648 21.0736 17.3864C21.2484 16.0864 21.25 14.3782 21.25 12C21.25 9.62178 21.2484 7.91356 21.0736 6.61358C20.9018 5.33517 20.5749 4.56445 20.0052 3.9948C19.4355 3.42514 18.6648 3.09825 17.3864 2.92637C16.0864 2.75159 14.3782 2.75 12 2.75C9.62178 2.75 7.91356 2.75159 6.61358 2.92637Z"/></symbol>
+
+        <!-- (machetă) scutul de urmărire și lacătul din bara de adresă -->
+        <symbol id="i-shield" viewBox="0 0 19.684 23.902"><path d="M9.8424,23.9023c0.163,0 0.461,-0.06 0.789,-0.24c6.685,-3.679 9.053,-5.354 9.053,-9.782v-9.004c0,-1.227 -0.581,-1.601 -1.504,-2.005c-1.206,-0.523 -6.135,-2.273 -7.341,-2.692c-0.313,-0.105 -0.655,-0.179 -0.997,-0.179c-0.343,0 -0.7,0.104 -0.998,0.179c-1.206,0.299 -6.135,2.184 -7.341,2.692c-0.923,0.389 -1.503,0.778 -1.503,2.005v9.004c0,4.428 2.367,6.088 9.052,9.782c0.328,0.18 0.626,0.24 0.79,0.24zM10.2444,2.2433c1.891,0.763 5.062,1.885 7.013,2.543c0.253,0.09 0.297,0.224 0.297,0.494v8.077c0,3.634 -1.593,4.592 -6.968,7.822c-0.372,0.225 -0.551,0.27 -0.73,0.27v-19.28c0.105,0 0.239,0.014 0.388,0.074z"/></symbol>
+        <symbol id="i-lock" viewBox="0 0 12.5821 18.281"><path d="M1.8531,18.2806h8.876c1.243,0 1.853,-0.609 1.853,-1.958v-6.824c0,-1.197 -0.492,-1.818 -1.477,-1.935v-2.322c0,-3.6 -2.416,-5.242 -4.808,-5.242c-2.404,0 -4.808,1.642 -4.808,5.242v2.357c-0.926,0.176 -1.489,0.786 -1.489,1.9v6.824c0,1.349 0.621,1.958 1.853,1.958zM3.4241,5.0306c0,-2.099 1.337,-3.178 2.873,-3.178c1.524,0 2.873,1.079 2.873,3.178v2.509l-5.746,0.012z"/></symbol>
+
+        <!-- (machetă) reîncărcarea paginii — desen cu contur, nu cu umplere -->
+        <symbol id="i-refresh" viewBox="0 0 14.5448 17.2821"><path d="M6.7985,0.7034l3.29,3.284l-3.29,3.285M13.8385,10.0094c0,3.628 -2.94,6.57 -6.57,6.57c-3.62,0 -6.57,-2.942 -6.57,-6.57c0,-3.628 2.95,-6.569 6.57,-6.569c0.77,0 1.65,0 2.74,0.547" stroke-width="1.406" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+
+        <!-- (machetă) editarea propriului mesaj din chat -->
+        <symbol id="i-edit" viewBox="0 0 14.0928 14.0928"><path d="M5.6043,5.6638l-0.85,2.824c-0.07,0.24 -0.01,0.501 0.17,0.678c0.13,0.13 0.3,0.2 0.48,0.2c0.07,0 0.13,-0.009 0.2,-0.029l2.82,-0.847c0.11,-0.032 0.21,-0.091 0.29,-0.171l5.18,-5.177c0.12,-0.128 0.2,-0.302 0.2,-0.482c0,-0.181 -0.08,-0.355 -0.2,-0.483l-1.98,-1.977c-0.27,-0.266 -0.7,-0.266 -0.97,0l-5.17,5.178c-0.08,0.08 -0.14,0.178 -0.17,0.286zM6.8543,6.2198l4.58,-4.574l1.01,1.014l-4.57,4.574l-1.45,0.433z"/><path d="M13.4143,6.3648c-0.38,0 -0.69,0.305 -0.69,0.682v4.546c0,0.627 -0.5,1.136 -1.13,1.136h-9.09c-0.63,0 -1.14,-0.509 -1.14,-1.136v-9.092c0,-0.627 0.51,-1.137 1.14,-1.137h4.54c0.38,0 0.68,-0.305 0.68,-0.682c0,-0.376 -0.3,-0.682 -0.68,-0.682h-4.54c-1.38,0 -2.5,1.122 -2.5,2.501v9.092c0,1.378 1.12,2.5 2.5,2.5h9.09c1.38,0 2.5,-1.122 2.5,-2.5v-4.546c0,-0.377 -0.31,-0.682 -0.68,-0.682z"/></symbol>
+
+        <!-- (machetă) bagheta din câmpul de prompt — contur plus stele umplute -->
+        <symbol id="i-wand" viewBox="0 0 28.125 28.125"><path d="M19.6435,4.5743l-15.083,15.09c-0.609,0.61 -0.609,1.59 -0.001,2.2l1.695,1.71c0.611,0.6 1.6,0.6 2.211,0l15.081,-15.1c0.61,-0.6 0.61,-1.59 0.002,-2.2l-1.693,-1.7c-0.61,-0.61 -1.601,-0.62 -2.212,0z" fill="none" stroke="currentColor" stroke-width="1.75781" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.2285,8.3743l3.516,3.52" fill="none" stroke="currentColor" stroke-width="1.75781" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.3175,5.4543l-1.478,-0.49l-0.494,-1.48c-0.159,-0.48 -0.951,-0.48 -1.111,0l-0.494,1.48l-1.478,0.49c-0.239,0.08 -0.401,0.31 -0.401,0.56c0,0.25 0.162,0.47 0.401,0.55l1.478,0.5l0.494,1.48c0.08,0.24 0.303,0.39 0.555,0.39c0.251,0 0.476,-0.15 0.555,-0.39l0.493,-1.48l1.478,-0.5c0.239,-0.08 0.402,-0.3 0.402,-0.55c0,-0.25 -0.161,-0.48 -0.4,-0.56z"/><path d="M26.0275,18.7343l-1.973,-0.66l-0.658,-1.96c-0.214,-0.65 -1.269,-0.65 -1.483,0l-0.658,1.96l-1.973,0.66c-0.319,0.11 -0.534,0.41 -0.534,0.73c0,0.35 0.215,0.64 0.534,0.75l1.973,0.66l0.658,1.97c0.106,0.33 0.406,0.53 0.742,0.53c0.336,0 0.635,-0.2 0.743,-0.53l0.657,-1.97l1.974,-0.66c0.318,-0.1 0.534,-0.4 0.534,-0.75c0,-0.32 -0.217,-0.62 -0.536,-0.73z"/><path d="M14.4535,3.9043c0.646,0 1.171,-0.53 1.171,-1.17c0,-0.64 -0.525,-1.17 -1.171,-1.17c-0.647,0 -1.172,0.53 -1.172,1.17c0,0.64 0.525,1.17 1.172,1.17z"/></symbol>
+
+        <!-- (machetă) trimiterea și dictarea -->
+        <symbol id="i-send" viewBox="0 0 20.1569 20.1583"><path fill-rule="evenodd" clip-rule="evenodd" d="M19.9796,4.1219c0.85,-2.44 -1.48,-4.8 -3.92,-3.94l-14,4.93c-2.69,0.95 -2.76,4.75 -0.12,5.8h0.02l4.64,1.73c0.44,0.17 0.78,0.52 0.95,0.97l1.8,4.55c1.02,2.7 4.83,2.65 5.78,-0.08zM16.5296,1.5119c1.31,-0.47 2.59,0.8 2.12,2.14l-4.85,13.97c-0.52,1.49 -2.58,1.51 -3.14,0.04l-1.8,-4.55c-0.07,-0.2 -0.16,-0.38 -0.27,-0.55l3.39,-3.39c0.28,-0.28 0.28,-0.72 0,-1c-0.27,-0.27 -0.72,-0.27 -0.99,0l-3.4,3.4c-0.15,-0.09 -0.31,-0.17 -0.47,-0.24l-0.02,-0.01l-4.64,-1.72c-1.44,-0.58 -1.39,-2.65 0.07,-3.16z"/></symbol>
+        <symbol id="i-mic" viewBox="0 0 18.457 21.6211"><path fill-rule="evenodd" clip-rule="evenodd" d="M3.166,6.0599c0,-3.34 2.71,-6.06 6.06,-6.06c3.35,0 6.07,2.72 6.07,6.06v3.17c0,3.35 -2.72,6.06 -6.07,6.06c-3.35,0 -6.06,-2.71 -6.06,-6.06zM4.816,5.2699h1.25c0.44,0 0.79,0.36 0.79,0.79c0,0.44 -0.35,0.8 -0.79,0.8h-1.32v1.58h1.32c0.44,0 0.79,0.35 0.79,0.79c0,0.44 -0.35,0.79 -0.79,0.79h-1.25c0.37,2.1 2.21,3.69 4.41,3.69c2.21,0 4.04,-1.59 4.42,-3.69h-2.84c-0.43,0 -0.79,-0.35 -0.79,-0.79c0,-0.44 0.36,-0.79 0.79,-0.79h2.9v-1.58h-2.9c-0.43,0 -0.79,-0.36 -0.79,-0.8c0,-0.43 0.36,-0.79 0.79,-0.79h2.84c-0.38,-2.09 -2.21,-3.69 -4.42,-3.69c-2.2,0 -4.04,1.6 -4.41,3.69zM0.796,7.3799c0.43,0 0.79,0.36 0.79,0.79v1.06c0,4.22 3.42,7.65 7.64,7.65c4.23,0 7.65,-3.43 7.65,-7.65v-1.06c0,-0.43 0.35,-0.79 0.79,-0.79c0.44,0 0.79,0.36 0.79,0.79v1.06c0,4.83 -3.71,8.79 -8.44,9.19v2.41c0,0.44 -0.35,0.79 -0.79,0.79c-0.43,0 -0.79,-0.35 -0.79,-0.79v-2.41c-4.72,-0.4 -8.44,-4.36 -8.44,-9.19v-1.06c0,-0.43 0.36,-0.79 0.8,-0.79z"/></symbol>
+
+        <!-- Crom de fereastră — decor, nu export -->
+        <symbol id="i-panel" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M4 5.5h16v13H4zM9.5 5.5v13"/></symbol>
+        <symbol id="i-chevron-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M14.5 5.5 8 12l6.5 6.5"/></symbol>
+        <symbol id="i-chevron-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9.5 5.5 16 12l-6.5 6.5"/></symbol>
+        <symbol id="i-share" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3.5M8.5 7 12 3.5 15.5 7M5.5 13v6.5a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V13"/></symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M12 5.5v13M5.5 12h13"/></symbol>
+        <symbol id="i-tabs" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M8 8h12v12H8zM16 5.5H4.5v11"/></symbol>
+
+        <!-- Iconițe de secțiune. Aceleași desene ca în variantele anterioare —
+             un set consecvent pe toate machetele, ca alegerea variantei să nu
+             schimbe și limbajul de pictograme. `i-arrow` și `i-lock` NU se
+             redefinesc aici: v5 le are deja din exportul Figma, de mai sus. -->
+        <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 1a1 1 0 0 1 .95.68l1.6 4.77 4.77 1.6a1 1 0 0 1 0 1.9l-4.77 1.6-1.6 4.77a1 1 0 0 1-1.9 0l-1.6-4.77-4.77-1.6a1 1 0 0 1 0-1.9l4.77-1.6 1.6-4.77A1 1 0 0 1 12 1Z"/><path d="M19 15a.75.75 0 0 1 .71.51l.83 2.45 2.45.83a.75.75 0 0 1 0 1.42l-2.45.83-.83 2.45a.75.75 0 0 1-1.42 0l-.83-2.45-2.45-.83a.75.75 0 0 1 0-1.42l2.45-.83.83-2.45A.75.75 0 0 1 19 15Z"/></symbol>
+        <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M18.9 2.6c0-1.16-1.3-1.85-2.26-1.2L9 6.5H5a3 3 0 0 0-3 3v2.5a3 3 0 0 0 3 3h.35l1.3 6.2A2 2 0 0 0 8.6 22.8h1.6a1 1 0 0 0 .98-1.2L9.9 15h.05l6.69 4.6c.96.66 2.26-.03 2.26-1.19V2.6Z"/><path d="M21 10.25a1.25 1.25 0 1 0 0 2.5h.75a1.25 1.25 0 1 0 0-2.5H21Z"/></symbol>
+        <symbol id="i-card" viewBox="0 0 24 24"><path d="M3 4h18a2 2 0 0 1 2 2v1.5H1V6a2 2 0 0 1 2-2Z"/><path d="M1 10.5V18a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2v-7.5H1ZM5 15h4a1 1 0 1 1 0 2H5a1 1 0 1 1 0-2Z"/></symbol>
+        <symbol id="i-check-circle" viewBox="0 0 24 24"><path d="M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22Zm5.28 8.14-6 7a1.25 1.25 0 0 1-1.83.07l-3.2-3.05a1.25 1.25 0 1 1 1.73-1.81l2.24 2.14 5.16-6.02a1.25 1.25 0 1 1 1.9 1.63Z"/></symbol>
+        <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 12a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2h1Zm8-7a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h1Zm8-4a2 2 0 0 1 2 2v17a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1Z"/></symbol>
+        <symbol id="i-target" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 1C5.9 1 1 5.9 1 12s4.9 11 11 11 11-4.9 11-11S18.1 1 12 1Zm0 2.5a8.5 8.5 0 1 1 0 17 8.5 8.5 0 0 1 0-17Z"/><path fill-rule="evenodd" d="M12 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12Zm0 2.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7Z"/><circle cx="12" cy="12" r="2"/></symbol>
+        <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="6.5" r="4.5"/><path d="M9 13c-4.2 0-7.5 2.4-7.5 5.8V21a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-2.2C16.5 15.4 13.2 13 9 13Z"/><path d="M17.2 10.4a4 4 0 1 0-1.9-7.5 6.5 6.5 0 0 1 0 7.1c.58.27 1.22.4 1.9.4Z"/><path d="M18 13.6c2.6.62 4.5 2.5 4.5 4.9V20a1 1 0 0 1-1 1h-2.7c.13-.32.2-.66.2-1v-2.2c0-1.6-.38-3-1-4.2Z"/></symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 1a8.5 8.5 0 0 0-8.5 8.5c0 5.95 7.36 13.06 7.67 13.36a1.2 1.2 0 0 0 1.66 0c.31-.3 7.67-7.41 7.67-13.36A8.5 8.5 0 0 0 12 1Zm0 11.5a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z"/></symbol>
+        <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 2h5a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm11 0h5a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2ZM4 13h5a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2Zm11 0h5a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2Z"/></symbol>
+        <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 3h12.5a2 2 0 0 1 2 2v1.5H4A2.25 2.25 0 0 0 1.75 8.75V5.25A2.25 2.25 0 0 1 4 3Z"/><path d="M4 8.5h16a2 2 0 0 1 2 2v1.75h-4.75a3.75 3.75 0 0 0 0 7.5H22V21a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V10.5a2 2 0 0 1 2-2Z"/><path d="M17.25 14.25a1.75 1.75 0 0 0 0 3.5H23v-3.5h-5.75Z"/></symbol>
+        <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 1h7v5a2 2 0 0 0 2 2h5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2Zm2.5 11a1 1 0 1 0 0 2h7a1 1 0 1 0 0-2h-7Zm0 4a1 1 0 1 0 0 2h5a1 1 0 1 0 0-2h-5Z"/><path d="M15 1.4V6h4.6L15 1.4Z"/></symbol>
+        <symbol id="i-unlock" viewBox="0 0 24 24"><path d="M12 1a5.5 5.5 0 0 0-5.5 5.5V9H9V6.5a3 3 0 0 1 6 0 1.25 1.25 0 0 0 2.5 0A5.5 5.5 0 0 0 12 1Z"/><path d="M4 9h11a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V11a2 2 0 0 1 2-2Zm5.5 4.25a2 2 0 0 0-1 3.73V19a1 1 0 1 0 2 0v-2.02a2 2 0 0 0-1-3.73Z"/></symbol>
+        <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 1a1.5 1.5 0 0 1 1.5 1.5V4l6.35 1.53a1.25 1.25 0 1 1-.58 2.43L13.5 6.57V20H18a1.25 1.25 0 0 1 0 2.5H6a1.25 1.25 0 0 1 0-2.5h4.5V6.57L4.73 7.96a1.25 1.25 0 1 1-.58-2.43L10.5 4V2.5A1.5 1.5 0 0 1 12 1Z"/><path d="M4.2 9.5 1.3 15a1 1 0 0 0 .88 1.5h4.04A1 1 0 0 0 7.1 15L4.2 9.5Zm15.6 0L16.9 15a1 1 0 0 0 .88 1.5h4.04A1 1 0 0 0 22.7 15L19.8 9.5Z"/></symbol>
+        <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8.5 2.5a1.5 1.5 0 0 1 3 0v7h1V1.75a1.5 1.5 0 0 1 3 0V9.5h1V5a1.5 1.5 0 0 1 3 0v9.25C19.5 19.4 16 23 11.5 23c-3.1 0-5.2-1.9-6.7-4.9l-2.2-4.35a1.6 1.6 0 0 1 2.7-1.7l1.2 1.85V6.5a1.5 1.5 0 0 1 3 0v3h1v-7Z"/></symbol>
+        <symbol id="i-pie" viewBox="0 0 24 24"><path d="M11 1.06A11 11 0 0 0 12 23a11 11 0 0 0 10.94-10H13a2 2 0 0 1-2-2V1.06Z"/><path d="M14 1.32V10h8.68A11 11 0 0 0 14 1.32Z"/></symbol>
+        <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M5 2h14a2 2 0 0 1 1.9 1.37L22.9 10H16a1 1 0 0 0-1 1 3 3 0 1 1-6 0 1 1 0 0 0-1-1H1.1l2-6.63A2 2 0 0 1 5 2Z"/><path d="M1 12.5V19a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2v-6.5h-6.1a5 5 0 0 1-9.8 0H1Z"/></symbol>
+        <symbol id="i-pen" viewBox="0 0 24 24"><path d="M17.6 2.4a3 3 0 0 1 4.24 4.24l-1.42 1.41-4.24-4.24 1.42-1.41ZM14.77 5.23 3.4 16.6a2 2 0 0 0-.5.86l-1.36 4.5a1 1 0 0 0 1.25 1.25l4.5-1.36a2 2 0 0 0 .86-.5L19.5 9.47l-4.73-4.24Z"/></symbol>
+        <symbol id="i-video" viewBox="0 0 24 24"><path d="M3 3h18a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm7 5.2v7.6c0 .63.7 1.01 1.23.67l6-3.8a.8.8 0 0 0 0-1.34l-6-3.8A.8.8 0 0 0 10 8.2Z"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M20.3 5.7a1.25 1.25 0 0 1 0 1.77L10.05 17.72a1.25 1.25 0 0 1-1.77 0L3.7 13.14a1.25 1.25 0 1 1 1.77-1.77l3.7 3.7 9.36-9.37a1.25 1.25 0 0 1 1.77 0Z"/></symbol>
+        <symbol id="i-search" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M10.5 2a8.5 8.5 0 1 0 5.05 15.34l4.57 4.57a1.25 1.25 0 0 0 1.76-1.76l-4.57-4.57A8.5 8.5 0 0 0 10.5 2Zm0 2.5a6 6 0 1 1 0 12 6 6 0 0 1 0-12Z"/></symbol>
+    </defs>
+</svg>
+
+<a class="skip-link" href="#main">Sari la conținut</a>
+
+<!-- =========================================================================
+     00 · ANTET
+     ====================================================================== -->
+<header class="site-header">
+    <!-- Starea meniului mobil stă pe un checkbox: build fără JavaScript.
+         `sr-only`, nu `display:none`, ca input-ul să rămână focusabil. -->
+    <input type="checkbox" id="nav-state" class="sr-only" aria-label="Deschide meniul">
+
+    <div class="site-header__bar container">
+        <a href="#top" class="logo" aria-label="FOXCO Bloggers — pagina principală">
+            <img src="assets/img/v5/logo-foxco-bloggers.svg" width="115" height="50" alt="FOXCO Bloggers">
+        </a>
+
+        <nav class="site-nav" aria-label="Navigație principală">
+            <a href="#cum-functioneaza">Pentru branduri</a>
+            <a href="#platforma">Cum funcționează</a>
+            <a href="#creatori">Pentru creatori</a>
+            <a href="#cazuri">Cazuri</a>
+            <a href="#faq">FAQ</a>
+        </nav>
+
+        <div class="site-header__actions">
+            <button type="button" class="icon-btn" aria-label="Preferințe de afișare">
+                <svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg>
+            </button>
+
+            <a href="#" class="btn btn--ghost">Intră in cabinet</a>
+
+            <a href="#creeaza" class="btn btn--primary">
+                Creează campanie
+                <span class="btn__badge" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span>
+            </a>
+        </div>
+
+        <label class="nav-toggle" for="nav-state">
+            <span class="nav-toggle__glyph" aria-hidden="true"></span>
+            <span class="sr-only">Meniu</span>
+        </label>
+    </div>
+
+    <div class="site-header__drawer container">
+        <div>
+            <div class="nav-drawer">
+                <nav aria-label="Navigație mobilă">
+                    <a href="#cum-functioneaza">Pentru branduri</a>
+                    <a href="#platforma">Cum funcționează</a>
+                    <a href="#creatori">Pentru creatori</a>
+                    <a href="#cazuri">Cazuri</a>
+                    <a href="#faq">FAQ</a>
+                </nav>
+                <a href="#" class="btn btn--ghost">Intră in cabinet</a>
+                <a href="#creeaza" class="btn btn--primary">Creează campanie</a>
+            </div>
+        </div>
+    </div>
+</header>
+
+
+<main id="main">
+
+    <!-- =====================================================================
+         01 · HERO
+         ================================================================== -->
+    <section class="hero" id="top">
+        <span class="hero__glow" aria-hidden="true"></span>
+        <span class="hero__grid" aria-hidden="true"></span>
+
+        <div class="hero__inner container">
+            <div class="hero__copy">
+                <!-- Pastila în două segmente de deasupra titlului. Padding
+                     asimetric, pentru că segmentul din stânga își aduce
+                     propriul spațiu. -->
+                <p class="badge">
+                    <span class="badge__tag">FOXCO AI</span>
+                    Brief în cinci întrebări. Cereri fără căutare manuală.
+                </p>
+
+                <h1 class="hero__title">Lansați campanii publicitare cu creatori din <em>toată Moldova</em></h1>
+
+                <p class="hero__lead">
+                    Descrieți sarcina în cuvinte obișnuite. FOXCO AI formează brief-ul, creatorii
+                    depun singuri cereri, iar dumneavoastră alegeți cu cine lucrați. Buget, termene
+                    și rezultate — vizibile de la prima zi.
+                </p>
+
+                <!-- Numele platformelor, fără pictograme de brand: logourile
+                     Instagram, TikTok și Facebook au reguli proprii de utilizare,
+                     iar o aproximare desenată de noi ar fi un semn fabricat. Se
+                     înlocuiesc cu fișierele oficiale ale fiecărei platforme. -->
+                <p class="hero__platforms">
+                    <span>Instagram</span>
+                    <span>TikTok</span>
+                    <span>Facebook</span>
+                </p>
+            </div>
+
+            <div class="hero__actions">
+                <a href="#creeaza" class="btn btn--primary btn--lg">Creează campanie</a>
+                <a href="#creatori" class="btn btn--ghost btn--lg">Sunt creator</a>
+            </div>
+
+            <!--
+                Mockup-ul de browser.
+
+                ANIMAȚIE / DEMONSTRAȚIE STATICĂ, nu componentă funcțională: un
+                widget AI public fără autentificare cere limitare de frecvență și
+                protecție anti-abuz, decizii de backend încă neluate. Câmpul este
+                un `input` real ca să se poată face focus de la tastatură, dar nu
+                trimite nimic.
+            -->
+            <div class="hero__mockup">
+                <div class="browser">
+                    <div class="browser__bar">
+                        <span class="browser__lights" aria-hidden="true"><span></span><span></span><span></span></span>
+
+                        <span class="browser__tools" aria-hidden="true">
+                            <svg class="icon"><use href="#i-panel"/></svg>
+                            <svg class="icon"><use href="#i-chevron-left"/></svg>
+                            <svg class="icon"><use href="#i-chevron-right"/></svg>
+                        </span>
+
+                        <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+
+                        <p class="browser__url">
+                            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-lock"/></svg>
+                            <span class="browser__url-text">https://foxco.md/brief</span>
+                            <svg class="icon icon--sm icon--stroke browser__refresh" aria-hidden="true"><use href="#i-refresh"/></svg>
+                        </p>
+
+                        <span class="browser__tools" aria-hidden="true">
+                            <svg class="icon"><use href="#i-share"/></svg>
+                            <svg class="icon"><use href="#i-plus"/></svg>
+                            <svg class="icon"><use href="#i-tabs"/></svg>
+                        </span>
+                    </div>
+
+                    <div class="browser__body">
+                        <div class="chat">
+                            <article class="chat__msg chat__msg--user">
+                                <span class="chat__avatar">
+                                    <!-- SUBSTITUT. Fiecare portret publicat cere acordul scris al
+                                         persoanei din cadru (caiet de sarcini §11.1). -->
+                                    <img src="assets/img/v5/avatar-client.png" width="39" height="39" alt="">
+                                </span>
+                                <p class="chat__meta"><span class="chat__author">You</span><span class="chat__time">1 min ago</span></p>
+                                <p class="chat__bubble">
+                                    O linie nouă de cosmetice. Instagram + TikTok. Buget €2 000.
+                                    <svg class="icon icon--xs" aria-hidden="true"><use href="#i-edit"/></svg>
+                                </p>
+                            </article>
+
+                            <article class="chat__msg chat__msg--ai">
+                                <span class="chat__avatar">
+                                    <img src="assets/img/v5/avatar-foxco-ai.svg" width="24" height="24" alt="">
+                                </span>
+                                <p class="chat__meta"><span class="chat__author">Response</span><span class="chat__time">Just now</span></p>
+                                <div class="chat__answer">
+                                    <p>Am reținut produsul, platformele și bugetul. Începem să formăm campania. Care este obiectivul principal?</p>
+                                    <p class="chat__chips">
+                                        <span class="chat__chip">Notorietate</span>
+                                        <span class="chat__chip">Vânzări</span>
+                                        <span class="chat__chip">Lansare produs</span>
+                                        <span class="chat__chip">Trafic</span>
+                                    </p>
+                                </div>
+                            </article>
+
+                            <article class="chat__msg chat__msg--user">
+                                <span class="chat__avatar">
+                                    <img src="assets/img/v5/avatar-client.png" width="39" height="39" alt="">
+                                </span>
+                                <p class="chat__meta"><span class="chat__author">You</span><span class="chat__time">1 min ago</span></p>
+                                <p class="chat__bubble">
+                                    Notorietate. Vrem să se afle că am lansat.
+                                    <svg class="icon icon--xs" aria-hidden="true"><use href="#i-edit"/></svg>
+                                </p>
+                            </article>
+
+                            <article class="chat__msg chat__msg--ai">
+                                <span class="chat__avatar">
+                                    <img src="assets/img/v5/avatar-foxco-ai.svg" width="24" height="24" alt="">
+                                </span>
+                                <p class="chat__meta"><span class="chat__author">Response</span><span class="chat__time">Just now</span></p>
+                                <div class="chat__answer">
+                                    <p>Ce formate vă interesează?</p>
+                                    <p class="chat__chips">
+                                        <span class="chat__chip">Reels</span>
+                                        <span class="chat__chip">Stories</span>
+                                        <span class="chat__chip">Video TickTok</span>
+                                        <span class="chat__chip">Postare feed</span>
+                                    </p>
+                                </div>
+                            </article>
+                        </div>
+
+                        <div class="prompt">
+                            <div class="prompt__field">
+                                <svg class="icon icon--lg prompt__wand" aria-hidden="true"><use href="#i-wand"/></svg>
+                                <label class="sr-only" for="prompt">Descrieți sarcina campaniei</label>
+                                <input class="prompt__input" id="prompt" type="text" autocomplete="off"
+                                       placeholder="Reels și Stories pe Instagram, un video pe Tik">
+                                <button type="button" class="prompt__send" aria-label="Trimite mesajul">
+                                    <svg class="icon icon--sm" aria-hidden="true"><use href="#i-send"/></svg>
+                                </button>
+                            </div>
+                            <button type="button" class="prompt__mic" aria-label="Dictează mesajul">
+                                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-mic"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         02 · BARA DE ÎNCREDERE
+
+         Stă imediat sub mockup: hero-ul promite, iar rândul acesta este primul
+         lucru care susține promisiunea. De aceea are spațiere strânsă — face
+         parte din hero ca argument, nu este o secțiune de sine stătătoare.
+         ================================================================== -->
+    <section class="section section--tight">
+        <div class="container">
+            <p class="note trust__label">Ne aleg</p>
+
+            <!-- SUBSTITUTE. §11.1: fiecare brand menționat public cere acord
+                 scris, obținerea lui este a Beneficiarului și condiționează
+                 publicarea. Casetele rămân goale intenționat — un logo desenat
+                 de noi ar fi un semn fabricat. -->
+            <div class="logo-row" role="group" aria-label="Branduri care lucrează cu FOXCO Bloggers">
+                <span class="logo-row__item">Logo client</span>
+                <span class="logo-row__item">Logo client</span>
+                <span class="logo-row__item">Logo client</span>
+                <span class="logo-row__item">Logo client</span>
+                <span class="logo-row__item">Logo client</span>
+                <span class="logo-row__item">Logo client</span>
+            </div>
+
+            <div class="metrics">
+                <div class="metric"><p class="stat">300+</p><p class="metric__label">creatori înregistrați</p></div>
+                <div class="metric"><p class="stat">Moldova</p><p class="metric__label">Chișinău și regiunile</p></div>
+                <div class="metric"><p class="stat">3</p><p class="metric__label">TikTok · Instagram · Facebook</p></div>
+                <div class="metric"><p class="stat">1</p><p class="metric__label">cabinet pentru toată campania</p></div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- =====================================================================
+         03 · CUM FUNCȚIONEAZĂ — cei cinci pași
+         ================================================================== -->
+    <section class="section" id="cum-functioneaza">
+        <div class="container">
+            <div class="section-head">
+                <span class="pill">Cum funcționează</span>
+                <h2 class="h2">De la idee la rezultat, într-un singur proces</h2>
+                <p class="lead">Mai întâi mecanica întreagă. Fiecare etapă se deschide în detaliu mai jos.</p>
+            </div>
+
+            <!-- Firul care leagă pașii este desenat pe container, nu pe fiecare
+                 card: pe un rând de cinci trebuie să treacă PRINTRE ei, iar o
+                 bordură pe card ar desena cinci segmente rupte. -->
+            <ol class="steps">
+                <li class="card step">
+                    <p class="step__num">01</p>
+                    <span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg></span>
+                    <h3 class="card__title">Creați brief-ul</h3>
+                    <p class="card__body">Cu ajutorul FOXCO AI. Întrebările vin pe rând, dumneavoastră indicați bugetul.</p>
+                </li>
+
+                <li class="card step">
+                    <p class="step__num">02</p>
+                    <span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-megaphone"/></svg></span>
+                    <h3 class="card__title">Publicați proiectul</h3>
+                    <p class="card__body">Proiectul devine deschis pentru cererile creatorilor înregistrați.</p>
+                </li>
+
+                <li class="card step">
+                    <p class="step__num">03</p>
+                    <span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-card"/></svg></span>
+                    <h3 class="card__title">Activați campania</h3>
+                    <p class="card__body">Plata deblochează accesul la cererile deja primite.</p>
+                </li>
+
+                <li class="card step">
+                    <p class="step__num">04</p>
+                    <span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg></span>
+                    <h3 class="card__title">Alegeți creatorii</h3>
+                    <p class="card__body">Deschideți cartelele și decideți singur cu cine lucrați.</p>
+                </li>
+
+                <li class="card step">
+                    <p class="step__num">05</p>
+                    <span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg></span>
+                    <h3 class="card__title">Primiți rezultatul</h3>
+                    <p class="card__body">Conținut publicat, linkuri și statistica de vizualizări.</p>
+                </li>
+            </ol>
+
+            <div class="actions actions--center">
+                <a href="#creeaza" class="btn btn--primary">
+                    Începe crearea campaniei
+                    <span class="btn__badge" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- =====================================================================
+         04 · FOXCO AI
+         ================================================================== -->
+    <section class="section">
+        <div class="container">
+            <div class="split split--swap">
+                <div class="split__copy">
+                    <span class="pill">FOXCO AI</span>
+                    <h2 class="h2">Nu trebuie să redactați singur tema tehnică</h2>
+                    <p class="lead">
+                        Povestiți despre sarcină în cuvinte obișnuite. Asistentul pune întrebările
+                        pe rând și formează structura campaniei. Rămâne editabilă oricând înainte
+                        de publicare.
+                    </p>
+                    <div class="actions">
+                        <a href="#creeaza" class="btn btn--primary">
+                            Creează brief cu AI
+                            <span class="btn__badge" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Listă STATICĂ, nu widget funcțional: un asistent public fără
+                     autentificare cere limitare de frecvență și protecție
+                     anti-abuz — decizii de backend încă neluate. `role="img"` cu
+                     descriere, ca cititorul de ecran să primească sensul
+                     întreg, nu șapte fragmente. -->
+                <div class="panel" role="img"
+                     aria-label="Întrebările pe care le pune asistentul: ce promovăm, care este obiectivul campaniei, cine este audiența, unde se află, ce platforme și ce buget. Rezultatul este un brief gata.">
+                    <p class="panel__label">Crearea brief-ului cu AI</p>
+                    <div class="ai-list">
+                        <p class="ai-list__item"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-target"/></svg> Ce promovăm?</p>
+                        <p class="ai-list__item"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-chart"/></svg> Care este obiectivul campaniei?</p>
+                        <p class="ai-list__item"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-users"/></svg> Cine este audiența?</p>
+                        <p class="ai-list__item"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-pin"/></svg> Unde se află audiența?</p>
+                        <p class="ai-list__item"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-grid"/></svg> Ce platforme?</p>
+                        <p class="ai-list__item"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-wallet"/></svg> Ce buget?</p>
+                        <p class="ai-list__item ai-list__item--done"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-file"/></svg> Brief gata!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- =====================================================================
+         05 · CERERILE CREATORILOR
+
+         §2.1: nimic nu se blochează fără explicație — un element indisponibil
+         arată motivul ȘI condiția de deblocare.
+         ================================================================== -->
+    <section class="section">
+        <div class="container">
+            <div class="split">
+                <div class="split__copy">
+                    <span class="pill">Logică de marketplace</span>
+                    <h2 class="h2">Creatorii potriviți depun singuri cereri</h2>
+                    <p class="lead">
+                        După publicarea proiectului, creatorii înregistrați îl văd și pot depune
+                        cerere. După activarea campaniei primiți acces la cartelele lor și alegeți
+                        participanții.
+                    </p>
+                    <div class="actions">
+                        <a href="#cum-functioneaza" class="link-arrow">
+                            Cum funcționează?
+                            <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="panel requests">
+                    <div class="requests__head">
+                        <strong>Cereri pentru campania dumneavoastră</strong>
+                        <span class="pill pill--accent">7 noi</span>
+                    </div>
+
+                    <div class="requests__list">
+                        <div class="request">
+                            <span class="avatar"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-users"/></svg></span>
+                            <span class="who"><strong>@creator_lifestyle</strong><span>Instagram · Lifestyle</span></span>
+                            <svg class="icon icon--sm request__lock" aria-hidden="true"><use href="#i-lock"/></svg>
+                            <span class="sr-only">Blocat până la activarea campaniei</span>
+                        </div>
+
+                        <div class="request">
+                            <span class="avatar"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-users"/></svg></span>
+                            <span class="who"><strong>@beauty.tok</strong><span>TikTok · Beauty</span></span>
+                            <svg class="icon icon--sm request__lock" aria-hidden="true"><use href="#i-lock"/></svg>
+                            <span class="sr-only">Blocat până la activarea campaniei</span>
+                        </div>
+
+                        <!-- Cartela deblocată, ultima: rândul se citește ca un
+                             „înainte / după", nu ca un zid de lacăte. -->
+                        <div class="request request--open">
+                            <span class="avatar"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-users"/></svg></span>
+                            <span class="who"><strong>@food.moldova</strong><span>Instagram · 18,4K · Chișinău</span></span>
+                            <svg class="icon icon--sm request__lock" aria-hidden="true"><use href="#i-unlock"/></svg>
+                            <span class="sr-only">Deblocat</span>
+                        </div>
+                    </div>
+
+                    <p class="note">
+                        Cartelele se deschid după activarea campaniei prin plată. Până atunci
+                        vedeți doar numărul de cereri.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- =====================================================================
+         06 · TOATĂ CAMPANIA ÎNTR-UN SINGUR LOC
+
+         Tab-uri pe input-uri radio, fără JavaScript. Input-urile stau primele
+         în DOM ca `:checked ~` să ajungă și la etichete, și la panouri.
+         ================================================================== -->
+    <section class="section" id="platforma">
+        <div class="container">
+            <div class="section-head">
+                <span class="pill">Toată platforma</span>
+                <h2 class="h2">Toată campania într-un singur loc</h2>
+                <p class="lead">
+                    Un singur bloc de lucru în locul a patru secțiuni separate. În orice moment
+                    vedeți în ce etapă vă aflați, ce trebuie făcut și până când.
+                </p>
+            </div>
+
+            <div class="tabs">
+                <input type="radio" name="campaign-tab" id="tab-brief" class="sr-only" checked>
+                <input type="radio" name="campaign-tab" id="tab-creators" class="sr-only">
+                <input type="radio" name="campaign-tab" id="tab-content" class="sr-only">
+                <input type="radio" name="campaign-tab" id="tab-results" class="sr-only">
+
+                <div class="tabs__list">
+                    <label class="tabs__label" for="tab-brief">Brief</label>
+                    <label class="tabs__label" for="tab-creators">Creatori</label>
+                    <label class="tabs__label" for="tab-content">Conținut</label>
+                    <label class="tabs__label" for="tab-results">Rezultate</label>
+                </div>
+
+                <div class="tabs__panels">
+                    <div class="tabs__panel">
+                        <div class="campaign">
+                            <div class="campaign__col">
+                                <p class="panel__label">Campanie</p>
+                                <p class="campaign__value">Lansarea unei linii noi de cosmetice</p>
+                                <dl>
+                                    <div><dt>Status</dt><dd><span class="badge-status">Ciornă</span></dd></div>
+                                    <div><dt>Perioadă</dt><dd>01.06 – 30.06</dd></div>
+                                </dl>
+                            </div>
+
+                            <div class="campaign__col">
+                                <p class="panel__label">Buget</p>
+                                <!--
+                                    Valuta este EUR, nu MDL. Răspunsurile la
+                                    întrebările de lansare (05.08.2026, §1.4):
+                                    clientul vede bugetul și tarifele în EUR, iar
+                                    echivalentul în MDL apare EXCLUSIV la etapa
+                                    plății efective, la cursul BNM fixat la data
+                                    rezervării fondurilor campaniei.
+                                -->
+                                <p class="campaign__value">€2 000</p>
+                                <div class="budget-bar" aria-hidden="true"><span style="flex:75"></span><span style="flex:25"></span></div>
+                                <p class="budget-legend">
+                                    <span><i class="budget-legend__key budget-legend__key--brand"></i> Creatori · €1 500</span>
+                                    <span><i class="budget-legend__key"></i> Rezervă · €500</span>
+                                </p>
+                                <p class="note">Echivalentul în MDL se afișează la plată, la cursul BNM.</p>
+                            </div>
+
+                            <div class="campaign__col">
+                                <p class="panel__label">Acțiune</p>
+                                <p class="campaign__value">Publicați proiectul și primiți cereri</p>
+                                <dl><div><dt>Termen</dt><dd>36 ore</dd></div></dl>
+                                <a href="#creeaza" class="btn btn--primary btn--sm btn--block">Publică</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tabs__panel">
+                        <div class="campaign">
+                            <div class="campaign__col">
+                                <p class="panel__label">Cereri primite</p>
+                                <p class="campaign__value">7 cereri</p>
+                                <dl>
+                                    <div><dt>Instagram</dt><dd>4</dd></div>
+                                    <div><dt>TikTok</dt><dd>3</dd></div>
+                                </dl>
+                            </div>
+                            <div class="campaign__col">
+                                <p class="panel__label">Selectați</p>
+                                <p class="campaign__value">3 din 5 locuri</p>
+                                <dl>
+                                    <div><dt>Buget angajat</dt><dd>€1 200</dd></div>
+                                    <div><dt>Disponibil</dt><dd>€300</dd></div>
+                                </dl>
+                            </div>
+                            <div class="campaign__col">
+                                <p class="panel__label">Acțiune</p>
+                                <p class="campaign__value">Confirmați selecția creatorilor</p>
+                                <dl><div><dt>Termen</dt><dd>48 ore</dd></div></dl>
+                                <a href="#creeaza" class="btn btn--primary btn--sm btn--block">Confirmă</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tabs__panel">
+                        <div class="campaign">
+                            <div class="campaign__col">
+                                <p class="panel__label">Materiale</p>
+                                <p class="campaign__value">3 din 5 încărcate</p>
+                                <dl>
+                                    <div><dt>În revizuire</dt><dd>2</dd></div>
+                                    <div><dt>Aprobate</dt><dd>1</dd></div>
+                                </dl>
+                            </div>
+                            <div class="campaign__col">
+                                <p class="panel__label">Runde de aprobare</p>
+                                <p class="campaign__value">Runda 1 din 2</p>
+                                <dl><div><dt>Comentarii</dt><dd>4</dd></div></dl>
+                            </div>
+                            <div class="campaign__col">
+                                <p class="panel__label">Acțiune</p>
+                                <p class="campaign__value">Revizuiți materialul primit</p>
+                                <dl><div><dt>Termen</dt><dd>8 ore</dd></div></dl>
+                                <a href="#creeaza" class="btn btn--primary btn--sm btn--block">Deschide revizuirea</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tabs__panel">
+                        <div class="campaign">
+                            <div class="campaign__col">
+                                <p class="panel__label">Publicații</p>
+                                <p class="campaign__value">5 din 5 live</p>
+                                <dl><div><dt>Platforme</dt><dd>Instagram · TikTok</dd></div></dl>
+                            </div>
+                            <div class="campaign__col">
+                                <p class="panel__label">Vizualizări</p>
+                                <p class="campaign__value">184 200</p>
+                                <dl><div><dt>Actualizat</dt><dd>acum 6 ore</dd></div></dl>
+                            </div>
+                            <div class="campaign__col">
+                                <p class="panel__label">CPV</p>
+                                <!--
+                                    Formula confirmată (05.08.2026, §4):
+                                    CPV = remunerațiile creatorilor FĂRĂ comisionul
+                                    platformei / vizualizări confirmate.
+                                    €1 500 / 184 200 = €0,008. Bugetul total
+                                    împărțit la vizualizări ar da €0,011 și ar
+                                    supraevalua costul real.
+                                -->
+                                <p class="campaign__value">€0,008 / vizualizare</p>
+                                <dl><div><dt>Raport final</dt><dd>Disponibil</dd></div></dl>
+                                <a href="#cazuri" class="btn btn--ghost btn--sm btn--block">Descarcă raportul</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- =====================================================================
+         07 · TRANSPARENȚĂ ȘI CONTROL
+         ================================================================== -->
+    <section class="section">
+        <div class="container">
+            <div class="section-head">
+                <span class="pill">Transparență și control</span>
+                <h2 class="h2">Regulile sunt vizibile înainte de plată</h2>
+            </div>
+
+            <div class="grid-3">
+                <article class="card">
+                    <span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-scale"/></svg></span>
+                    <h3 class="card__title">Buget stabilit în avans</h3>
+                    <p class="card__body">Clientul indică bugetul la crearea brief-ului. Structura lui — sume, comision, rezervă — este vizibilă înainte de orice plată.</p>
+                </article>
+
+                <article class="card">
+                    <span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-hand"/></svg></span>
+                    <h3 class="card__title">Alegerea aparține clientului</h3>
+                    <p class="card__body">Selectați singur participanții din cererile primite. Platforma nu impune creatori și nu decide în locul dumneavoastră.</p>
+                </article>
+
+                <article class="card">
+                    <span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-pie"/></svg></span>
+                    <h3 class="card__title">Rezultat măsurabil</h3>
+                    <p class="card__body">Vizualizările și CPV-ul se actualizează în cabinet. Raportul final rămâne disponibil după închiderea campaniei.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         08 · CAZURI
+
+         Cardul de caz este citat + două cifre mari + link. Cifra este eroul
+         cardului, nu imaginea: nu avem încă imagini pe care să le publicăm.
+         ================================================================== -->
+    <section class="section" id="cazuri">
+        <div class="container">
+            <div class="section-head section-head--split">
+                <div>
+                    <span class="pill">Cazuri</span>
+                    <h2 class="h2">Campanii reale</h2>
+                    <p class="lead">Doar date din publicații deja live.</p>
+                </div>
+                <a href="#" class="btn btn--ghost">
+                    Toate cazurile
+                    <span class="btn__badge" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span>
+                </a>
+            </div>
+
+            <div class="cases">
+                <!-- SUBSTITUTE. Fiecare caz publicat cere acordul scris al
+                     brandului (§11.1). Cifrele sunt exemple de aranjament. -->
+                <article class="card case">
+                    <p class="case__brand">Brand · campanie</p>
+                    <p class="case__quote">Am pornit de la un brief făcut cu AI și am primit cereri în aceeași zi. Selecția a durat sub o oră.</p>
+                    <div class="case__stats">
+                        <div><p class="stat">1,2M</p><p>vizualizări</p></div>
+                        <div><p class="stat">12</p><p>creatori</p></div>
+                    </div>
+                    <a href="#" class="link-arrow">Vezi cazul <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                </article>
+
+                <article class="card case">
+                    <p class="case__brand">Brand · campanie</p>
+                    <p class="case__quote">Bugetul a fost clar de la început, iar raportul final a venit fără să îl cerem. Asta a schimbat felul în care planificăm.</p>
+                    <div class="case__stats">
+                        <div><p class="stat">882K</p><p>vizualizări</p></div>
+                        <div><p class="stat">15</p><p>creatori</p></div>
+                    </div>
+                    <a href="#" class="link-arrow">Vezi cazul <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                </article>
+
+                <article class="card case">
+                    <p class="case__brand">Brand · campanie</p>
+                    <p class="case__quote">Nu am mai căutat bloggeri prin mesaje private. Au venit ei la proiect, iar noi am ales din ce a venit.</p>
+                    <div class="case__stats">
+                        <div><p class="stat">688K</p><p>vizualizări</p></div>
+                        <div><p class="stat">8</p><p>creatori</p></div>
+                    </div>
+                    <a href="#" class="link-arrow">Vezi cazul <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                </article>
+            </div>
+
+            <p class="note note--center">
+                Citatele și cifrele sunt exemple de aranjament. Se înlocuiesc cu rapoartele
+                reale ale campaniilor, după acordul fiecărui brand.
+            </p>
+        </div>
+    </section>
+
+
+    <!-- =====================================================================
+         09 · DE CE FOXCO — rezumat scurt
+
+         Fără antet de secțiune: este o reformulare a ceea ce pagina a
+         argumentat deja, iar un titlu ar anunța-o ca pe o afirmație nouă.
+         ================================================================== -->
+    <section class="section section--tight">
+        <div class="container">
+            <div class="grid-4">
+                <article class="benefit">
+                    <span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span>
+                    <div><h3>Moldova</h3><p>Rețea locală de creatori, din Chișinău și din regiuni.</p></div>
+                </article>
+                <article class="benefit">
+                    <span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg></span>
+                    <div><h3>AI</h3><p>Campania pornește de la o conversație, nu de la un formular.</p></div>
+                </article>
+                <article class="benefit">
+                    <span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-inbox"/></svg></span>
+                    <div><h3>Cereri</h3><p>Creatorii vin la proiect. Fără căutare manuală, fără liste externe.</p></div>
+                </article>
+                <article class="benefit">
+                    <span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></span>
+                    <div><h3>Un singur cabinet</h3><p>Brief, plată, conținut și raport — tot procesul într-un singur loc.</p></div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- =====================================================================
+         10 · PENTRU CREATORI
+         ================================================================== -->
+    <section class="section" id="creatori">
+        <div class="container">
+            <div class="split">
+                <div class="split__copy">
+                    <span class="pill">Creatori</span>
+                    <h2 class="h2">Dumneavoastră creați conținut?</h2>
+                    <p class="lead">
+                        Primiți proiecte plătite de la branduri locale și internaționale și
+                        dezvoltați-vă blogul împreună cu FOXCO Bloggers.
+                    </p>
+                    <div class="actions">
+                        <a href="#" class="btn btn--primary">
+                            Devino creator
+                            <span class="btn__badge" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span>
+                        </a>
+                        <a href="#faq" class="link-arrow">Detalii <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                    </div>
+                </div>
+
+                <!--
+                    Cabinetul creatorului. Datele respectă regulile confirmate:
+                    tarif FIX pe lot (Anexa nr. 1 §3.3) și sume în EUR
+                    (răspunsuri 05.08.2026 §1.5 — bloggerul vede remunerația și
+                    soldul în EUR).
+                -->
+                <div class="panel creator-app" role="img"
+                     aria-label="Cabinetul creatorului: proiecte deschise cu tarif fix, cererea acceptată de brand, materialul aprobat în runda 1 și plata de 120 EUR eliberată în sold.">
+                    <div class="creator-app__head">
+                        <span class="avatar"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-users"/></svg></span>
+                        <span class="who"><strong>@creator.md</strong><span>Instagram · 12,4K · Chișinău</span></span>
+                        <span class="creator-app__balance">
+                            <span class="note">Sold</span>
+                            <strong>€340</strong>
+                        </span>
+                    </div>
+
+                    <p class="panel__label">Proiecte deschise</p>
+                    <div class="creator-app__list">
+                        <div class="project">
+                            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-pen"/></svg>
+                            <span class="who"><strong>Linie nouă de cosmetice</strong><span>Instagram · Reels + Stories</span></span>
+                            <span class="project__fee">€120</span>
+                        </div>
+                        <div class="project">
+                            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-video"/></svg>
+                            <span class="who"><strong>Deschidere cafenea</strong><span>TikTok · 1 video</span></span>
+                            <span class="project__fee">€85</span>
+                        </div>
+                    </div>
+
+                    <p class="panel__label">Proiectul dumneavoastră</p>
+                    <div class="creator-app__list">
+                        <p class="track"><span class="track__dot"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-check"/></svg></span> Cerere acceptată de brand</p>
+                        <p class="track"><span class="track__dot"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-check"/></svg></span> Material aprobat, runda 1</p>
+                        <p class="track track--paid"><span class="track__dot"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-check"/></svg></span> Plată eliberată în sold <span class="track__amount">+€120</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cei cinci pași, pe toată lățimea. Un rând de cinci etape are
+                 sens pe 1400 px; în coloana din dreapta ar fi o dungă. -->
+            <ol class="flow">
+                <li class="flow__step">
+                    <span class="flow__num">01</span>
+                    <span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span>
+                    <p>Creați profilul</p><span class="flow__note">Platforme și tematici</span>
+                </li>
+                <li class="flow__step">
+                    <span class="flow__num">02</span>
+                    <span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></span>
+                    <p>Primiți proiecte</p><span class="flow__note">Potrivite cu profilul</span>
+                </li>
+                <li class="flow__step">
+                    <span class="flow__num">03</span>
+                    <span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-hand"/></svg></span>
+                    <p>Depuneți cereri</p><span class="flow__note">Alegeți ce vă interesează</span>
+                </li>
+                <li class="flow__step">
+                    <span class="flow__num">04</span>
+                    <span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-video"/></svg></span>
+                    <p>Creați conținut</p><span class="flow__note">După brief-ul brandului</span>
+                </li>
+                <li class="flow__step">
+                    <span class="flow__num">05</span>
+                    <span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg></span>
+                    <p>Primiți plata</p><span class="flow__note">În soldul intern, în EUR</span>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+
+    <!-- =====================================================================
+         11 · FAQ
+
+         `<details name="faq">` face acordeonul exclusiv nativ, fără JavaScript.
+         Două coloane = două fluxuri independente.
+         ================================================================== -->
+    <section class="section" id="faq">
+        <div class="container">
+            <div class="section-head">
+                <span class="pill">FAQ</span>
+                <h2 class="h2">Răspunsuri la întrebări frecvente</h2>
+            </div>
+
+            <div class="faq-columns">
+                <div>
+                    <details class="accordion__item" name="faq" open>
+                        <summary class="accordion__summary"><span>Ce este FOXCO Bloggers?</span><span class="accordion__icon" aria-hidden="true"></span></summary>
+                        <p class="accordion__answer">
+                            O platformă care leagă brandurile de creatorii de conținut din Moldova.
+                            Campania se creează, se plătește, se coordonează și se raportează
+                            într-un singur cabinet, cu aceleași reguli pentru toți participanții.
+                        </p>
+                    </details>
+
+                    <details class="accordion__item" name="faq">
+                        <summary class="accordion__summary"><span>Cum se creează o campanie publicitară?</span><span class="accordion__icon" aria-hidden="true"></span></summary>
+                        <p class="accordion__answer">
+                            Descrieți sarcina în cuvinte obișnuite, iar FOXCO AI formează brief-ul
+                            întrebare cu întrebare. Publicați proiectul, activați campania prin
+                            plată și alegeți creatorii din cererile primite.
+                        </p>
+                    </details>
+
+                    <details class="accordion__item" name="faq">
+                        <summary class="accordion__summary"><span>Când primesc acces la cartelele creatorilor?</span><span class="accordion__icon" aria-hidden="true"></span></summary>
+                        <p class="accordion__answer">
+                            Imediat după activarea campaniei. Până la plată vedeți numărul de cereri
+                            primite, dar nu și datele creatorilor — regula este aceeași pentru toate
+                            campaniile și este afișată pe cartelă.
+                        </p>
+                    </details>
+                </div>
+
+                <div>
+                    <details class="accordion__item" name="faq">
+                        <summary class="accordion__summary"><span>Cum se formează bugetul?</span><span class="accordion__icon" aria-hidden="true"></span></summary>
+                        <p class="accordion__answer">
+                            Bugetul îl indicați dumneavoastră la crearea brief-ului, în EUR.
+                            Platforma afișează structura lui — sumele către creatori, comisionul și
+                            rezerva — înainte de plată. Echivalentul în MDL apare la momentul
+                            plății, la cursul BNM.
+                        </p>
+                    </details>
+
+                    <details class="accordion__item" name="faq">
+                        <summary class="accordion__summary"><span>Ce platforme sunt acceptate?</span><span class="accordion__icon" aria-hidden="true"></span></summary>
+                        <p class="accordion__answer">
+                            TikTok, Instagram și Facebook. Formatul concret — Reels, Stories, post
+                            sau video — se stabilește în brief, împreună cu numărul de publicații.
+                        </p>
+                    </details>
+
+                    <details class="accordion__item" name="faq">
+                        <summary class="accordion__summary"><span>Cum se urmărește rezultatul?</span><span class="accordion__icon" aria-hidden="true"></span></summary>
+                        <p class="accordion__answer">
+                            Creatorii încarcă linkurile publicațiilor, iar platforma colectează
+                            vizualizările și calculează CPV-ul. Raportul final rămâne în cabinet
+                            după închiderea campaniei.
+                        </p>
+                    </details>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- =====================================================================
+         12 · CTA FINAL
+
+         Reia aura hero-ului, la scară mică: pagina se închide cu același semn
+         cu care s-a deschis.
+         ================================================================== -->
+    <section class="section" id="creeaza">
+        <div class="container">
+            <div class="closing">
+                <span class="closing__glow" aria-hidden="true"></span>
+                <span class="pill">Începeți astăzi</span>
+                <h2 class="h2">Sunteți gata să lansați campania?</h2>
+                <p class="lead">
+                    Povestiți-i FOXCO AI despre sarcina dumneavoastră — platforma vă ajută să
+                    formați proiectul, iar creatorii vin singuri la el.
+                </p>
+                <div class="actions actions--center">
+                    <a href="#" class="btn btn--primary btn--lg">Creează campanie</a>
+                    <a href="#creatori" class="btn btn--ghost btn--lg">Sunt creator</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- =========================================================================
+     13 · SUBSOL
+     ====================================================================== -->
+<footer class="site-footer">
+    <div class="container">
+        <div class="site-footer__grid">
+            <div class="site-footer__brand">
+                <a href="#top" class="logo" aria-label="FOXCO Bloggers — pagina principală">
+                    <img src="assets/img/v5/logo-foxco-bloggers.svg" width="115" height="50" alt="FOXCO Bloggers">
+                </a>
+                <p>
+                    Platformă de influencer marketing: branduri, agenții și creatori de conținut
+                    într-un singur flux de lucru transparent.
+                </p>
+                <!-- Pictogramele oficiale ale rețelelor se adaugă conform
+                     regulilor de brand ale fiecărei platforme; până atunci
+                     linkurile poartă doar numele, ca eticheta accesibilă să fie
+                     corectă chiar dacă semnul lipsește. -->
+                <div class="social">
+                    <a href="#">Instagram</a>
+                    <a href="#">TikTok</a>
+                    <a href="#">Facebook</a>
+                </div>
+            </div>
+
+            <div>
+                <h2>Pentru branduri</h2>
+                <nav aria-label="Pentru branduri">
+                    <a href="#cum-functioneaza">Cum funcționează</a>
+                    <a href="#creeaza">Creare campanie</a>
+                    <a href="#cazuri">Cazuri</a>
+                    <a href="#">Prețuri</a>
+                </nav>
+            </div>
+
+            <div>
+                <h2>Pentru creatori</h2>
+                <nav aria-label="Pentru creatori">
+                    <a href="#creatori">Devino creator</a>
+                    <a href="#">Proiecte deschise</a>
+                    <a href="#">Plăți și retrageri</a>
+                    <a href="#">Ghidul creatorului</a>
+                </nav>
+            </div>
+
+            <div>
+                <h2>Companie</h2>
+                <nav aria-label="Companie">
+                    <a href="#">Despre noi</a>
+                    <a href="mailto:info@foxco.md">Contacte</a>
+                    <a href="#faq">FAQ</a>
+                    <a href="#">Blog</a>
+                </nav>
+            </div>
+
+            <div>
+                <h2>Documente</h2>
+                <nav aria-label="Documente">
+                    <a href="#">Termeni și condiții</a>
+                    <a href="#">Confidențialitate</a>
+                    <a href="#">Cookies</a>
+                    <a href="#">Reguli pentru creatori</a>
+                </nav>
+            </div>
+        </div>
+
+        <div class="site-footer__legal">
+            <p>© 2026 FOX COMMERCE S.R.L. · Chișinău, Republica Moldova</p>
+            <p><a href="mailto:info@foxco.md">info@foxco.md</a>&nbsp;·&nbsp;<a href="#">foxco.md</a></p>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

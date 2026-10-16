@@ -1,0 +1,678 @@
+/* =============================================================================
+ * FOXCO Bloggers — VARIANTA 4 · componente
+ * ========================================================================== */
+
+/* -----------------------------------------------------------------------------
+ * Emoji
+ *
+ * Un emoji este un glif bitmap color și NU preia `currentColor`. Fiecare hover
+ * schimbă suprafața de sub glif, niciodată gliful. Decorative peste tot.
+ * -------------------------------------------------------------------------- */
+.emoji {
+    font-family: var(--font-emoji);
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1;
+    display: inline-block;
+}
+
+
+/* -----------------------------------------------------------------------------
+ * Butoane
+ *
+ * Semnătura referinței: pastilă completă, cu un badge circular la capăt care
+ * ține săgeata. Padding-ul este ASIMETRIC — 18 px la stânga pentru text, 6 px la
+ * dreapta pentru că badge-ul își aduce propriul spațiu. Măsurat la referință:
+ * 5,5 / 6,5 / 5,5 / 16 px.
+ *
+ * Textul butonului principal este ÎNCHIS pe portocaliu: 6,43:1, față de 2,53:1
+ * pentru alb pe portocaliu, care nu trece WCAG AA nici pentru text mare.
+ * -------------------------------------------------------------------------- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 2.75rem;
+    padding: 0.3125rem 0.375rem 0.3125rem 1.125rem;
+    border-radius: var(--r-pill);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.2;
+    white-space: nowrap;
+    transition: background-color var(--duration) var(--ease),
+                border-color var(--duration) var(--ease),
+                color var(--duration) var(--ease);
+}
+
+/* Badge-ul circular. Trebuie să rămână cerc perfect la orice lungime de
+   etichetă, deci `flex: none` și lățime egală cu înălțimea. */
+.btn__icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    border-radius: var(--r-pill);
+    font-size: 0.8125rem;
+    transition: transform var(--duration) var(--ease);
+}
+
+.btn:hover .btn__icon { transform: translate(2px, -2px); }
+
+/* Un buton fără badge revine la padding simetric — altfel eticheta stă
+   decentrat, cu 12 px de aer în plus pe dreapta. */
+.btn--plain {
+    padding-inline: 1.25rem;
+    justify-content: center;
+}
+
+.btn--primary {
+    background-color: var(--color-primary);
+    color: var(--color-dark);
+}
+
+.btn--primary .btn__icon { background-color: rgba(32, 32, 32, 0.16); }
+.btn--primary:hover { background-color: #ff9026; }
+
+/* Secundar: transparent cu hairline. Măsurat la referință — 1 px solid
+   rgba(211,221,242,.1), rază 200 px, padding 11/16. */
+.btn--ghost {
+    border: 1px solid var(--line);
+    background-color: transparent;
+    color: var(--ink);
+}
+
+.btn--ghost .btn__icon { background-color: rgba(255, 255, 255, 0.08); }
+.btn--ghost:hover { border-color: var(--line-strong); background-color: rgba(255, 255, 255, 0.04); }
+
+.btn--light {
+    background-color: var(--ink);
+    color: var(--color-dark);
+}
+
+.btn--light .btn__icon { background-color: rgba(32, 32, 32, 0.12); }
+
+/* 44 px, nu 39-42 ca la referință: pragul de tap din caietul de sarcini §6.4 este
+   același în toate cele patru variante, iar accesibilitatea nu se negociază per
+   propunere de design. */
+.btn--sm { min-height: 2.75rem; font-size: 0.875rem; padding-left: 1rem; }
+.btn--sm .btn__icon { width: 1.75rem; height: 1.75rem; font-size: 0.75rem; }
+.btn--block { width: 100%; justify-content: center; }
+
+.link-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 2.75rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--ink);
+    transition: color var(--duration) var(--ease), gap var(--duration) var(--ease);
+}
+
+.link-arrow:hover { color: var(--color-primary); gap: 0.625rem; }
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.actions--center { justify-content: center; }
+
+
+/* -----------------------------------------------------------------------------
+ * Pastile
+ *
+ * Referința pune deasupra titlului din hero o pastilă în DOUĂ segmente: un
+ * segment plin, mai deschis, cu eticheta scurtă, iar restul textul explicativ,
+ * totul într-un contur de pastilă. Este un element mic care duce mult din
+ * caracterul paginii.
+ * -------------------------------------------------------------------------- */
+.pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.375rem 0.875rem;
+    border-radius: var(--r-pill);
+    border: 1px solid var(--line);
+    background-color: var(--surface-2);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+}
+
+.pill__tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.1875rem 0.625rem;
+    margin-left: -0.5rem;
+    border-radius: var(--r-pill);
+    background-color: var(--color-primary);
+    color: var(--color-dark);
+    font-size: 0.75rem;
+    font-weight: 600;
+
+    /* Eticheta nu se rupe niciodată. Fără asta, pe un telefon „FOXCO AI" cade pe
+       două rânduri, iar pastila din interiorul pastilei devine un oval înalt —
+       forma greșită pentru elementul care trebuie să se citească drept etichetă. */
+    flex: none;
+    white-space: nowrap;
+}
+
+.pill--quiet { background-color: transparent; }
+
+/* Pe ecrane înguste pastila din hero duce o frază întreagă; la 13 px ea ocupă
+   trei rânduri și devine un bloc, nu o etichetă. */
+@media (max-width: 480px) {
+    .pill { font-size: 0.75rem; padding-inline: 0.75rem; }
+    .pill__tag { font-size: 0.6875rem; }
+}
+
+.pill--accent {
+    border-color: rgba(255, 127, 2, 0.4);
+    background-color: rgba(255, 127, 2, 0.12);
+    color: var(--color-primary);
+}
+
+.badge-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.25rem 0.625rem;
+    border-radius: var(--r-pill);
+    background-color: var(--surface-3);
+    color: var(--ink-soft);
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+
+/* -----------------------------------------------------------------------------
+ * Carduri
+ *
+ * Rază 30 px, fill abia mai deschis decât pagina, hairline la 10 %. Fără umbre:
+ * la diferența asta de luminanță, o umbră ar fi singurul lucru vizibil din card.
+ * -------------------------------------------------------------------------- */
+.card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.75rem;
+    border-radius: var(--r-card);
+    background-color: var(--surface-2);
+    border: 1px solid var(--line);
+    transition: border-color var(--duration) var(--ease),
+                background-color var(--duration) var(--ease);
+}
+
+.card.group:hover {
+    border-color: var(--line-strong);
+    background-color: var(--surface-3);
+}
+
+.card__title {
+    font-size: var(--text-h3);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+}
+
+.card__body {
+    margin-top: 0.75rem;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+}
+
+/* Cardul de accent — un singur card dintr-un set poate purta portocaliul, ca să
+   ancoreze rândul. Mai mult de unul și accentul nu mai accentuează nimic. */
+.card--accent {
+    background-color: rgba(255, 127, 2, 0.1);
+    border-color: rgba(255, 127, 2, 0.32);
+}
+
+.panel {
+    border-radius: var(--r-card);
+    background-color: var(--surface-2);
+    border: 1px solid var(--line);
+}
+
+.panel--tight { border-radius: var(--r-panel); }
+
+
+/* -----------------------------------------------------------------------------
+ * Plăcuța de iconiță
+ *
+ * Pătrat cu colț rotunjit, nu cerc: cercul aparține variantelor 2 și 3. Aici
+ * geometria dominantă este pastila și dreptunghiul cu rază mare.
+ * -------------------------------------------------------------------------- */
+.tile {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--r-item);
+    background-color: var(--surface-3);
+    border: 1px solid var(--line);
+    font-size: 1.125rem;
+    transition: background-color var(--duration) var(--ease),
+                border-color var(--duration) var(--ease);
+}
+
+.group:hover .tile {
+    background-color: rgba(255, 127, 2, 0.16);
+    border-color: rgba(255, 127, 2, 0.4);
+}
+
+.tile--lg { width: 3.25rem; height: 3.25rem; font-size: 1.375rem; }
+
+
+/* -----------------------------------------------------------------------------
+ * Header
+ *
+ * Lipit sus, cu fundal translucid și blur. Nu stă în hero ca la variantele
+ * anterioare: hero-ul de aici este centrat și își are propriul ritm vertical, iar
+ * o bară în interiorul lui i-ar strica centrul optic.
+ * -------------------------------------------------------------------------- */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background-color: rgba(26, 26, 26, 0.72);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid transparent;
+    transition: border-color var(--duration) var(--ease);
+}
+
+.site-header__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-block: 0.875rem;
+}
+
+.site-header__nav {
+    display: none;
+    align-items: center;
+    gap: 1.75rem;
+    font-size: 0.9375rem;
+}
+
+.site-header__nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3125rem;
+    min-height: 2.75rem;
+    white-space: nowrap;
+    color: var(--ink-soft);
+    transition: color var(--duration) var(--ease);
+}
+
+.site-header__nav a:hover { color: var(--ink); }
+
+.site-header__actions { display: none; align-items: center; gap: 0.625rem; }
+
+@media (min-width: 1080px) {
+    .site-header__nav, .site-header__actions { display: flex; }
+}
+
+/* Logo — SUBSTITUT. §12.1 marchează sursa vectorială ca blocant, iar semnul
+   compact este „de dezvoltat și aprobat". Brandbook §02 interzice re-setarea
+   letteringului cu alt font. Construit ca să fie șters. */
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+}
+
+.logo__mark {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: var(--r-item);
+    background-color: rgba(255, 127, 2, 0.16);
+    font-size: 1.0625rem;
+}
+
+.logo__name {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+}
+
+.logo__name span { color: var(--ink-dim); font-weight: 500; }
+
+/* Comutator de limbă — §5.2: limba activă rămâne vizibilă când e închis. */
+.lang { position: relative; }
+
+.lang__toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    min-height: 2.75rem;
+    padding-inline: 0.875rem;
+    border-radius: var(--r-pill);
+    border: 1px solid var(--line);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+    cursor: pointer;
+    list-style: none;
+    transition: border-color var(--duration) var(--ease);
+}
+
+.lang__toggle::-webkit-details-marker { display: none; }
+.lang__toggle:hover { border-color: var(--line-strong); }
+.lang__chevron { font-size: 0.5rem; transition: transform var(--duration) var(--ease); }
+.lang[open] .lang__chevron { transform: rotate(180deg); }
+
+.lang__menu {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    right: 0;
+    min-width: 9rem;
+    padding: 0.375rem;
+    border-radius: var(--r-panel);
+    background-color: var(--surface-2);
+    border: 1px solid var(--line);
+}
+
+.lang__menu a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: 0.75rem;
+    border-radius: var(--r-item);
+    font-size: 0.875rem;
+    color: var(--ink-soft);
+    transition: background-color var(--duration) var(--ease);
+}
+
+.lang__menu a:hover { background-color: var(--surface-3); color: var(--ink); }
+.lang__menu a[aria-current='true'] { color: var(--color-primary); }
+
+/* Meniu mobil pe checkbox — build fără JavaScript. */
+.nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem; height: 2.75rem;
+    margin-right: -0.5rem;
+    border-radius: var(--r-item);
+    color: var(--ink);
+    cursor: pointer;
+}
+
+@media (min-width: 1080px) { .nav-toggle { display: none; } }
+
+.nav-toggle__glyph,
+.nav-toggle__glyph::before,
+.nav-toggle__glyph::after {
+    display: block;
+    width: 18px; height: 1.5px;
+    background-color: currentColor;
+    border-radius: 2px;
+}
+
+.nav-toggle__glyph { position: relative; transition: background-color var(--duration) var(--ease); }
+.nav-toggle__glyph::before, .nav-toggle__glyph::after {
+    content: ''; position: absolute; left: 0;
+    transition: transform var(--duration) var(--ease);
+}
+.nav-toggle__glyph::before { top: -6px; }
+.nav-toggle__glyph::after  { top: 6px; }
+
+.nav-drawer {
+    display: grid;
+    grid-template-rows: 0fr;
+    overflow: hidden;
+    transition: grid-template-rows var(--duration) var(--ease);
+}
+
+/* Înălțimea minimă implicită a unui element de grid este conținutul lui — fără
+   asta rândul nu ajunge niciodată la zero și sertarul rămâne întredeschis. */
+.nav-drawer > div { min-height: 0; }
+
+#nav-state:checked ~ .site-header__drawer .nav-drawer { grid-template-rows: 1fr; }
+#nav-state:checked ~ .site-header__bar .nav-toggle__glyph { background-color: transparent; }
+#nav-state:checked ~ .site-header__bar .nav-toggle__glyph::before { transform: translateY(6px) rotate(45deg); }
+#nav-state:checked ~ .site-header__bar .nav-toggle__glyph::after  { transform: translateY(-6px) rotate(-45deg); }
+
+.nav-drawer__inner {
+    margin-bottom: 1rem;
+    padding: 0.75rem;
+    border-radius: var(--r-panel);
+    background-color: var(--surface-2);
+    border: 1px solid var(--line);
+}
+
+/* `nav a`, nu `a`: ca `.nav-drawer__inner a` regula ar avea specificitate mai
+   mare decât `.btn--primary` și i-ar suprascrie culoarea, dând butonului
+   portocaliu etichetă deschisă — 2,53:1. */
+.nav-drawer__inner nav a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: 0.5rem;
+    color: var(--ink);
+    font-size: 0.9375rem;
+}
+
+.nav-drawer__inner hr { margin: 0.5rem 0; border: 0; border-top: 1px solid var(--line); }
+.nav-drawer__cta { display: grid; gap: 0.5rem; margin-top: 0.5rem; }
+
+
+/* -----------------------------------------------------------------------------
+ * Tab-uri — pe input-uri radio, fără JavaScript
+ *
+ * Input-urile stau primele în DOM ca `:checked ~` să ajungă și la etichete, și la
+ * panouri. Sunt sr-only, nu ascunse, deci rămân accesibile de la tastatură.
+ * -------------------------------------------------------------------------- */
+.tabs__list {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    padding: 0.3125rem;
+    border-radius: var(--r-pill);
+    background-color: var(--surface-2);
+    border: 1px solid var(--line);
+}
+
+.tabs__label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding-inline: 1.125rem;
+    border-radius: var(--r-pill);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: background-color var(--duration) var(--ease), color var(--duration) var(--ease);
+}
+
+.tabs__label:hover { color: var(--ink); }
+.tabs__panel { display: none; }
+
+#tab-brief:checked    ~ .tabs__list [for='tab-brief'],
+#tab-creators:checked ~ .tabs__list [for='tab-creators'],
+#tab-content:checked  ~ .tabs__list [for='tab-content'],
+#tab-results:checked  ~ .tabs__list [for='tab-results'] {
+    background-color: var(--color-primary);
+    color: var(--color-dark);
+}
+
+#tab-brief:checked    ~ .tabs__panels #panel-brief,
+#tab-creators:checked ~ .tabs__panels #panel-creators,
+#tab-content:checked  ~ .tabs__panels #panel-content,
+#tab-results:checked  ~ .tabs__panels #panel-results { display: block; }
+
+/* Inelul de focus merge pe etichetă, pentru că input-ul este în afara ecranului.
+   Scris pe fiecare tab, nu global: un inel pe toate patru nu spune unde ești. */
+#tab-brief:focus-visible    ~ .tabs__list [for='tab-brief'],
+#tab-creators:focus-visible ~ .tabs__list [for='tab-creators'],
+#tab-content:focus-visible  ~ .tabs__list [for='tab-content'],
+#tab-results:focus-visible  ~ .tabs__list [for='tab-results'] {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+
+/* -----------------------------------------------------------------------------
+ * Acordeon — `<details name>` face acordeonul exclusiv nativ, fără JavaScript
+ * -------------------------------------------------------------------------- */
+.accordion__item {
+    border-radius: var(--r-panel);
+    background-color: var(--surface-2);
+    border: 1px solid var(--line);
+    transition: border-color var(--duration) var(--ease);
+}
+
+.accordion__item + .accordion__item { margin-top: 0.625rem; }
+.accordion__item[open] { border-color: rgba(255, 127, 2, 0.4); }
+
+.accordion__summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 3.5rem;
+    padding: 0.875rem 1.25rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--ink);
+    cursor: pointer;
+    list-style: none;
+}
+
+.accordion__summary::-webkit-details-marker { display: none; }
+
+/* Badge circular cu „+", ca badge-ul de pe butoane — aceeași familie de forme. */
+.accordion__icon {
+    position: relative;
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 1.75rem; height: 1.75rem;
+    border-radius: var(--r-pill);
+    background-color: var(--surface-3);
+    transition: background-color var(--duration) var(--ease);
+}
+
+.accordion__item[open] .accordion__icon { background-color: var(--color-primary); }
+
+.accordion__icon::before, .accordion__icon::after {
+    content: '';
+    position: absolute;
+    background-color: var(--ink);
+    border-radius: 2px;
+    transition: transform var(--duration) var(--ease), background-color var(--duration) var(--ease);
+}
+
+.accordion__icon::before { width: 0.625rem; height: 1.5px; }
+.accordion__icon::after  { width: 1.5px; height: 0.625rem; }
+
+/* Bara verticală se rotește la orizontală, unde se suprapune peste cealaltă —
+   „+" devine „−" într-o singură mișcare, fără schimb de glif. */
+.accordion__item[open] .accordion__icon::after { transform: rotate(90deg); }
+.accordion__item[open] .accordion__icon::before,
+.accordion__item[open] .accordion__icon::after { background-color: var(--color-dark); }
+
+.accordion__answer {
+    padding: 0 1.25rem 1.25rem;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--ink-soft);
+}
+
+.accordion__item::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition: block-size var(--duration) var(--ease),
+                content-visibility var(--duration) var(--ease) allow-discrete;
+}
+
+.accordion__item[open]::details-content { block-size: auto; }
+
+
+/* -----------------------------------------------------------------------------
+ * Footer
+ * -------------------------------------------------------------------------- */
+.site-footer {
+    border-top: 1px solid var(--line);
+    background-color: var(--surface-0);
+}
+
+.site-footer__grid { display: grid; gap: 2rem; }
+
+@media (min-width: 640px) {
+    .site-footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem; }
+}
+
+@media (min-width: 1024px) {
+    .site-footer__grid { grid-template-columns: 1.6fr repeat(4, minmax(0, 1fr)); gap: 3rem; }
+}
+
+.site-footer h2 { font-size: 0.875rem; font-weight: 600; color: var(--ink); }
+.site-footer nav { margin-top: 0.75rem; }
+
+/* Padding, nu margin: golul dintre două linkuri este spațiu mort prin care poți
+   apăsa, unde padding-ul îl face parte din linkul de deasupra sau de dedesubt. */
+.site-footer nav a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-size: 0.9375rem;
+    color: var(--ink-soft);
+    transition: color var(--duration) var(--ease);
+}
+
+.site-footer nav a:hover { color: var(--color-primary); }
+
+.site-footer__legal {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.8125rem;
+    color: var(--ink-dim);
+}
+
+/* Inline într-un rând de fine print, pe care WCAG 2.5.8 îl scutește de pragul de
+   dimensiune — padding până la 44 px ar rupe line-box-ul fără câștig. */
+.site-footer__legal a {
+    display: inline-block;
+    padding-block: 0.5rem;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--line-strong);
+}
+
+.site-footer__legal a:hover { color: var(--color-primary); }
+
+.social { display: flex; gap: 0.5rem; margin-top: 1.5rem; }
+
+.social a {
+    display: grid;
+    place-items: center;
+    width: 2.75rem; height: 2.75rem;
+    border-radius: var(--r-pill);
+    border: 1px solid var(--line);
+    font-size: 1rem;
+    transition: border-color var(--duration) var(--ease), background-color var(--duration) var(--ease);
+}
+
+.social a:hover { border-color: rgba(255, 127, 2, 0.5); background-color: rgba(255, 127, 2, 0.12); }

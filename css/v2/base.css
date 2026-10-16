@@ -1,0 +1,297 @@
+/* =============================================================================
+ * FOXCO Bloggers — VARIANTA 2 · base
+ *
+ * Reset, scara tipografică, primitivele de layout și pragul de accesibilitate.
+ * ========================================================================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+* {
+    margin: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+}
+
+body {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--color-copy);
+    background-color: var(--color-white);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+img,
+picture,
+svg,
+video {
+    display: block;
+    max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+    color: inherit;
+}
+
+button {
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul,
+ol {
+    list-style: none;
+    padding: 0;
+}
+
+
+/* -----------------------------------------------------------------------------
+ * Tipografie
+ * -------------------------------------------------------------------------- */
+
+h1,
+h2,
+h3,
+h4 {
+    font-weight: 600;
+
+    /* Explicit, și contează: este ceea ce face ca `.on-dark h2 { color: white }`
+       să fie o suprascriere reală, nu o luptă cu moștenirea. */
+    color: var(--color-copy);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+/* Titlul în două tonuri — semnătura machetei: partea neutră rămâne închisă,
+   cuvântul-cheie trece pe portocaliu. Folosit doar pe unul-două cuvinte.
+
+   Pe fond deschis ia `--color-accent-ink`, nu `--color-primary`: portocaliul de
+   brand pe alb este 2,53:1, sub pragul de 3:1 al textului mare. Pe fond închis
+   revine la portocaliul de brand, care acolo are 6,43:1. */
+.accent {
+    color: var(--color-accent-ink);
+}
+
+.on-dark .accent,
+.hero .accent {
+    color: var(--color-primary);
+}
+
+.h1 {
+    font-size: var(--text-h1);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+}
+
+.h2 {
+    font-size: var(--text-h2);
+}
+
+.h3 {
+    font-size: var(--text-h3);
+}
+
+.lead {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--color-muted);
+}
+
+.eyebrow {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+}
+
+.note {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--color-soft);
+}
+
+
+/* -----------------------------------------------------------------------------
+ * Layout
+ * -------------------------------------------------------------------------- */
+
+.container {
+    width: 100%;
+    max-width: var(--container);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+}
+
+.section {
+    padding-block: var(--section-y);
+}
+
+@media (min-width: 1024px) {
+    .section {
+        padding-block: var(--section-y-lg);
+    }
+}
+
+.section--dark {
+    background-color: var(--color-dark);
+}
+
+.section--surface {
+    background-color: var(--color-surface);
+}
+
+.section--tight {
+    padding-block: 2.5rem;
+}
+
+/* Antetul de secțiune. Aliniat la stânga, nu centrat ca în varianta 1 — macheta
+   citește ca o pagină de produs, iar un titlu centrat peste un rând de carduri
+   aliniate la stânga rupe coloana din care începe tot restul. */
+.section-head {
+    max-width: 44rem;
+}
+
+.section-head .lead {
+    margin-top: 0.75rem;
+}
+
+.section-head .h2 {
+    margin-top: 0.5rem;
+}
+
+/* Varianta cu acțiune în dreapta: titlu stânga, buton dreapta, aliniate pe
+   linia de bază a titlului. */
+.section-head--split {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    max-width: none;
+}
+
+.section-head--split > div {
+    max-width: 44rem;
+}
+
+
+/* -----------------------------------------------------------------------------
+ * Suprafețe închise
+ * -------------------------------------------------------------------------- */
+
+.on-dark {
+    color: var(--color-copy-dim);
+}
+
+.on-dark h1,
+.on-dark h2,
+.on-dark h3,
+.on-dark h4 {
+    color: var(--color-white);
+}
+
+.on-dark .lead {
+    color: var(--color-copy-dim);
+}
+
+.on-dark .note {
+    color: var(--color-copy-dim);
+}
+
+
+/* -----------------------------------------------------------------------------
+ * Accesibilitate
+ * -------------------------------------------------------------------------- */
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 100;
+    padding: 0.75rem 1.25rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-primary);
+    color: var(--color-dark);
+    font-weight: 500;
+}
+
+.skip-link:focus {
+    left: 1rem;
+    top: 1rem;
+}
+
+:focus-visible {
+    outline: 2px solid var(--color-dark);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+.on-dark :focus-visible,
+.site-footer :focus-visible,
+.hero :focus-visible {
+    outline-color: var(--color-primary);
+}
+
+.scrollbar-hidden {
+    scrollbar-width: none;
+}
+
+.scrollbar-hidden::-webkit-scrollbar {
+    display: none;
+}
+
+
+/* -----------------------------------------------------------------------------
+ * Reduced motion
+ *
+ * Ca și în varianta 1: fiecare demonstrație ține starea FINALĂ în stilurile de
+ * bază, nu primul cadru. Cu animațiile colapsate la 0,01 ms rămâne cadrul
+ * terminat, nu o casetă goală.
+ * -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

@@ -1,0 +1,1029 @@
+/* =============================================================================
+ * FOXCO Bloggers — sections
+ *
+ * Layout for the fourteen blocks of the homepage, in page order. A rule belongs
+ * here only if exactly one section uses it; anything shared is in components.css.
+ * ========================================================================== */
+
+/* -----------------------------------------------------------------------------
+ * Shared demo clock
+ *
+ * Every scripted demo on the page runs on the same 7s cycle, so two columns
+ * that animate feel related rather than merely simultaneous.
+ *
+ * Read the keyframes together: each element is hidden at 0%, fades up in its own
+ * slot, holds, and then the whole set clears together at 92–100% so the sequence
+ * restarts as one. Staggering with animation-delay instead looks right for one
+ * cycle and then drifts — the delay applies once, so on every loop after the
+ * first the elements blink out one at a time in a rolling flicker.
+ *
+ * The BASE styles hold the finished state (opacity 1, no transform). That is
+ * what makes the reduced-motion fallback readable: with animations collapsed to
+ * 0.01ms the demo shows its completed frame rather than an empty box.
+ * -------------------------------------------------------------------------- */
+@keyframes reveal-1 { 0%, 4%  { opacity: 0; transform: translateY(8px); } 10%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(8px); } }
+@keyframes reveal-2 { 0%, 16% { opacity: 0; transform: translateY(8px); } 22%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(8px); } }
+@keyframes reveal-3 { 0%, 28% { opacity: 0; transform: translateY(8px); } 34%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(8px); } }
+@keyframes reveal-4 { 0%, 40% { opacity: 0; transform: translateY(8px); } 46%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(8px); } }
+@keyframes reveal-5 { 0%, 52% { opacity: 0; transform: translateY(8px); } 58%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(8px); } }
+@keyframes reveal-6 { 0%, 66% { opacity: 0; transform: translateY(8px); } 74%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(8px); } }
+
+.demo > * {
+    animation-duration: var(--demo-clock);
+    animation-timing-function: var(--ease);
+    animation-iteration-count: infinite;
+}
+
+.demo > :nth-child(1) { animation-name: reveal-1; }
+.demo > :nth-child(2) { animation-name: reveal-2; }
+.demo > :nth-child(3) { animation-name: reveal-3; }
+.demo > :nth-child(4) { animation-name: reveal-4; }
+.demo > :nth-child(5) { animation-name: reveal-5; }
+.demo > :nth-child(6) { animation-name: reveal-6; }
+
+
+/* =============================================================================
+ * 01 · HERO
+ *
+ * One screen tall wherever it can be. `min-height`, not `height`: on any screen
+ * the content fits the two are identical, and where it genuinely cannot fit —
+ * landscape, or a short screen once the Romanian copy runs long — the section
+ * grows and the page scrolls. As a fixed height it clips instead, and the CTAs
+ * are the first thing to disappear with no scrollbar to say they were there.
+ *
+ * `svh`, not `vh` or `dvh`. On mobile Safari `vh` ignores the browser chrome and
+ * overflows; `dvh` resizes as the bars hide and makes the hero jump mid-scroll.
+ * `svh` measures the smallest viewport, so the hero always fits.
+ *
+ * The margin is uniform on all four sides and the height subtracts BOTH the top
+ * and bottom margin. Change one and you must change the other, or the rounded
+ * bottom edge stops landing on the fold.
+ * ========================================================================== */
+.hero {
+    position: relative;
+    display: flex;
+    margin: 0.75rem;
+    min-height: calc(100svh - 1.5rem);
+    overflow: hidden;
+    border-radius: 28px;
+    background-color: var(--color-dark);
+}
+
+@media (min-width: 640px) {
+    .hero {
+        margin: 1.25rem;
+        min-height: calc(100svh - 2.5rem);
+    }
+}
+
+@media (min-width: 1024px) {
+    .hero {
+        border-radius: var(--radius-hero);
+    }
+}
+
+/* Two washes, always. The brand gradient placed off the top-right corner and
+   blurred into the dark — the one place on the page it appears at scale, and
+   legitimate under brandbook §07.02 because it is a cover treatment, not a
+   control. Then a vertical gradient so copy at the bottom stays legible. */
+/* Pulled hard into the top-right corner and kept under a third opacity, so the
+   left half of the hero — where the headline and the buttons sit — stays the
+   brandbook's #202020 rather than a burgundy wash. At 0.42 across a wider
+   ellipse the whole panel read brown, which is a colour the brand does not
+   have. `radial-gradient` rather than the linear brand gradient blurred: a
+   linear ramp under blur still leaves a visible diagonal edge at this size. */
+.hero__glow {
+    position: absolute;
+    top: -32%;
+    right: -14%;
+    width: min(620px, 78%);
+    aspect-ratio: 1;
+    background-image: radial-gradient(
+        circle at 50% 50%,
+        var(--brand-red) 0%,
+        var(--brand-red-mid) 42%,
+        rgba(92, 18, 13, 0) 72%
+    );
+    filter: blur(70px);
+    opacity: 0.32;
+    pointer-events: none;
+}
+
+.hero__scrim {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(
+        to bottom,
+        rgba(32, 32, 32, 0.1) 0%,
+        rgba(32, 32, 32, 0.35) 55%,
+        rgba(32, 32, 32, 0.85) 100%
+    );
+    pointer-events: none;
+}
+
+/* A flex column of two rows: the bar, then the content. Both are in normal
+   flow, so the content absorbs the leftover height with `margin-block: auto`
+   and nothing overlaps on a short viewport. */
+.hero__inner {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    padding-top: 1.25rem;
+    padding-bottom: 2rem;
+    color: var(--color-white);
+}
+
+/*
+ * `margin-block: auto` centres this in whatever height the hero has left over.
+ * Where the content overflows — a phone, once the widget is stacked under the
+ * copy — there is no leftover height, the auto margins resolve to zero and the
+ * padding below is what actually positions the block. Which is why that padding
+ * is small on phones and absent on desktop: every pixel of it pushes the widget
+ * further under the fold, and the widget needs to be visibly cut by the fold to
+ * say the section continues.
+ */
+.hero__body {
+    display: grid;
+    gap: 1.75rem;
+    margin-block: auto;
+    padding-top: 1.5rem;
+    align-items: center;
+}
+
+@media (min-width: 640px) {
+    .hero__body {
+        gap: 2.5rem;
+        padding-top: 3rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .hero__inner {
+        padding-top: 1.5rem;
+        padding-bottom: 2.5rem;
+    }
+
+    .hero__body {
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 3.5rem;
+        padding-top: 0;
+    }
+}
+
+.hero__copy {
+    max-width: 40rem;
+}
+
+.hero__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+}
+
+.hero h1 {
+    margin-top: 1.25rem;
+    font-size: var(--text-hero);
+    line-height: 1.06;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    color: var(--color-white);
+}
+
+.hero h1 em {
+    font-style: normal;
+    color: var(--color-primary);
+}
+
+/*
+ * The forced break sets the desktop rhythm: the subject on one line, the payoff
+ * on the next. On a phone it costs a whole extra line for nothing — "Campanii cu
+ * creatori," does not fit 311px of column at 36px, so it wraps regardless and
+ * the <br> just adds a break to a line that already broke. Four lines became
+ * three by removing it, and `text-wrap: balance` from the base layer distributes
+ * them evenly.
+ */
+.hero h1 br {
+    display: none;
+}
+
+@media (min-width: 640px) {
+    .hero h1 br {
+        display: inline;
+    }
+}
+
+/* The gap scales with the screen rather than sitting at a fixed 20px, so it
+   shrinks alongside the type it separates. */
+.hero__lead {
+    margin-top: clamp(0.75rem, 2.4svh, 1.25rem);
+    max-width: 34rem;
+    font-size: var(--text-hero-sub);
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.hero__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: clamp(1.25rem, 3svh, 2rem);
+}
+
+@media (min-width: 480px) {
+    .hero__actions {
+        flex-direction: row;
+        align-items: center;
+    }
+}
+
+/* Social proof. Avatars are emoji, per the client's icon direction — a real
+   creator photograph here would need that creator's written consent, and the
+   emoji reads as a deliberate placeholder rather than a fake person. */
+.hero__proof {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    margin-top: clamp(1.5rem, 3.5svh, 2.25rem);
+}
+
+.avatars {
+    display: flex;
+}
+
+.avatars span {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.12);
+    border: 2px solid var(--color-dark);
+    backdrop-filter: blur(6px);
+    font-size: 1rem;
+}
+
+.avatars span + span {
+    margin-left: -0.625rem;
+}
+
+.hero__proof p {
+    font-size: 0.875rem;
+    line-height: 1.35;
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.hero__proof strong {
+    display: block;
+    font-weight: 600;
+    color: var(--color-white);
+}
+
+/* --- Hero AI widget -------------------------------------------------------
+ * The interface demonstration called for in brief §11.1. Built as a SCRIPTED
+ * ANIMATION, not a live component: a functional AI widget exposed publicly
+ * without authentication needs rate limiting and abuse protection, which is a
+ * backend decision the brief lists as still open. Flagged in the README.
+ * ------------------------------------------------------------------------- */
+.ai-widget {
+    padding: 1.25rem;
+    border-radius: var(--radius-panel);
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(18px);
+}
+
+@media (min-width: 640px) {
+    .ai-widget {
+        padding: 1.5rem;
+    }
+}
+
+.ai-widget__head {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.ai-widget__head span:last-child {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.ai-widget__thread {
+    display: grid;
+    gap: 0.625rem;
+}
+
+/*
+ * On a phone the widget runs the short cut of the same dialogue.
+ *
+ * Measured on a 375x812 screen, the copy block alone — eyebrow, headline, lead,
+ * both CTAs and the proof row — ends at 711px. That is the fold, and everything
+ * the visitor must act on is above it; the widget is meant to peek past it and
+ * say the section continues. At six bubbles it did not peek, it ran the hero to
+ * 1337px, and the demo's own result card — the point of the whole animation —
+ * sat a full screen down where nobody scrolling past would meet it.
+ *
+ * So the middle question-and-answer pair is dropped and the two survivors are
+ * remapped onto the freed slots. What remains is still a complete exchange —
+ * asked, answered, brief ready — on a cycle that now resolves halfway through
+ * instead of at the end. Remapping is the part that matters: leave 5 and 6 on
+ * their original keyframes and the sequence stalls for 2.2s of empty box where
+ * the removed pair used to be.
+ */
+@media (max-width: 639px) {
+    .ai-widget {
+        padding: 1rem;
+    }
+
+    .ai-widget__thread {
+        gap: 0.5rem;
+    }
+
+    .ai-widget__thread > :nth-child(3),
+    .ai-widget__thread > :nth-child(4) {
+        display: none;
+    }
+
+    .ai-widget__thread > :nth-child(5) { animation-name: reveal-3; }
+    .ai-widget__thread > :nth-child(6) { animation-name: reveal-4; }
+}
+
+.bubble {
+    padding: 0.75rem 1rem;
+    border-radius: 14px;
+    font-size: 0.875rem;
+    line-height: 1.45;
+}
+
+/* The assistant asks; the client answers. Per brief §2.2 the AI puts questions,
+   it is not a support assistant — so the thread never shows it answering one. */
+.bubble--ai {
+    justify-self: start;
+    max-width: 88%;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.bubble--user {
+    justify-self: end;
+    max-width: 88%;
+    background-color: var(--color-primary);
+    color: var(--color-dark);
+    font-weight: 500;
+}
+
+.ai-widget__result {
+    padding: 0.875rem 1rem;
+    border-radius: 14px;
+    background-color: rgba(255, 127, 2, 0.12);
+    border: 1px solid rgba(255, 127, 2, 0.35);
+}
+
+.ai-widget__result strong {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-white);
+}
+
+.ai-widget__result span {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+
+/* =============================================================================
+ * 02 · TRUST STRIP — metrics and client logos
+ * ========================================================================== */
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+@media (min-width: 900px) {
+    .metrics {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1rem;
+    }
+}
+
+.metric {
+    padding: 1.5rem 1.25rem;
+    border-radius: var(--radius-panel);
+    background-color: var(--color-white);
+    border: 1px solid var(--color-line);
+}
+
+.metric__value {
+    font-size: 1.75rem;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+.metric__label {
+    margin-top: 0.375rem;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: var(--color-muted);
+}
+
+/* Client logos. Placeholders: brief §11.1 makes each named brand conditional on
+   a written agreement from that brand, and that is the Beneficiary's to obtain.
+   Shipping invented logos here would be the one mistake this section can make. */
+.logo-row {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+    overflow-x: auto;
+    padding-bottom: 0.25rem;
+}
+
+.logo-row__item {
+    --dash-color: var(--color-line);
+    --dash-mask: var(--dash-mask-20);
+
+    display: grid;
+    place-items: center;
+    flex: none;
+    min-width: 9.5rem;
+    height: 3.75rem;
+    border-radius: var(--radius-panel);
+    background-color: var(--color-white);
+    font-size: 0.8125rem;
+    color: var(--color-muted);
+}
+
+
+/* =============================================================================
+ * 04 · HOW IT WORKS — five steps
+ *
+ * Tone order across the set: outline → cream → sand → dark → outline, so the
+ * emphasis lands in the middle of the row rather than at one end.
+ * ========================================================================== */
+.steps {
+    display: grid;
+    gap: 1rem;
+    margin-top: 3rem;
+}
+
+@media (min-width: 640px) {
+    .steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem;
+        margin-top: 3.5rem;
+    }
+}
+
+@media (min-width: 1100px) {
+    .steps {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+}
+
+.step {
+    gap: 1.25rem;
+    padding: 1.5rem;
+}
+
+.step__num {
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--color-muted);
+}
+
+.card--dark .step__num {
+    color: var(--color-primary);
+}
+
+.step .card-title {
+    margin-top: 0.25rem;
+    font-size: 1.125rem;
+}
+
+.step .card-body {
+    margin-top: 0.5rem;
+    font-size: 0.9375rem;
+}
+
+/* Pushes the tile to the bottom of the card so all five line up regardless of
+   how many lines their titles take. */
+.step__tile-wrap {
+    margin-top: auto;
+    padding-top: 1.5rem;
+}
+
+
+/* =============================================================================
+ * 05 · FOXCO AI
+ * ========================================================================== */
+.panel-dark {
+    padding: 2rem 1.5rem;
+    border-radius: 28px;
+    background-color: var(--color-dark);
+    overflow: hidden;
+    position: relative;
+}
+
+@media (min-width: 640px) {
+    .panel-dark {
+        padding: 3rem;
+        border-radius: var(--radius-card);
+    }
+}
+
+@media (min-width: 1024px) {
+    .panel-dark {
+        padding: 4rem;
+    }
+}
+
+.split {
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+}
+
+@media (min-width: 1024px) {
+    .split {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 4rem;
+    }
+}
+
+/* A grid item defaults to min-width:auto — it cannot shrink below its content —
+   so a wide element in one column pushes past its share and squeezes the other.
+   Every column that holds a demo panel or a scrolling row needs this. */
+.split > * {
+    min-width: 0;
+}
+
+.split--reverse > :first-child {
+    order: 2;
+}
+
+@media (max-width: 1023px) {
+    .split--reverse > :first-child {
+        order: 0;
+    }
+}
+
+/* The question list the assistant works through. */
+.ai-questions {
+    display: grid;
+    gap: 0.625rem;
+}
+
+.ai-question {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.875rem 1.125rem;
+    border-radius: 14px;
+    background-color: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.9375rem;
+    color: rgba(255, 255, 255, 0.88);
+}
+
+.ai-question--result {
+    background-color: rgba(255, 127, 2, 0.12);
+    border-color: rgba(255, 127, 2, 0.4);
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.ai-question--result strong {
+    font-weight: 600;
+    color: var(--color-white);
+}
+
+.ai-question--result span {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.66);
+}
+
+
+/* =============================================================================
+ * 06 · CREATOR REQUESTS
+ *
+ * The marketplace mechanic, and the section that has to make one rule obvious:
+ * creator cards stay locked until the campaign is paid for. Brief §2.1 — nothing
+ * is locked without an explanation, and an unavailable element states both the
+ * reason and the condition for unlocking it.
+ * ========================================================================== */
+.requests {
+    padding: 1.25rem;
+    border-radius: var(--radius-panel);
+    background-color: var(--color-white);
+    border: 1px solid var(--color-line);
+}
+
+@media (min-width: 640px) {
+    .requests {
+        padding: 1.5rem;
+    }
+}
+
+.requests__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--color-line);
+}
+
+.requests__head strong {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.requests__list {
+    display: grid;
+    gap: 0.625rem;
+}
+
+.request {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 0.875rem 1rem;
+    border-radius: 14px;
+    background-color: var(--color-tint-sand);
+}
+
+.request__avatar {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 999px;
+    background-color: var(--color-white);
+    font-size: 1.125rem;
+}
+
+.request__meta {
+    flex: 1;
+    min-width: 0;
+}
+
+.request__meta strong {
+    display: block;
+    font-size: 0.9375rem;
+    font-weight: 500;
+}
+
+.request__meta span {
+    font-size: 0.8125rem;
+    color: var(--color-muted);
+}
+
+.request__lock {
+    flex: none;
+    font-size: 1rem;
+}
+
+/* The unlocked card, shown last, so the row reads as a before/after rather than
+   as a wall of padlocks. */
+.request--open {
+    background-color: rgba(255, 127, 2, 0.1);
+    outline: 1px solid rgba(255, 127, 2, 0.4);
+}
+
+.requests__note {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-line);
+}
+
+
+/* =============================================================================
+ * 07 · THE WHOLE CAMPAIGN IN ONE PLACE — tabs
+ * ========================================================================== */
+.tabs {
+    margin-top: 2.5rem;
+}
+
+.tabs__panels {
+    margin-top: 2rem;
+}
+
+.campaign-grid {
+    display: grid;
+    gap: 1rem;
+}
+
+@media (min-width: 768px) {
+    .campaign-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.25rem;
+    }
+}
+
+.campaign-card {
+    --dash-color: var(--color-line);
+    --dash-mask: var(--dash-mask-20);
+
+    padding: 1.5rem;
+    border-radius: var(--radius-panel);
+    background-color: var(--color-white);
+}
+
+.campaign-card h3 {
+    font-size: 1.0625rem;
+    font-weight: 600;
+}
+
+.campaign-card dl {
+    margin-top: 1rem;
+    display: grid;
+    gap: 0.625rem;
+}
+
+/* Scoped to the rows inside the definition list, NOT to every div in the card.
+   As `.campaign-card div` this also matched .budget-bar — and `align-items:
+   baseline` beat the bar's own `stretch`, collapsing both of its segments to
+   zero height. The bar rendered as an empty grey track with the correct colours
+   and widths on children nobody could see. */
+.campaign-card dl > div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.9375rem;
+}
+
+.campaign-card dt {
+    color: var(--color-muted);
+}
+
+.campaign-card dd {
+    margin: 0;
+    font-weight: 500;
+    text-align: right;
+}
+
+/* Budget bar. Brief §2.1: money is shown in full and unambiguously — the amount,
+   its currency, and where relevant its structure (commission, reserve,
+   available). Which is why this is a split bar and not a single figure. */
+.budget-bar {
+    display: flex;
+    align-items: stretch;
+    height: 0.625rem;
+    margin-top: 1rem;
+    border-radius: 999px;
+    overflow: hidden;
+    background-color: var(--color-line);
+}
+
+.budget-bar span:first-child {
+    background-color: var(--color-primary);
+}
+
+.budget-bar span:last-child {
+    background-color: var(--color-dark);
+}
+
+.budget-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 0.75rem;
+    font-size: 0.8125rem;
+    color: var(--color-muted);
+}
+
+.budget-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+}
+
+.budget-legend i {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background-color: currentColor;
+}
+
+
+/* =============================================================================
+ * 08 · TRANSPARENCY AND CONTROL
+ * ========================================================================== */
+.grid-3 {
+    display: grid;
+    gap: 1rem;
+    margin-top: 3rem;
+}
+
+@media (min-width: 768px) {
+    .grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.25rem;
+        margin-top: 3.5rem;
+    }
+}
+
+.grid-4 {
+    display: grid;
+    gap: 1rem;
+    margin-top: 3rem;
+}
+
+@media (min-width: 640px) {
+    .grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1024px) {
+    .grid-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1.25rem;
+        margin-top: 3.5rem;
+    }
+}
+
+
+/* =============================================================================
+ * 09 · CASES
+ * ========================================================================== */
+.cases__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+}
+
+.cases__grid {
+    display: grid;
+    gap: 1rem;
+    margin-top: 2.5rem;
+}
+
+@media (min-width: 768px) {
+    .cases__grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.25rem;
+        margin-top: 3rem;
+    }
+}
+
+.case {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    border-radius: var(--radius-panel);
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Media placeholder. Deliberately a dashed, labelled box rather than a stock
+   photograph: brandbook §07.04 asks for real creators and real shoots, and
+   every case shown needs that brand's written consent first. */
+.case__media {
+    --dash-color: rgba(255, 255, 255, 0.22);
+    --dash-mask: var(--dash-mask-20);
+
+    display: grid;
+    place-items: center;
+    gap: 0.5rem;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius-panel);
+    background-color: rgba(255, 255, 255, 0.03);
+    text-align: center;
+    font-size: 0.8125rem;
+    color: var(--color-copy-dim);
+}
+
+.case__body {
+    padding: 1.25rem 0.5rem 0.5rem;
+}
+
+.case__body h3 {
+    font-size: 1.0625rem;
+    font-weight: 600;
+}
+
+.case__stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    margin-top: 0.875rem;
+    font-size: 0.8125rem;
+    color: var(--color-copy-dim);
+}
+
+
+/* =============================================================================
+ * 11 · FOR CREATORS
+ * ========================================================================== */
+.creator-flow {
+    display: grid;
+    gap: 0.625rem;
+    margin-top: 1.75rem;
+}
+
+.creator-flow li {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 0.875rem 1.125rem;
+    border-radius: 14px;
+    background-color: var(--color-white);
+    border: 1px solid var(--color-line);
+    font-size: 0.9375rem;
+    font-weight: 500;
+}
+
+.creator-flow .step-dot {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 999px;
+    background-color: var(--color-dark);
+    color: var(--color-primary);
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+
+/* =============================================================================
+ * 12 · FAQ
+ *
+ * Two columns must be two INDEPENDENT flows, not a two-column grid: a grid ties
+ * the cells of a row to a shared height, so opening a left-hand answer leaves a
+ * matching gap on the right. Splitting the list in half gives each column its
+ * own flow, and it still stacks in reading order on a phone.
+ * ========================================================================== */
+.faq-columns {
+    display: grid;
+    gap: 0;
+    margin-top: 3rem;
+    align-items: start;
+}
+
+@media (min-width: 1024px) {
+    .faq-columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 3rem;
+        margin-top: 3.5rem;
+    }
+}
+
+
+/* =============================================================================
+ * 13 · CLOSING CTA
+ * ========================================================================== */
+.closing {
+    text-align: center;
+}
+
+.closing .section-title {
+    max-width: 20ch;
+    margin-inline: auto;
+}
+
+.closing__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 2rem;
+    justify-content: center;
+}
+
+@media (min-width: 480px) {
+    .closing__actions {
+        flex-direction: row;
+    }
+}

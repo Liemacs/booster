@@ -1,0 +1,129 @@
+/* =============================================================================
+ * FOXCO Bloggers — VARIANTA 4 · design tokens
+ *
+ * Referința vizuală este thecirqle.com. Valorile de mai jos nu sunt aproximate
+ * din capturi de ecran: au fost citite din stilurile calculate ale site-ului
+ * (container, padding de secțiune, raze, greutăți, line-height, tracking) și
+ * apoi traduse pe paleta FOXCO.
+ *
+ * CE AM PRELUAT DE ACOLO — proporțiile și raporturile:
+ *   · pagină aproape neagră, cu carduri abia mai deschise (6 trepte diferență)
+ *   · container 1232 px, gutter 32 px, secțiuni 100/80 px
+ *   · carduri cu rază 30 px, butoane pastilă completă
+ *   · titluri foarte mari, foarte strânse: line-height sub 1, tracking negativ
+ *   · buton primar cu badge circular de săgeată și padding asimetric
+ *   · hairline la ~10 % alb, nu linii pline
+ *   · hero centrat, cu pastilă în două segmente deasupra titlului
+ *
+ * CE NU AM PRELUAT — culoarea și fontul:
+ *   Accentul lor este indigo #3036FD. Aici rămâne portocaliul FOXCO #FF7F02,
+ *   conform instrucțiunii clientului. Fontul lor este Klarheit Grotesk (licență
+ *   comercială, nu îl avem); rămâne Poppins, tot instrucțiune de client.
+ *
+ * Set complet și INDEPENDENT — nu importă nimic din v1/v2/v3 și nimic din el nu
+ * ajunge acolo.
+ * ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+:root {
+    /* ---------------------------------------------------------------------
+     * Culoare — brandbook §05, aprobate
+     * ------------------------------------------------------------------ */
+    --color-primary: #ff7f02;
+    --color-dark: #202020;
+    --color-cream: #fffcd9;
+    --color-white: #ffffff;
+
+    --brand-burgundy: #5c120d;
+    --brand-red-mid: #bb1c15;
+    --brand-red: #ff281c;
+
+    /* ---------------------------------------------------------------------
+     * Suprafețe — DERIVATE
+     *
+     * Referința rulează pagina pe #151516 și cardurile pe #1B1B1D: șase trepte
+     * de luminanță între ele, adică suprafețele abia se disting. Asta este ceea
+     * ce face pagina să pară un singur obiect adânc, nu un teanc de cutii.
+     *
+     * Aici baza este #202020, valoarea de brandbook, iar restul păstrează
+     * raportul lor: fiecare treaptă adaugă aproximativ șase unități.
+     * De confirmat — brandbook §07.01 cere alternanță crem/închis, iar varianta
+     * asta este închisă cap-coadă. Vezi README.
+     * ------------------------------------------------------------------ */
+    --surface-0: #1a1a1a;   /* fundalul paginii, sub tot */
+    --surface-1: #202020;   /* brandbook dark — secțiuni */
+    --surface-2: #262627;   /* carduri */
+    --surface-3: #2e2e30;   /* card peste card, câmpuri, stări hover */
+
+    /* Hairline la ~10 % — nu o linie plină. Pe suprafețe atât de apropiate, o
+       bordură opacă ar fi mai vizibilă decât diferența dintre suprafețele pe
+       care le separă. */
+    --line: rgba(211, 221, 242, 0.1);
+    --line-strong: rgba(211, 221, 242, 0.18);
+
+    /* ---------------------------------------------------------------------
+     * Text
+     * ------------------------------------------------------------------ */
+    --ink: #f9f9fa;          /* titluri și text principal */
+    --ink-soft: #b8b8bd;     /* corp de text — 9,7:1 pe #202020 */
+    --ink-dim: #8e8e95;      /* etichete, note — 5,4:1 pe #202020 */
+
+    /* ---------------------------------------------------------------------
+     * Tipografie
+     *
+     * Referința pune H1 și H2 la ACEEAȘI dimensiune — 54 px, greutate 700,
+     * line-height 48,6 px (adică 0,9) și tracking −2,22 px (−0,041 em). Scara
+     * este plată și foarte strânsă; asta este semnătura.
+     *
+     * Aici line-height-ul este 0,95, nu 0,9. Româna are diacritice cu semn
+     * deasupra (ă â î ș ț) iar la 0,9 semnul rândului de jos intră în coada
+     * rândului de sus. Verificat pe titlurile reale, nu presupus.
+     *
+     * Greutatea este 600, nu 700: Klarheit Grotesk Bold este mai deschis optic
+     * decât Poppins Bold, iar la 54 px Poppins 700 se citește ca strigăt.
+     * ------------------------------------------------------------------ */
+    --font-sans: 'Poppins', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-emoji: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+
+    --text-display: clamp(2.25rem, 1.15rem + 3.6vw, 3.5rem);  /* hero — până la 56 px */
+    --text-h2: clamp(2rem, 1.2rem + 2.6vw, 3.375rem);         /* secțiuni — până la 54 px */
+    --text-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+    --text-stat: clamp(1.75rem, 1.2rem + 1.8vw, 2.5rem);      /* cifre — 40 px la referință */
+
+    --lh-display: 0.95;
+    --ls-display: -0.04em;
+
+    /* ---------------------------------------------------------------------
+     * Layout — exact ca la referință
+     * ------------------------------------------------------------------ */
+    --container: 1232px;
+    --gutter: 2rem;              /* 32 px */
+    --section-y: 3.5rem;
+    --section-y-md: 5rem;
+    --section-y-lg: 6.25rem;     /* 100 px */
+
+    /* Lățimea maximă a unui titlu de secțiune. Referința o fixează la 675 px —
+       titlurile mari se rup pe două-trei rânduri și asta este intenția, nu o
+       scăpare: la 54 px un rând de 1232 px ar fi ilizibil. */
+    --measure-title: 42rem;
+    --measure-copy: 34rem;
+
+    /* ---------------------------------------------------------------------
+     * Rază
+     *
+     * Referința folosește 30 px pe carduri și pastilă completă pe butoane. Nu
+     * există rază mică nicăieri — nici pe câmpuri, nici pe badge-uri.
+     * ------------------------------------------------------------------ */
+    --r-card: 30px;
+    --r-panel: 20px;
+    --r-item: 14px;
+    --r-pill: 999px;
+
+    /* ---------------------------------------------------------------------
+     * Motion
+     * ------------------------------------------------------------------ */
+    --duration: 260ms;
+    --ease: cubic-bezier(0.2, 0, 0.15, 1);
+    --demo-clock: 7s;
+}
