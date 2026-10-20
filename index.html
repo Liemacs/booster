@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="utf-8">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Booster.md — Construim sisteme care aduc clienți</title>
+    <meta name="description" content="Agenție de marketing din Chișinău. Reclame, website, CRM și raportare conectate într-un singur sistem. Primești cereri relevante și vezi ce îți aduce fiecare leu investit.">
+    <meta name="theme-color" content="#fbf5f1">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat&family=Poppins:wght@400;500;600&display=swap">
+
+    <link rel="stylesheet" href="assets/css/tokens.css?v=61">
+    <link rel="stylesheet" href="assets/css/base.css?v=61">
+    <link rel="stylesheet" href="assets/css/components.css?v=61">
+    <link rel="stylesheet" href="assets/css/sections.css?v=61">
+
+    <script type="module" src="assets/js/main.js?v=61"></script>
+</head>
+<body>
+
+<!-- Iconițe: WhatsApp și cele ale selectorului de limbă. Traducerea, săgeata
+     și bifa sunt din Lucide (languages, chevron-down, check; licență ISC). -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-whatsapp" viewBox="0 0 50 50"><path d="M42.4793 7.26105C37.8052 2.58011 31.5898 0.00234807 24.9669 0C11.3191 0 0.212707 11.105 0.207182 24.7569C0.204834 29.1202 1.3453 33.3798 3.51243 37.134L0 49.9641L13.1243 46.5221C16.7403 48.4959 20.8122 49.5345 24.9558 49.5345H24.9664C38.6115 49.5345 49.7192 38.4282 49.7233 24.7776C49.7257 18.1616 47.1529 11.942 42.4789 7.26243V7.26133L42.4793 7.26105ZM24.9669 45.3536H24.9586C21.2666 45.3525 17.645 44.3605 14.4848 42.4862L13.7334 42.0401L5.94475 44.0829L8.02348 36.4889L7.53453 35.7099C5.47514 32.4337 4.38674 28.6464 4.38812 24.7583C4.39296 13.413 13.6243 4.18232 24.9751 4.18232C30.471 4.18467 35.6381 6.32735 39.5235 10.2182C43.4088 14.1077 45.547 19.279 45.5442 24.7762C45.5394 36.1229 36.308 45.3536 24.9669 45.3536ZM36.2541 29.942C35.6354 29.6326 32.5939 28.1367 32.0262 27.9296C31.4586 27.7224 31.047 27.6202 30.6354 28.2389C30.2238 28.8591 29.0373 30.2528 28.6768 30.6644C28.3163 31.0773 27.9544 31.1285 27.337 30.8191C26.7182 30.5097 24.7251 29.8564 22.3619 27.7486C20.5235 26.1077 19.2818 24.0829 18.9199 23.4627C18.5594 22.8425 18.8819 22.5083 19.1906 22.2003C19.4682 21.9227 19.8094 21.4779 20.1188 21.116C20.4282 20.7555 20.5304 20.4959 20.7376 20.0843C20.9448 19.6713 20.8409 19.3108 20.6866 19C20.5319 18.6906 19.2957 15.645 18.7791 14.4075C18.2764 13.2017 17.7667 13.3646 17.3883 13.3453C17.0278 13.3273 16.6162 13.3239 16.2018 13.3239C15.7888 13.3239 15.1189 13.4786 14.5512 14.0974C13.9836 14.7175 12.3855 16.2134 12.3855 19.2576C12.3855 22.3018 14.6023 25.2438 14.9117 25.6581C15.2211 26.0711 19.275 32.3198 25.4794 34.9993C26.9546 35.6374 28.1079 36.0173 29.007 36.3032C30.4891 36.7742 31.8372 36.7079 32.9035 36.549C34.0913 36.3709 36.5637 35.0518 37.0789 33.607C37.5941 32.1623 37.5941 30.9233 37.4394 30.6651C37.2847 30.4081 36.8717 30.2521 36.2529 29.9427L36.254 29.9403L36.2541 29.942Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"/></symbol>
+    <symbol id="i-translate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+</svg>
+
+<header class="site-header">
+    <a class="site-header__logo" href="#top" aria-label="Booster.md — pagina principală">
+        <img src="assets/img/logo-booster.svg?v=61" width="152" height="33" alt="">
+    </a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Meniu">
+        <span class="nav-toggle__bar" aria-hidden="true"></span>
+    </button>
+
+    <!-- Sub 1200 px navigația intră în meniul burger; pe telefon îl
+         completează butonul din antet, care acolo e ascuns. -->
+    <div class="site-menu" id="site-menu">
+        <nav class="site-nav" aria-label="Navigația principală">
+            <a href="servicii.html">Servicii</a>
+            <a href="cazuri.html">Studii de caz</a>
+            <a href="blog.html">Blog</a>
+            <a href="contact.html">Contacte</a>
+        </nav>
+        <a class="btn btn--primary site-menu__cta" href="#contact">
+            <span class="btn__glow" aria-hidden="true">
+                <span class="btn__glow-shape btn__glow-shape--1"><img src="assets/img/btn-glow-1.svg" alt=""></span>
+                <span class="btn__glow-shape btn__glow-shape--2"><img src="assets/img/btn-glow-2.svg" alt=""></span>
+                <span class="btn__glow-noise"></span>
+            </span>
+            <span class="btn__label">Discutăm obiectivul tău</span>
+        </a>
+    </div>
+
+    <div class="site-header__end">
+        <!-- Selectorul de limbă: <details> merge și fără JavaScript; main.js îl
+             închide la clic în afară și la Escape. -->
+        <details class="lang-menu" data-lang-menu>
+            <summary class="lang-menu__toggle" aria-label="Limba site-ului: Română">
+                <svg class="lang-menu__icon" width="20" height="20" aria-hidden="true"><use href="#i-translate"/></svg>
+                <span aria-hidden="true">RO</span>
+                <svg class="lang-menu__chevron" width="14" height="14" aria-hidden="true"><use href="#i-chevron"/></svg>
+            </summary>
+            <ul class="lang-menu__list">
+                <li>
+                    <a href="#top" hreflang="ro" aria-current="true">Română
+                        <svg class="lang-menu__check" width="18" height="18" aria-hidden="true"><use href="#i-check"/></svg>
+                    </a>
+                </li>
+                <li>
+                    <a href="#top" hreflang="en" lang="en">English <span class="lang-menu__code" aria-hidden="true">EN</span></a>
+                </li>
+            </ul>
+        </details>
+
+        <a class="btn btn--primary btn--cta" href="#contact">
+            <span class="btn__glow" aria-hidden="true">
+                <span class="btn__glow-shape btn__glow-shape--1"><img src="assets/img/btn-glow-1.svg" alt=""></span>
+                <span class="btn__glow-shape btn__glow-shape--2"><img src="assets/img/btn-glow-2.svg" alt=""></span>
+                <span class="btn__glow-noise"></span>
+            </span>
+            <span class="btn__text">Discutăm obiectivul tău</span>
+        </a>
+    </div>
+</header>
+
+<main id="top">
+
+<!-- =========================================================================
+     01 · HERO — Figma 648:1217
+     ====================================================================== -->
+<section class="hero" data-hero aria-labelledby="hero-title">
+    <div class="hero__bg" aria-hidden="true">
+        <span class="hero__glow"><img src="assets/img/hero-glow.svg" width="2106" height="1200" alt=""></span>
+        <span class="hero__noise"></span>
+    </div>
+
+    <div class="hero__copy container">
+        <!-- Literele care seamănă cu o rețea socială devin logo-ul ei la hover:
+             C → Telegram, o → Instagram, e → Facebook, a → Threads, d → TikTok
+             (în „Clienți", tech-text.js face la fel pentru C și e). -->
+        <h1 class="hero__title" id="hero-title"><span class="logo-swap" data-logo="telegram">C</span><span class="logo-swap" data-logo="instagram">o</span>nstruim sist<span class="logo-swap" data-logo="facebook">e</span>m<span class="logo-swap" data-logo="facebook">e</span> c<span class="logo-swap" data-logo="threads">a</span>r<span class="logo-swap" data-logo="facebook">e</span> <span class="logo-swap" data-logo="threads">a</span><span class="logo-swap" data-logo="tiktok">d</span>uc <em><span data-tech-text>Clienți</span>.</em></h1>
+
+        <p class="hero__lead">Reclame, website, CRM și raportare conectate într-un singur sistem. Primești cereri relevante și vezi ce îți aduce fiecare leu investit.</p>
+
+        <div class="hero__actions">
+            <a class="btn btn--primary" href="#plan">
+                <span class="btn__glow" aria-hidden="true">
+                    <span class="btn__glow-shape btn__glow-shape--1"><img src="assets/img/btn-glow-1.svg" alt=""></span>
+                    <span class="btn__glow-shape btn__glow-shape--2"><img src="assets/img/btn-glow-2.svg" alt=""></span>
+                    <span class="btn__glow-noise"></span>
+                </span>
+                <span class="btn__label">Fă-ți planul în 2 minute</span>
+            </a>
+            <a class="btn btn--ghost" href="#cazuri">Vezi rezultatele</a>
+        </div>
+
+        <span class="sticker hero__sticker hero__sticker--stars" aria-hidden="true">
+            <span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span>
+        </span>
+        <span class="sticker hero__sticker hero__sticker--reactions" aria-hidden="true">+25 cereri / lună</span>
+    </div>
+
+    <div class="hero__gallery" data-creator-gallery>
+        <!-- Studiile de caz publicate, câte un card: în pastilă canalele, pe
+             card captura site-ului clientului, jos clientul și industria,
+             titlul cazului pentru cititoarele de ecran. Clicul pe card
+             deschide pagina cazului. main.js desenează cardurile, apoi scoate
+             lista — galeria își face propria listă accesibilă, cu linkuri.
+             Primul rând stă în centru; data-tilt e rotirea texturii din card,
+             din machetă. Un caz fără captură poate avea data-memoji. -->
+        <ul class="sr-only" data-creators>
+            <li data-label="Google Ads · Meta · Kommo" data-title="Google Ads, Meta și CRM conectate la programări, în SUA" data-shot="assets/img/cases/dent-wolf-card.webp?v=61" data-href="caz-dent-wolf.html" data-tilt="-2.33">Dent Wolf · Auto</li>
+            <li data-label="Google Ads · Google Business" data-title="Campanie Google Search construită de la zero" data-shot="assets/img/cases/eurocons-card.webp?v=61" data-href="caz-eurocons.html" data-tilt="-5.4">Eurocons · Construcții</li>
+            <li data-label="Strategie · Meta Ads" data-title="Repoziționare ca premium household staff și lansare în UE" data-shot="assets/img/cases/bona-nanny-card.webp?v=61" data-href="caz-bona-nanny.html" data-tilt="-15">Bona Nanny · Servicii</li>
+            <li data-label="Strategie · Ads" data-title="Marketing pentru car hauling pe piața din SUA" data-shot="assets/img/cases/hey-roger-smith-card.webp?v=61" data-href="caz-hey-roger-smith.html" data-tilt="5.4">Hey Roger Smith · Logistică</li>
+        </ul>
+    </div>
+</section>
+
+<!-- =========================================================================
+     02 · CIFRE — cardurile din Figma 648:145
+     ====================================================================== -->
+<section class="stats container" aria-label="Booster în cifre">
+    <div class="stats__grid">
+        <article class="stat stat--cream">
+            <p class="stat__value">
+                <span>25+</span>
+                <span class="avatars" aria-hidden="true">
+                    <span style="--bg:#fce7c8"><img src="assets/img/avatars/avatar-1.png" alt="" loading="lazy"></span>
+                    <span style="--bg:#b1c29e"><img src="assets/img/avatars/avatar-2.png" alt="" loading="lazy"></span>
+                    <span style="--bg:#fada7a"><img src="assets/img/avatars/avatar-3.png" alt="" loading="lazy"></span>
+                    <span style="--bg:#f0a04b"><img src="assets/img/avatars/avatar-4.png" alt="" loading="lazy"></span>
+                    <span style="--bg:#e1eacd"><img src="assets/img/creators/paul-tears.png" alt="" loading="lazy"></span>
+                </span>
+            </p>
+            <div>
+                <h2 class="stat__title spark spark--olive">Clienți în 4 piețe</h2>
+                <p class="stat__text">Moldova, România, UE și SUA, în servicii, auto, construcții și educație.</p>
+            </div>
+        </article>
+
+        <article class="stat stat--peach">
+            <p class="stat__value">1 echipă</p>
+            <div>
+                <h2 class="stat__title spark">Pentru tot sistemul</h2>
+                <p class="stat__text">Reclame, site, CRM și raport. Fără să coordonezi trei furnizori.</p>
+            </div>
+        </article>
+
+        <article class="stat stat--amber">
+            <p class="stat__value">100%</p>
+            <div>
+                <h2 class="stat__title spark spark--yellow">Conturile rămân ale tale</h2>
+                <p class="stat__text">Reclame, pixeli și CRM pe numele afacerii tale, cu acces complet.</p>
+            </div>
+        </article>
+
+        <img class="stats__camera" src="assets/img/icons/video-camera.png" width="149" height="149" alt="" loading="lazy">
+    </div>
+</section>
+
+<!-- =========================================================================
+     03 · CLIENȚI — bandă de nume (nu există în Figma; stilul secțiunilor de acolo)
+     ====================================================================== -->
+<section class="clients" aria-labelledby="clients-title">
+    <p class="eyebrow" id="clients-title">Afaceri care ne-au ales</p>
+    <div class="clients__viewport">
+        <!-- Logo-urile clienților, în culorile lor; banda merge singură și
+             se poate trage (clients-marquee.js). Fiecare jumătate
+             a benzii (perioada) are lista de patru ori, ca să fie mai lată
+             decât ecranul și bucla să nu lase gol; cititoarele de ecran
+             citesc doar primul rând. -->
+        <ul class="clients__track">
+            <li class="clients__item"><img class="clients__logo clients__logo--dent-wolf" src="assets/img/clients/dent-wolf.svg" width="165" height="40" alt="Dent Wolf" loading="lazy" decoding="async" draggable="false"></li><li class="clients__item"><img class="clients__logo clients__logo--eurocons" src="assets/img/clients/eurocons.svg" width="176" height="40" alt="Eurocons" loading="lazy" decoding="async" draggable="false"></li><li class="clients__item"><img class="clients__logo clients__logo--bona-nanny" src="assets/img/clients/bona-nanny.png" width="135" height="40" alt="Bona Nanny" loading="lazy" decoding="async" draggable="false"></li><li class="clients__item"><img class="clients__logo clients__logo--hey-roger-smith" src="assets/img/clients/hey-roger-smith.svg" width="98" height="40" alt="Hey Roger Smith" loading="lazy" decoding="async" draggable="false"></li>
+            <li class="clients__item" aria-hidden="true"><img class="clients__logo clients__logo--dent-wolf" src="assets/img/clients/dent-wolf.svg" width="165" height="40" alt="" loading="lazy" decoding="async" draggable="false"></li><li class="clients__item" aria-hidden="true"><img class="clients__logo clients__logo--eurocons" src="assets/img/clients/eurocons.svg" width="176" height="40" alt="" loading="lazy" decoding="async" draggable="false"></li><li class="clients__item" aria-hidden="true"><img class="clients__logo clients__logo--bona-nanny" src="assets/img/clients/bona-nanny.png" width="135" height="40" alt="" loading="lazy" decoding="async" draggable="false"></li><li class="clients__item" aria-hidden="true"><img class="clients__logo clients__logo--hey-roger-smith" src="assets/img/clients/hey-roger-smith.svg" width="98" height="40" alt="" loading="lazy" decoding="async" draggable="false"></li>
+            <li class="clients__item" aria-hidden="true"><img class="clients__logo clients__logo--dent-wolf" src="assets/img/clients/dent-wolf.svg" width="165" height="40" alt="" loading="lazy" decoding="async" draggable="false"></li><li class="clients__item" aria-hidden="true"><img class="clients__logo clients__logo--eurocons" src="assets/img/clients/eurocons.svg" width="176" height="40" alt="" loading="lazy" decoding="async" draggable="false"></li><li class="clients__item" aria-hidden="true"><img class="clients__logo clients__logo--bona-nanny" src="assets/img/clients/bona-nanny.png" width="135" height="40" alt="" loading="lazy" decoding="async" draggable="false"></li><li class="clients__item" aria-hidden="true"><img class="clients__logo clients__logo--hey-roger-smith" src="assets/img/clients/hey-roger-smith.svg" width="98" height="40" alt="" loading="lazy" decoding="async" draggable="false"></li>
+            <li class="clients__item" aria-hidden="true"><img class="clients__logo clients__logo--dent-wolf" src="assets/img/clients/dent-wolf.svg" width="165" height="40" alt="" loading="lazy" decoding="async" draggable="false"></li><li class="clients__item" aria-hidden="true"><img class="clients__logo clients__logo--eurocons" src="assets/img/clients/eurocons.svg" width="176" height="40" alt="" loading="lazy" decoding="async" draggable="false"></li><li class="clients__item" aria-hidden="true"><img class="clients__logo clients__logo--bona-nanny" src="assets/img/clients/bona-nanny.png" width="135" height="40" alt="" loading="lazy" decoding="async" draggable="false"></li><li class="clients__item" aria-hidden="true"><img class="clients__logo clients__logo--hey-roger-smith" src="assets/img/clients/hey-roger-smith.svg" width="98" height="40" alt="" loading="lazy" decoding="async" draggable="false"></li>
+            <li class="clients__item" aria-hidden="true"><img class="clients__logo clients__logo--dent-wolf" src="assets/img/clients/dent-wolf.svg" width="165" height="40" alt="" loading="lazy" decoding="async" draggable="false"></li><li class="clients__item" aria-hidden="true"><img class="clients__logo clients__logo--eurocons" src="assets/img/clients/eurocons.svg" width="176" height="40" alt="" loading="lazy" decoding="async" draggable="false"></li><li class="clients__item" aria-hidden="true"><img class="clients__logo clients__logo--bona-nanny" src="assets/img/clients/bona-nanny.png" width="135" height="40" alt="" loading="lazy" decoding="async" draggable="false"></li><li class="clients__item" aria-hidden="true"><img class="clients__logo clients__logo--hey-roger-smith" src="assets/img/clients/hey-roger-smith.svg" width="98" height="40" alt="" loading="lazy" decoding="async" draggable="false"></li>
+            <li class="clients__item" aria-hidden="true"><img class="clients__logo clients__logo--dent-wolf" src="assets/img/clients/dent-wolf.svg" width="165" height="40" alt="" loading="lazy" decoding="async" draggable="false"></li><li class="clients__item" aria-hidden="true"><img class="clients__logo clients__logo--eurocons" src="assets/img/clients/eurocons.svg" width="176" height="40" alt="" loading="lazy" decoding="async" draggable="false"></li><li class="clients__item" aria-hidden="true"><img class="clients__logo clients__logo--bona-nanny" src="assets/img/clients/bona-nanny.png" width="135" height="40" alt="" loading="lazy" decoding="async" draggable="false"></li><li class="clients__item" aria-hidden="true"><img class="clients__logo clients__logo--hey-roger-smith" src="assets/img/clients/hey-roger-smith.svg" width="98" height="40" alt="" loading="lazy" decoding="async" draggable="false"></li>
+            <li class="clients__item" aria-hidden="true"><img class="clients__logo clients__logo--dent-wolf" src="assets/img/clients/dent-wolf.svg" width="165" height="40" alt="" loading="lazy" decoding="async" draggable="false"></li><li class="clients__item" aria-hidden="true"><img class="clients__logo clients__logo--eurocons" src="assets/img/clients/eurocons.svg" width="176" height="40" alt="" loading="lazy" decoding="async" draggable="false"></li><li class="clients__item" aria-hidden="true"><img class="clients__logo clients__logo--bona-nanny" src="assets/img/clients/bona-nanny.png" width="135" height="40" alt="" loading="lazy" decoding="async" draggable="false"></li><li class="clients__item" aria-hidden="true"><img class="clients__logo clients__logo--hey-roger-smith" src="assets/img/clients/hey-roger-smith.svg" width="98" height="40" alt="" loading="lazy" decoding="async" draggable="false"></li>
+            <li class="clients__item" aria-hidden="true"><img class="clients__logo clients__logo--dent-wolf" src="assets/img/clients/dent-wolf.svg" width="165" height="40" alt="" loading="lazy" decoding="async" draggable="false"></li><li class="clients__item" aria-hidden="true"><img class="clients__logo clients__logo--eurocons" src="assets/img/clients/eurocons.svg" width="176" height="40" alt="" loading="lazy" decoding="async" draggable="false"></li><li class="clients__item" aria-hidden="true"><img class="clients__logo clients__logo--bona-nanny" src="assets/img/clients/bona-nanny.png" width="135" height="40" alt="" loading="lazy" decoding="async" draggable="false"></li><li class="clients__item" aria-hidden="true"><img class="clients__logo clients__logo--hey-roger-smith" src="assets/img/clients/hey-roger-smith.svg" width="98" height="40" alt="" loading="lazy" decoding="async" draggable="false"></li>
+        </ul>
+    </div>
+</section>
+
+<!-- =========================================================================
+     04 · SISTEMUL — Figma 648:321
+     ====================================================================== -->
+<section class="system container" id="sistem" aria-labelledby="system-title">
+    <header class="section-head">
+        <p class="eyebrow">Logica Booster</p>
+        <h2 class="section-title" id="system-title"><span class="spark">Nu mai cauți trei furnizori.</span><br> <em>Primești un sistem.</em></h2>
+        <p class="section-lead section-lead--wide">Reclamele atrag, site-ul convertește, CRM-ul nu pierde nicio cerere, iar raportul îți arată unde merge bugetul.</p>
+        <a class="btn btn--primary" href="#plan">
+            <span class="btn__glow" aria-hidden="true">
+                <span class="btn__glow-shape btn__glow-shape--1"><img src="assets/img/btn-glow-1.svg" alt=""></span>
+                <span class="btn__glow-shape btn__glow-shape--2"><img src="assets/img/btn-glow-2.svg" alt=""></span>
+                <span class="btn__glow-noise"></span>
+            </span>
+            <span class="btn__label">Vezi toate serviciile</span>
+        </a>
+    </header>
+
+    <div class="system__stage">
+        <div class="system__visual" aria-hidden="true">
+            <span class="system__base"></span>
+            <img class="system__fire" src="assets/img/icons/fire.png" alt="" loading="lazy">
+            <span class="system__photo"><img src="assets/img/photos/customer.png" alt="" loading="lazy"></span>
+
+            <span class="post-card system__post system__post--a">
+                <span class="post-card__media"><img src="assets/img/creators/paul-party.png" alt="" loading="lazy"></span>
+                <span class="post-card__label">Meta Ads</span>
+            </span>
+            <span class="post-card system__post system__post--b">
+                <span class="post-card__media"><img src="assets/img/creators/fist.png" alt="" loading="lazy"></span>
+                <span class="post-card__label">TikTok Ads</span>
+            </span>
+            <span class="post-card system__post system__post--c">
+                <span class="post-card__media"><img src="assets/img/creators/wave.png" alt="" loading="lazy"></span>
+                <span class="post-card__label">Google Ads</span>
+            </span>
+        </div>
+
+        <ol class="system__steps">
+            <li class="sticker sticker--step system__step system__step--1"><span>01 · Atragem</span>Google, Meta, TikTok Ads</li>
+            <li class="sticker sticker--step system__step system__step--2"><span>02 · Convertim</span>Landing cu WhatsApp la un click</li>
+            <li class="sticker sticker--step system__step system__step--3"><span>03 · Organizăm</span>CRM și follow-up automat</li>
+            <li class="sticker sticker--step system__step system__step--4"><span>04 · Optimizăm</span>Raport lunar și buget pe ce merge</li>
+        </ol>
+    </div>
+</section>
+
+<!-- =========================================================================
+     05 · PROCESUL ÎN 5 PAȘI — Figma 648:417
+     ====================================================================== -->
+<section class="process" id="proces" aria-labelledby="process-title">
+    <header class="section-head container">
+        <p class="eyebrow">Cum funcționează</p>
+        <h2 class="section-title" id="process-title">De la obiectiv la rezultat, <em>într-un singur proces.</em></h2>
+        <p class="section-lead section-lead--wide">Fiecare etapă are un responsabil, un termen și o cifră pe care o urmărim.</p>
+    </header>
+
+    <div class="process__track" data-slider tabindex="0" aria-label="Cei cinci pași">
+        <article class="step">
+            <span class="step__glow" aria-hidden="true"><span class="step__blob"><img src="assets/img/decor/step-glow.svg" alt="" loading="lazy"></span></span>
+            <div class="step__art" aria-hidden="true">
+                <span class="mini-card step1__memoji">
+                    <img src="assets/img/creators/beard.png" alt="" loading="lazy">
+                    <span class="mini-pill"><i></i>Online</span>
+                </span>
+                <span class="step1__chat">
+                    <span class="step1__chat-title">Planificator</span>
+                    <span class="bubble">Obiectiv</span>
+                    <span class="bubble bubble--answer">30 programări / lună <img src="assets/img/avatars/avatar-chat.png" alt="" loading="lazy"></span>
+                    <span class="bubble">Piață</span>
+                    <span class="bubble bubble--answer">Chișinău <img src="assets/img/avatars/avatar-chat.png" alt="" loading="lazy"></span>
+                </span>
+            </div>
+            <div class="step__body">
+                <p class="step__text">În 2 minute, prin planificator sau pe WhatsApp.</p>
+                <h3 class="step__title">Ne spui obiectivul</h3>
+            </div>
+            <p class="step__tag step__tag--light">Pasul 1 · ziua 1</p>
+        </article>
+
+        <article class="step step--flip">
+            <span class="step__glow" aria-hidden="true"><span class="step__blob"><img src="assets/img/decor/step-glow.svg" alt="" loading="lazy"></span></span>
+            <div class="step__art" aria-hidden="true">
+                <span class="panel step2__audit">
+                    <span class="panel__label">Audit</span>
+                    <span class="panel__list">
+                        <span class="check check--ok">Conturi Ads</span>
+                        <span class="check check--ok">Tracking</span>
+                        <span class="check check--bad">Formular lung</span>
+                    </span>
+                </span>
+                <span class="cursor-tag step2__cursor"><img src="assets/img/icons/cursor.svg" alt="" loading="lazy"><span>echipa Booster</span></span>
+            </div>
+            <div class="step__body">
+                <p class="step__text">Vedem unde se pierd banii și cererile.</p>
+                <h3 class="step__title spark">Facem auditul</h3>
+            </div>
+            <p class="step__tag">Pasul 2 · zilele 2–3</p>
+        </article>
+
+        <article class="step">
+            <span class="step__glow" aria-hidden="true"><span class="step__blob"><img src="assets/img/decor/step-glow.svg" alt="" loading="lazy"></span></span>
+            <div class="step__art" aria-hidden="true">
+                <span class="panel-stack step3__plan">
+                    <span class="panel panel--glass">
+                        <span class="panel__head"><span class="panel__label">Plan pe 90 de zile</span><span class="panel__value">3 canale · 4 KPI</span></span>
+                        <span class="meter"><span style="--fill: 62%"></span></span>
+                    </span>
+                    <span class="panel panel--glass">
+                        <span class="panel__head"><span class="panel__label">Plan pe 90 de zile</span><span class="panel__value">3 canale · 4 KPI</span></span>
+                        <span class="meter"><span style="--fill: 62%"></span></span>
+                    </span>
+                    <span class="panel panel--glass">
+                        <span class="panel__head"><span class="panel__label">Plan pe 90 de zile</span><span class="panel__value">3 canale · 4 KPI</span></span>
+                        <span class="meter"><span style="--fill: 62%"></span></span>
+                    </span>
+                </span>
+            </div>
+            <div class="step__body">
+                <p class="step__text">Canale, buget și termene, în scris.</p>
+                <h3 class="step__title">Primești planul</h3>
+            </div>
+            <p class="step__tag step__tag--light">Pasul 3 · zilele 4–5</p>
+        </article>
+
+        <article class="step step--flip step--flip-up">
+            <span class="step__glow" aria-hidden="true"><span class="step__blob"><img src="assets/img/decor/step-glow.svg" alt="" loading="lazy"></span></span>
+            <div class="step__art" aria-hidden="true">
+                <span class="mini-card step4__memoji">
+                    <img src="assets/img/creators/johanna.png" alt="" loading="lazy">
+                    <span class="mini-pill"><i></i>Online</span>
+                </span>
+                <span class="panel step4__live">
+                    <span class="panel__row"><span class="panel__label">Campanie live</span><b class="status-on"><i></i>ON</b></span>
+                    <span class="meter"><span style="--fill: 72%"></span></span>
+                </span>
+            </div>
+            <div class="step__body">
+                <p class="step__text">Campanii, landing și CRM conectate.</p>
+                <h3 class="step__title">Lansăm sistemul</h3>
+            </div>
+            <p class="step__tag">Pasul 4 · zilele 7–14</p>
+        </article>
+
+        <article class="step">
+            <span class="step__glow" aria-hidden="true"><span class="step__blob"><img src="assets/img/decor/step-glow.svg" alt="" loading="lazy"></span></span>
+            <div class="step__art" aria-hidden="true">
+                <span class="panel step5__cost">
+                    <span class="panel__head"><span class="panel__label panel__label--chip">Cost / cerere</span><span class="panel__value"><span class="panel__arrow">↓</span> scade</span></span>
+                    <span class="bars"><i style="--h:100%"></i><i style="--h:78%"></i><i style="--h:60%"></i><i style="--h:44%"></i></span>
+                </span>
+            </div>
+            <div class="step__body">
+                <p class="step__text">Raport lunar și buget mutat pe ce merge.</p>
+                <h3 class="step__title">Optimizăm pe cifre</h3>
+            </div>
+            <p class="step__tag step__tag--light">Pasul 5 · lunar</p>
+        </article>
+    </div>
+
+    <div class="process__controls container">
+        <a class="btn btn--primary" href="#plan">
+            <span class="btn__glow" aria-hidden="true">
+                <span class="btn__glow-shape btn__glow-shape--1"><img src="assets/img/btn-glow-1.svg" alt=""></span>
+                <span class="btn__glow-shape btn__glow-shape--2"><img src="assets/img/btn-glow-2.svg" alt=""></span>
+                <span class="btn__glow-noise"></span>
+            </span>
+            <span class="btn__label">Fă-ți planul în 2 minute</span>
+        </a>
+        <div class="slider-nav">
+            <button class="slider-nav__btn" type="button" data-slider-prev aria-label="Pasul anterior"><span aria-hidden="true">👈</span></button>
+            <button class="slider-nav__btn" type="button" data-slider-next aria-label="Pasul următor"><span aria-hidden="true">👉</span></button>
+        </div>
+    </div>
+</section>
+
+<!-- =========================================================================
+     06 · PLANIFICATOR — antetul din Figma 648:390, formularul în stilul ei
+     ====================================================================== -->
+<section class="planner container" id="plan" aria-labelledby="planner-title">
+    <div class="planner__head">
+        <header class="section-head">
+            <p class="eyebrow">Planificator Booster</p>
+            <h2 class="section-title" id="planner-title"><span class="spark">Nu trebuie să scrii singur</span><br> <em>un brief.</em></h2>
+            <p class="section-lead">Răspunde la 4 întrebări și vezi pe loc cu ce am începe. Apoi ni-l trimiți pe WhatsApp.</p>
+        </header>
+        <span class="sticker planner__q planner__q--1" aria-hidden="true">Ce vinzi? 🎯</span>
+        <span class="sticker planner__q planner__q--2" aria-hidden="true">Ce buget ai? 💰</span>
+        <span class="sticker planner__q planner__q--3" aria-hidden="true">Unde sunt clienții? 📍</span>
+        <span class="sticker planner__q planner__q--4" aria-hidden="true">Ce canale? 📱</span>
+        <span class="sticker planner__q planner__q--5" aria-hidden="true">Care e obiectivul? 📈</span>
+        <span class="sticker planner__q planner__q--6" aria-hidden="true">În ce limbă? 💬</span>
+    </div>
+
+    <div class="planner__grid" data-planner>
+        <form class="planner__form card-dashed" onsubmit="return false">
+            <fieldset class="choice">
+                <legend>1. Ce tip de afacere ai?</legend>
+                <div class="choice__options">
+                    <label class="chip"><input type="radio" name="a" value="Servicii locale" checked><span>Servicii locale</span></label>
+                    <label class="chip"><input type="radio" name="a" value="Auto"><span>Auto</span></label>
+                    <label class="chip"><input type="radio" name="a" value="Magazin online"><span>Magazin online</span></label>
+                    <label class="chip"><input type="radio" name="a" value="B2B / Construcții"><span>B2B / Construcții</span></label>
+                    <label class="chip"><input type="radio" name="a" value="Educație"><span>Educație</span></label>
+                </div>
+            </fieldset>
+            <fieldset class="choice">
+                <legend>2. Unde sunt clienții tăi?</legend>
+                <div class="choice__options">
+                    <label class="chip"><input type="radio" name="m" value="Moldova" checked><span>Moldova</span></label>
+                    <label class="chip"><input type="radio" name="m" value="România / UE"><span>România / UE</span></label>
+                    <label class="chip"><input type="radio" name="m" value="SUA"><span>SUA</span></label>
+                </div>
+            </fieldset>
+            <fieldset class="choice">
+                <legend>3. Ce vrei să obții?</legend>
+                <div class="choice__options">
+                    <label class="chip"><input type="radio" name="g" value="Mai multe cereri" checked><span>Mai multe cereri</span></label>
+                    <label class="chip"><input type="radio" name="g" value="Vânzări online"><span>Vânzări online</span></label>
+                    <label class="chip"><input type="radio" name="g" value="Lansare nouă"><span>Lansare nouă</span></label>
+                </div>
+            </fieldset>
+            <fieldset class="choice">
+                <legend>4. Buget lunar de reclame</legend>
+                <div class="choice__options">
+                    <label class="chip"><input type="radio" name="b" value="Sub €500"><span>Sub €500</span></label>
+                    <label class="chip"><input type="radio" name="b" value="€500–1.500" checked><span>€500–1.500</span></label>
+                    <label class="chip"><input type="radio" name="b" value="Peste €1.500"><span>Peste €1.500</span></label>
+                </div>
+            </fieldset>
+        </form>
+
+        <aside class="planner__result card-orange" aria-live="polite" aria-label="Planul tău de start">
+            <div class="planner__top">
+                <span class="planner__eyebrow">Planul tău de start</span>
+                <span class="planner__live">● generat acum</span>
+            </div>
+            <div>
+                <p class="planner__label">Canale recomandate</p>
+                <ul class="planner__channels" data-plan-channels>
+                    <li>Google Search</li><li>Meta Ads</li>
+                </ul>
+            </div>
+            <div>
+                <p class="planner__label">Primii pași</p>
+                <ol class="planner__steps" data-plan-steps>
+                    <li><b>01</b>Audit și tracking corect, zilele 1–3</li>
+                    <li><b>02</b>Landing cu WhatsApp și prima campanie, zilele 4–10</li>
+                    <li><b>03</b>CRM cu follow-up automat și raport lunar, luna 1</li>
+                </ol>
+            </div>
+            <dl class="planner__facts">
+                <div><dt>Cifra pe care o urmărim</dt><dd data-plan-kpi>Cost per cerere</dd></div>
+                <div><dt>Limba campaniilor</dt><dd data-plan-lang>Română / rusă</dd></div>
+            </dl>
+            <a class="btn btn--light" href="https://wa.me/37368383902" data-plan-send target="_blank" rel="noopener">Trimite planul pe WhatsApp ↗</a>
+            <p class="planner__note">Plan orientativ. Îl confirmăm după audit.</p>
+        </aside>
+    </div>
+</section>
+
+<!-- =========================================================================
+     07 · SERVICII — Figma 648:192, cu cele cinci soluții din pagina de
+     servicii a clientului; cardurile se mișcă după Bounce Cards (ReactBits)
+     ====================================================================== -->
+<section class="services container" id="servicii" aria-labelledby="services-title">
+    <header class="section-head">
+        <p class="eyebrow">Servicii</p>
+        <h2 class="section-title" id="services-title">Alege ce vrei să rezolvi.<br> <em>Construim sistemul în jurul lui.</em></h2>
+        <p class="section-lead">Poți începe cu o singură soluție. Când cifrele o justifică, conectăm piesele: reclame, site, CRM și raportare.</p>
+        <a class="btn btn--primary" href="#plan">
+            <span class="btn__glow" aria-hidden="true">
+                <span class="btn__glow-shape btn__glow-shape--1"><img src="assets/img/btn-glow-1.svg" alt=""></span>
+                <span class="btn__glow-shape btn__glow-shape--2"><img src="assets/img/btn-glow-2.svg" alt=""></span>
+                <span class="btn__glow-noise"></span>
+            </span>
+            <span class="btn__label">Nu știu de unde să încep</span>
+        </a>
+    </header>
+
+    <ul class="services__cards" data-bounce-cards>
+        <li class="service-card service-card--peach">
+            <span class="service-card__glow" aria-hidden="true">
+                <span class="service-card__glow-fill"><span class="service-card__glow-shape"><img src="assets/img/card-glow.svg" width="428.445" height="244.201" alt=""></span></span>
+            </span>
+            <img class="service-card__icon" src="assets/img/icons/megaphone.png" width="112" height="112" alt="" loading="lazy" decoding="async">
+            <span class="service-card__tag">Mai multe cereri</span>
+            <h3 class="service-card__title">Publicitate plătită</h3>
+            <p class="service-card__text">Google Ads, Meta Ads și TikTok Ads construite pe programări, apeluri și comenzi.</p>
+            <img class="service-card__rule" src="assets/img/decor/divider.svg" width="290" height="1" alt="">
+            <ul class="service-card__list">
+                <li>Structură pe obiectiv</li>
+                <li>Creative și texte</li>
+                <li>Tracking conversii</li>
+                <li>Optimizare săptămânală</li>
+            </ul>
+        </li>
+        <li class="service-card service-card--green">
+            <img class="service-card__icon" src="assets/img/icons/chart.png" width="112" height="112" alt="" loading="lazy" decoding="async">
+            <span class="service-card__tag">Conversie mai mare</span>
+            <h3 class="service-card__title">Website &amp; landing</h3>
+            <p class="service-card__text">Pagini care transformă vizitatorii în cereri, cu WhatsApp la un click.</p>
+            <img class="service-card__rule" src="assets/img/decor/divider.svg" width="290" height="1" alt="">
+            <ul class="service-card__list">
+                <li>Structură de conversie</li>
+                <li>Texte care vând</li>
+                <li>WhatsApp și formulare</li>
+                <li>Testare A/B</li>
+            </ul>
+        </li>
+        <li class="service-card service-card--blue">
+            <img class="service-card__icon" src="assets/img/icons/zoom.png" width="112" height="112" alt="" loading="lazy" decoding="async">
+            <span class="service-card__tag">Să fii găsit</span>
+            <h3 class="service-card__title">SEO + AEO</h3>
+            <p class="service-card__text">Vizibil în Google, în Maps și în răspunsurile ChatGPT și Gemini.</p>
+            <img class="service-card__rule" src="assets/img/decor/divider.svg" width="290" height="1" alt="">
+            <ul class="service-card__list">
+                <li>Audit SEO + AEO</li>
+                <li>SEO local</li>
+                <li>Optimizare tehnică</li>
+                <li>Conținut</li>
+                <li>Raport lunar</li>
+            </ul>
+        </li>
+        <li class="service-card service-card--yellow">
+            <img class="service-card__icon" src="assets/img/icons/calendar.png" width="112" height="112" alt="" loading="lazy" decoding="async">
+            <span class="service-card__tag">Decizii pe cifre</span>
+            <h3 class="service-card__title">Raportare &amp; AI</h3>
+            <p class="service-card__text">Dashboard live și raport lunar cu concluzii și recomandări.</p>
+            <img class="service-card__rule" src="assets/img/decor/divider.svg" width="290" height="1" alt="">
+            <ul class="service-card__list">
+                <li>Tracking unificat</li>
+                <li>Dashboard live</li>
+                <li>Raport lunar AI</li>
+                <li>Alerte automate</li>
+            </ul>
+        </li>
+        <li class="service-card service-card--purple">
+            <img class="service-card__icon" src="assets/img/icons/clock.png" width="112" height="112" alt="" loading="lazy" decoding="async">
+            <span class="service-card__tag">Niciun lead pierdut</span>
+            <h3 class="service-card__title">CRM &amp; automatizări</h3>
+            <p class="service-card__text">Kommo CRM, WhatsApp, Telegram, follow-up automat și chatbot AI.</p>
+            <img class="service-card__rule" src="assets/img/decor/divider.svg" width="290" height="1" alt="">
+            <ul class="service-card__list">
+                <li>Pipeline pe etape</li>
+                <li>Toate canalele într-un loc</li>
+                <li>Follow-up automat</li>
+                <li>Chatbot AI</li>
+            </ul>
+        </li>
+    </ul>
+</section>
+
+<!-- =========================================================================
+     08 · TOT ÎNTR-UN LOC — Figma 648:830
+     ====================================================================== -->
+<section class="dashboard container" aria-labelledby="dashboard-title">
+    <header class="section-head">
+        <p class="eyebrow">Transparență</p>
+        <h2 class="section-title" id="dashboard-title"><span class="spark spark--end">Tot marketingul tău, <em>într-un singur loc.</em></span></h2>
+        <p class="section-lead">Știi oricând ce rulează, cât costă, câte cereri ai primit și ce urmează.</p>
+        <div class="tabs" role="tablist" aria-label="Ce vezi în dashboard" data-tabs>
+            <button class="tab" type="button" role="tab" aria-selected="true" aria-controls="dashboard-panel">Campanie</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="dashboard-panel" tabindex="-1">Cereri</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="dashboard-panel" tabindex="-1">Conținut</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="dashboard-panel" tabindex="-1">Rezultate</button>
+        </div>
+    </header>
+
+    <div class="dashboard__cards" id="dashboard-panel" role="tabpanel" aria-live="polite">
+        <article class="board card-dashed">
+            <h3 class="board__head">
+                <span class="icon-tile" aria-hidden="true">
+                    <span class="icon-tile__glow"><img class="icon-tile__g1" src="assets/img/decor/glow-small-1.svg" alt=""><img class="icon-tile__g2" src="assets/img/decor/glow-small-2.svg" alt=""><span class="icon-tile__noise"></span></span>
+                    <img class="icon-tile__icon" src="assets/img/icons/campaign.svg" width="24" height="24" alt="">
+                </span>
+                <span data-tab-a-title>Campanie</span>
+            </h3>
+            <dl class="board__rows spark spark--row spark--amber" data-tab-a-rows>
+                <div><dt>Denumire</dt><dd>Programări PDR</dd></div>
+                <div><dt>Status</dt><dd><span class="badge">● Activă</span></dd></div>
+                <div><dt>Perioadă</dt><dd>01.10 – 31.10</dd></div>
+            </dl>
+        </article>
+
+        <article class="board card-orange">
+            <h3 class="board__head board__head--light">
+                <img class="board__icon" src="assets/img/icons/budget.svg" width="50" height="50" alt="">
+                <span data-tab-b-title>Buget</span>
+            </h3>
+            <div class="board__money">
+                <p class="board__big" data-tab-b-big>1.200 EUR</p>
+                <p class="board__note" data-tab-b-note>buget lunar de reclame · rămas 380 EUR</p>
+                <span class="meter meter--dark"><span data-tab-b-bar style="width: 68%"></span></span>
+            </div>
+        </article>
+
+        <article class="board board--peach">
+            <h3 class="board__head">
+                <span class="icon-tile" aria-hidden="true">
+                    <span class="icon-tile__glow"><img class="icon-tile__g1" src="assets/img/decor/glow-small-1.svg" alt=""><img class="icon-tile__g2" src="assets/img/decor/glow-small-2.svg" alt=""><span class="icon-tile__noise"></span></span>
+                    <img class="icon-tile__icon" src="assets/img/icons/next.svg" width="27" height="27" alt="">
+                </span>
+                <span>Acțiunea următoare</span>
+            </h3>
+            <dl class="board__rows spark spark--row spark--olive">
+                <div><dt>Pas</dt><dd data-tab-next>Test anunț nou</dd></div>
+                <div><dt>Termen</dt><dd data-tab-when>3 zile</dd></div>
+            </dl>
+            <p class="board__owner">Responsabil: echipa Booster</p>
+        </article>
+    </div>
+</section>
+
+<!-- =========================================================================
+     09 · REGULI CLARE — Figma 648:924
+     ====================================================================== -->
+<section class="rules container" aria-labelledby="rules-title">
+    <header class="section-head">
+        <p class="eyebrow">Fără surprize</p>
+        <h2 class="section-title" id="rules-title">Regulile sunt clare <em>înainte să începem.</em></h2>
+    </header>
+
+    <!-- Pătrățelele sunt închise; la hover pe regulă se aprind portocaliu —
+         varianta portocalie din machetă este starea de hover. -->
+    <div class="rules__grid">
+        <article class="rule">
+            <span class="icon-tile" aria-hidden="true">
+                <span class="icon-tile__glow"><img class="icon-tile__g1" src="assets/img/decor/glow-small-1.svg" alt=""><img class="icon-tile__g2" src="assets/img/decor/glow-small-2.svg" alt=""><span class="icon-tile__noise"></span></span>
+                <img class="icon-tile__icon icon-tile__icon--coins" src="assets/img/icons/coins.svg" alt="">
+            </span>
+            <h3 class="rule__title">Buget separat de onorariu</h3>
+            <p class="rule__text">Bugetul de reclame îl plătești direct platformelor. Vezi exact unde merge fiecare sumă.</p>
+        </article>
+        <article class="rule">
+            <span class="icon-tile" aria-hidden="true">
+                <span class="icon-tile__glow"><img class="icon-tile__g1" src="assets/img/decor/glow-small-1.svg" alt=""><img class="icon-tile__g2" src="assets/img/decor/glow-small-2.svg" alt=""><span class="icon-tile__noise"></span></span>
+                <img class="icon-tile__icon icon-tile__icon--tile" src="assets/img/icons/hand.svg" width="50" height="50" alt="">
+            </span>
+            <h3 class="rule__title">Conturile sunt ale tale</h3>
+            <p class="rule__text">Reclame, pixeli, CRM și datele rămân pe numele afacerii, chiar dacă nu mai lucrăm împreună.</p>
+        </article>
+        <article class="rule">
+            <span class="icon-tile" aria-hidden="true">
+                <span class="icon-tile__glow"><img class="icon-tile__g1" src="assets/img/decor/glow-small-1.svg" alt=""><img class="icon-tile__g2" src="assets/img/decor/glow-small-2.svg" alt=""><span class="icon-tile__noise"></span></span>
+                <img class="icon-tile__icon" src="assets/img/icons/chart.svg" width="26" height="26" alt="">
+            </span>
+            <h3 class="rule__title">Rezultat măsurabil</h3>
+            <p class="rule__text">Setăm măsurarea înainte de lansare. Lunar vezi cererile, costul per cerere și pașii următori.</p>
+        </article>
+    </div>
+</section>
+
+<!-- =========================================================================
+     10 · STUDII DE CAZ — Figma 648:959
+     ====================================================================== -->
+<section class="cases container" id="cazuri" aria-labelledby="cases-title">
+    <div class="cases__box">
+        <div class="cases__bg" aria-hidden="true">
+            <span class="cases__glow"><img src="assets/img/hero-glow.svg" alt="" loading="lazy"></span>
+            <span class="cases__noise"></span>
+        </div>
+
+        <div class="cases__head">
+            <div>
+                <p class="eyebrow eyebrow--dark">Studii de caz</p>
+                <h2 class="section-title section-title--left" id="cases-title">Proiecte reale, cifre reale.</h2>
+            </div>
+            <a class="btn btn--ghost" href="cazuri.html">Toate cazurile</a>
+        </div>
+
+        <div class="cases__grid">
+            <article class="case">
+                <div class="case__media">
+                    <img class="case__shot" src="assets/img/cases/dent-wolf-card.webp?v=61" width="1024" height="1024" alt="" loading="lazy" decoding="async">
+                </div>
+                <h3 class="case__title"><a class="case__link" href="caz-dent-wolf.html">Dent Wolf · Auto, SUA</a></h3>
+                <p class="case__meta">79 apeluri din Google · CPC $1.59</p>
+            </article>
+            <article class="case">
+                <div class="case__media">
+                    <img class="case__shot" src="assets/img/cases/eurocons-card.webp?v=61" width="1024" height="1024" alt="" loading="lazy" decoding="async">
+                </div>
+                <h3 class="case__title"><a class="case__link" href="caz-eurocons.html">Eurocons · Construcții</a></h3>
+                <p class="case__meta">Google Search de la zero · AVANGARD, Ialoveni</p>
+            </article>
+            <article class="case">
+                <div class="case__media">
+                    <img class="case__shot" src="assets/img/cases/bona-nanny-card.webp?v=61" width="1024" height="1024" alt="" loading="lazy" decoding="async">
+                </div>
+                <h3 class="case__title"><a class="case__link" href="caz-bona-nanny.html">Bona Nanny · Servicii premium</a></h3>
+                <p class="case__meta">Repoziționare premium · lansare în UE</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- =========================================================================
+     11 · FAQ — Figma 648:1114
+     ====================================================================== -->
+<section class="faq container" id="faq" aria-labelledby="faq-title">
+    <header class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 class="section-title" id="faq-title">Întrebări frecvente</h2>
+    </header>
+
+    <div class="faq__columns">
+        <div class="faq__column">
+            <details class="faq__item" open>
+                <summary>Pot începe cu un singur serviciu?</summary>
+                <p>Da. Pornim de la prioritatea cu cel mai mare impact și adăugăm piese doar când cifrele o justifică.</p>
+            </details>
+            <details class="faq__item">
+                <summary>Ce buget este necesar?</summary>
+                <p>Depinde de obiectiv și piață. Onorariul agenției e separat de bugetul de reclame.</p>
+            </details>
+            <details class="faq__item">
+                <summary>În cât timp apar rezultatele?</summary>
+                <p>Primele cereri din reclame apar de obicei în primele 1–2 săptămâni după lansare. SEO are nevoie de 3–6 luni.</p>
+            </details>
+        </div>
+        <div class="faq__column">
+            <details class="faq__item">
+                <summary>Cine deține conturile și datele?</summary>
+                <p>Tu. Conturile de reclame, pixelii și CRM-ul sunt pe numele afacerii tale.</p>
+            </details>
+            <details class="faq__item">
+                <summary>Cum știu dacă marketingul funcționează?</summary>
+                <p>Setăm măsurarea înainte de lansare. Lunar primești cererile, costul per cerere și ce schimbăm.</p>
+            </details>
+            <details class="faq__item">
+                <summary>Lucrați cu clienți din afara Moldovei?</summary>
+                <p>Da: România, Uniunea Europeană și SUA, în română și engleză.</p>
+            </details>
+        </div>
+    </div>
+</section>
+
+<!-- =========================================================================
+     12 · CTA — Figma 648:1159
+     ====================================================================== -->
+<section class="cta container" id="contact" aria-labelledby="cta-title">
+    <div class="cta__box">
+        <div class="cta__copy">
+            <h2 class="section-title section-title--left" id="cta-title">Ce vrei să obții în următoarele <em>90 de zile?</em></h2>
+            <p class="section-lead section-lead--left">Spune-ne obiectivul. În 20 de minute îți arătăm cum am ajunge acolo.</p>
+        </div>
+        <div class="cta__actions">
+            <a class="btn btn--primary" href="https://wa.me/37368383902" target="_blank" rel="noopener">
+                <span class="btn__glow" aria-hidden="true">
+                    <span class="btn__glow-shape btn__glow-shape--1"><img src="assets/img/btn-glow-1.svg" alt=""></span>
+                    <span class="btn__glow-shape btn__glow-shape--2"><img src="assets/img/btn-glow-2.svg" alt=""></span>
+                    <span class="btn__glow-noise"></span>
+                </span>
+                <span class="btn__label">Discutăm obiectivul tău</span>
+            </a>
+            <a class="btn btn--ghost" href="https://wa.me/37368383902" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+        <img class="cta__hashtag" src="assets/img/icons/hashtag.png" width="147" height="147" alt="" loading="lazy">
+    </div>
+</section>
+
+</main>
+
+<!-- =========================================================================
+     FOOTER — Figma 648:1173
+     ====================================================================== -->
+<footer class="site-footer">
+    <div class="site-footer__inner">
+        <div class="site-footer__grid">
+            <div class="site-footer__brand">
+                <img class="site-footer__logo" src="assets/img/logo-booster.svg?v=61" width="152" height="33" alt="Booster.md" loading="lazy">
+                <p>Agenție de marketing din Chișinău. Construim sisteme care aduc clienți, în Moldova, România, UE și SUA.</p>
+            </div>
+            <nav class="site-footer__col" aria-labelledby="footer-services">
+                <h2 id="footer-services">Servicii</h2>
+                <a href="servicii.html#publicitate">Google &amp; Meta Ads</a>
+                <a href="servicii.html#website">Website &amp; CRO</a>
+                <a href="servicii.html#crm">CRM &amp; follow-up</a>
+                <a href="servicii.html#seo">SEO + AEO</a>
+                <a href="servicii.html#raportare">Date &amp; automatizări</a>
+            </nav>
+            <nav class="site-footer__col" aria-labelledby="footer-agency">
+                <h2 id="footer-agency">Agenția</h2>
+                <a href="cazuri.html">Studii de caz</a>
+                <a href="#proces">Cum lucrăm</a>
+                <a href="blog.html">Blog</a>
+                <a href="contact.html">Contacte</a>
+            </nav>
+            <div class="site-footer__col">
+                <h2>Contact</h2>
+                <a href="tel:+37368383902">+373 68 383 902</a>
+                <a href="mailto:boostermd.md@gmail.com">boostermd.md@gmail.com</a>
+                <span>Chișinău, Moldova</span>
+            </div>
+        </div>
+        <div class="site-footer__bottom">
+            <p>© 2026 Booster.md · Global Win Hub S.R.L.</p>
+            <div class="site-footer__legal">
+                <a href="#contact">Confidențialitate</a>
+                <a href="#top" aria-current="true">RO</a>
+                <a href="#top" lang="en">EN</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<a class="whatsapp-float" href="https://wa.me/37368383902" target="_blank" rel="noopener" aria-label="Scrie-ne pe WhatsApp">
+    <svg width="32" height="32" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+</a>
+
+</body>
+</html>
