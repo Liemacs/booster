@@ -19,5 +19,5 @@
 {{ __('front.contact.mail.open') }}
 </x-mail::button>
 
-<p class="note">{{ __('front.contact.mail.reply_hint') }}@if ($contactMessage->email) {{ __('front.contact.mail.reply_email', ['email' => $contactMessage->email]) }}@endif</p>
+<p class="note">{{ __(($contactMessage->details['channel'] ?? null) === 'email' ? 'front.contact.mail.reply_form' : 'front.contact.mail.reply_hint') }}@if ($contactMessage->email) {{ __('front.contact.mail.reply_email', ['email' => $contactMessage->email]) }}@endif</p>
 </x-mail::message>

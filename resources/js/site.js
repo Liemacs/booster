@@ -24,10 +24,38 @@ if (contactDialog?.showModal) {
   contactDialog.addEventListener('pointerdown', event => {
     pressedBackdrop = event.target === contactDialog;
   });
+  // Scriptul formularului pornește odată cu fereastra, nu abia când îl observă `near`. O trimitere făcută
+  // înainte să fie gata îl așteaptă, în loc să plece ca formular obișnuit (cu pagina reîncărcată).
+  const dialogForm = contactDialog.querySelector('[data-contact-form]');
+  const formReady = () => import('./site/contact.js').then(module => module.initContactForm(dialogForm));
+  contactDialog.addEventListener('submit', event => {
+    if (event.target !== dialogForm || dialogForm.dataset.ready === 'true') return;
+    event.preventDefault();
+    formReady().then(() => dialogForm.requestSubmit()).catch(error => console.error(error));
+  });
+
+  // Mesajul a plecat: în locul formularului, confirmarea mare, cu prenumele celui care a scris.
+  const done = contactDialog.querySelector('[data-contact-done]');
+  contactDialog.addEventListener('contact:sent', event => {
+    if (!done) return;
+    event.preventDefault();
+    const first = (event.detail?.name ?? '').split(/\s+/)[0].slice(0, 30);
+    const title = done.querySelector('[data-contact-done-title]');
+    title.textContent = first ? done.dataset.title.replace(':name', first) : done.dataset.titlePlain;
+    contactDialog.dataset.state = 'done';
+    contactDialog.scrollTop = 0;
+    title.focus();
+  });
+  // La următoarea deschidere, formularul e din nou gol.
+  contactDialog.addEventListener('close', () => {
+    delete contactDialog.dataset.state;
+  });
+
   document.addEventListener('click', event => {
     if (event.target.closest('[data-contact-open]')) {
       event.preventDefault();
       if (!contactDialog.open) contactDialog.showModal();
+      if (dialogForm) formReady().catch(error => console.error(error));
     } else if (event.target.closest('[data-contact-close]') || (pressedBackdrop && event.target === contactDialog)) {
       contactDialog.close();
     }

@@ -87,7 +87,7 @@
                     </li>
                 @endforeach
                 <li>
-                    <a class="sp-format card-orange" href="{{ $chrome['home'] }}#plan">
+                    <a class="sp-format card-orange" href="#contact">
                         <span class="sp-format__arrow" aria-hidden="true"><x-site.icon name="arrow-up-right" /></span>
                         <h3>{{ $page->text('planner.title') }}</h3>
                         <p>{{ $page->text('planner.text') }}</p>

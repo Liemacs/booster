@@ -28,13 +28,16 @@ class LayoutTest extends TestCase
         $this->assertStringContainsString('window.livewireScriptConfig', $html);
     }
 
-    public function test_the_guest_layout_has_the_brand_and_a_default_panel(): void
+    public function test_the_guest_layout_has_the_brand_and_the_form_alone_in_the_middle(): void
     {
         $html = Blade::render('<x-layouts::guest title="Sign in"><form>Fields</form></x-layouts::guest>');
 
         $this->assertStringContainsString('<title>Sign in · '.config('dashboard.brand.name').'</title>', $html);
         $this->assertStringContainsString('<form>Fields</form>', $html);
-        $this->assertStringContainsString('bg-grid', $html);
+        $this->assertStringContainsString('items-center justify-center', $html);
+        // O singură coloană: fără panoul de alături.
+        $this->assertStringNotContainsString('<aside', $html);
+        $this->assertStringNotContainsString('bg-grid', $html);
     }
 
     public function test_the_blank_layout_has_no_chrome(): void

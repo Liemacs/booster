@@ -20,6 +20,7 @@ use Illuminate\Support\Str;
  * și anunță prin email destinatarul din setări — emailul pleacă prin coadă.
  * Vizitatorul continuă în WhatsApp: cu JavaScript, fereastra se deschide pe
  * loc și aici vine doar salvarea (JSON); fără el, răspunsul duce acolo.
+ * Formularul din fereastra butonului plutitor pleacă doar pe email.
  * Trimiterile sunt limitate pe adresă IP.
  */
 final class ContactController extends SiteController
@@ -49,8 +50,12 @@ final class ContactController extends SiteController
             $this->store($request);
         }
 
-        return $request->expectsJson()
-            ? response()->json(['message' => __('front.contact.sent')], 201)
+        if ($request->expectsJson()) {
+            return response()->json(['message' => __($request->isEmailOnly() ? 'front.contact.dialog.sent' : 'front.contact.sent')], 201);
+        }
+
+        return $request->isEmailOnly()
+            ? back()->with('contact_sent', __('front.contact.dialog.sent'))
             : redirect()->away(SiteUrl::whatsapp($request->whatsappText()));
     }
 

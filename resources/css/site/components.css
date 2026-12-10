@@ -998,7 +998,9 @@
 
 /* Butonul WhatsApp din colț, din footerul clientului: pătrat cu colțurile
    butoanelor site-ului și logo-ul WhatsApp în alb */
-.whatsapp-float {
+/* Butonul plutitor din colțul din dreapta jos: deschide fereastra cu formularul scurt (forms.css).
+   Portocaliul brandului și balonul de mesaj, ca să nu fie confundat cu WhatsApp. */
+.contact-float {
     position: fixed;
     right: 24px;
     bottom: 24px;
@@ -1009,14 +1011,22 @@
     width: 58px;
     height: 58px;
     border-radius: var(--r-btn);
-    background-color: var(--whatsapp);
+    background-color: var(--brand-orange);
     color: #ffffff;
-    box-shadow: 0 10px 30px rgba(16, 18, 25, 0.25);
-    transition: transform var(--duration) var(--ease);
+    box-shadow: 0 10px 30px rgba(255, 127, 2, 0.35);
+    transition:
+        transform var(--duration) var(--ease),
+        background-color var(--duration) var(--ease);
 }
 
-.whatsapp-float:hover {
+.contact-float:hover {
+    background-color: var(--brand-orange-deep);
     transform: translateY(-2px);
+}
+
+.contact-float:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
 }
 
 /* -----------------------------------------------------------------------------
@@ -1320,7 +1330,7 @@
         gap: 32px;
     }
 
-    .whatsapp-float {
+    .contact-float {
         right: 16px;
         bottom: 16px;
         width: 52px;
@@ -1629,8 +1639,8 @@
         padding: 22px;
     }
 
-    /* Pe telefon bannerul ocupă locul butonului WhatsApp până la alegere */
-    .has-cookie-banner .whatsapp-float {
+    /* Pe telefon bannerul ocupă locul butonului plutitor până la alegere */
+    .has-cookie-banner .contact-float {
         opacity: 0;
         pointer-events: none;
     }

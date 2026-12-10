@@ -200,6 +200,91 @@ html:has(.form-dialog[open]) {
     box-shadow: none;
 }
 
+/* După trimitere: confirmarea mare, în locul formularului */
+.form-dialog__done {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px clamp(24px, 1rem + 2vw, 36px) clamp(32px, 1rem + 3vw, 48px);
+    text-align: center;
+}
+
+.form-dialog[data-state='done'] .form-dialog__intro,
+.form-dialog[data-state='done'] .contact-form {
+    display: none;
+}
+
+.form-dialog[data-state='done'] .form-dialog__done {
+    display: flex;
+    animation: form-done-in 0.4s var(--ease);
+}
+
+.form-dialog__close {
+    margin-left: auto;
+}
+
+.form-dialog__done-icon {
+    display: grid;
+    place-items: center;
+    width: 88px;
+    height: 88px;
+    margin: 4px 0 28px;
+    border-radius: 50%;
+    background-color: var(--brand-orange);
+    color: #ffffff;
+    box-shadow: 0 0 0 12px var(--tint-peach);
+    animation: form-done-pop 0.5s var(--ease) 0.1s both;
+}
+
+.form-dialog__done-title {
+    font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+}
+
+.form-dialog__done-title:focus {
+    outline: none;
+}
+
+.form-dialog__done-text {
+    max-width: 34ch;
+    margin-top: 12px;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    color: var(--ink-muted);
+}
+
+.form-dialog__done-button {
+    min-width: 200px;
+    margin-top: 28px;
+}
+
+@keyframes form-done-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@keyframes form-done-pop {
+    0% {
+        opacity: 0;
+        transform: scale(0.4);
+    }
+
+    60% {
+        opacity: 1;
+        transform: scale(1.08);
+    }
+}
+
+/* Cât timp pleacă mesajul, butonul așteaptă */
+.contact-form button[type='submit']:disabled {
+    cursor: progress;
+    opacity: 0.6;
+}
+
 @keyframes form-dialog-in {
     from {
         opacity: 0;
@@ -207,9 +292,9 @@ html:has(.form-dialog[open]) {
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .form-dialog[open] {
-        animation: none;
+@keyframes form-sheet-in {
+    from {
+        transform: translateY(100%);
     }
 }
 
@@ -226,7 +311,81 @@ html:has(.form-dialog[open]) {
         width: 100%;
     }
 
+    /* Pe telefon fereastra urcă de jos, pe toată lățimea, iar butonul de trimitere rămâne mereu la vedere */
+    .form-dialog {
+        width: 100%;
+        max-width: none;
+        max-height: min(92dvh, calc(100dvh - 24px));
+        margin: auto 0 0;
+        border-radius: 24px 24px 0 0;
+    }
+
+    .form-dialog[open] {
+        animation: form-sheet-in 0.32s var(--ease);
+    }
+
+    .form-dialog__head {
+        padding: 20px 20px 0;
+    }
+
+    .form-dialog__title {
+        font-size: 1.5rem;
+    }
+
+    .form-dialog__lead {
+        margin-top: 4px;
+        font-size: 0.9375rem;
+        line-height: 1.5;
+    }
+
     .form-dialog .contact-form {
+        gap: 16px;
+        padding: 18px 20px 0;
         border-radius: 0;
+    }
+
+    .form-dialog .contact-form__grid {
+        gap: 16px;
+    }
+
+    .form-dialog .contact-field {
+        gap: 6px;
+    }
+
+    .form-dialog .contact-field input {
+        min-height: 52px;
+        padding: 12px 16px;
+    }
+
+    .form-dialog .contact-field textarea {
+        min-height: 96px;
+        padding: 12px 16px;
+    }
+
+    .form-dialog__done {
+        padding: 8px 20px calc(28px + env(safe-area-inset-bottom));
+    }
+
+    .form-dialog__done-button {
+        width: 100%;
+    }
+
+    .form-dialog .contact-form__send {
+        position: sticky;
+        bottom: 0;
+        z-index: 1;
+        gap: 10px;
+        margin: 0 -20px;
+        padding: 12px 20px calc(16px + env(safe-area-inset-bottom));
+        background-color: var(--surface-white);
+        box-shadow: 0 -12px 16px rgba(255, 255, 255, 0.9);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .form-dialog[open],
+    .form-dialog[data-state='done'] .form-dialog__done,
+    .form-dialog__done-icon {
+        animation: none;
     }
 }

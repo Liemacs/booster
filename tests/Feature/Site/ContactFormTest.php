@@ -67,6 +67,30 @@ class ContactFormTest extends SiteTestCase
         $this->assertSame('Publicitate plătită', ContactMessage::query()->sole()->reason);
     }
 
+    public function test_the_short_form_from_the_floating_button_goes_by_email_only(): void
+    {
+        $quick = ['name' => 'Ion', 'phone' => '060 531 017', 'message' => 'Vreau o ofertă.', 'channel' => 'email', 'email' => null, 'website' => null, 'needs' => null, 'budget' => null];
+
+        $this->postJson('/ro/mesaj', $this->data($quick))->assertCreated()
+            ->assertJson(['message' => __('front.contact.dialog.sent', locale: 'ro')]);
+
+        $message = ContactMessage::query()->sole();
+        $this->assertSame(['channel' => 'email'], $message->details);
+        Mail::assertQueued(ContactMessageReceived::class, function (ContactMessageReceived $mail) use ($message): bool {
+            $this->assertStringContainsString(__('front.contact.mail.reply_form', locale: 'ro'), (new ContactMessageReceived($message))->render());
+
+            return $mail->hasTo('salut@booster.test');
+        });
+
+        // Fără JavaScript se întoarce pe pagina de unde a venit, nu în WhatsApp.
+        $response = $this->from('/ro/servicii')->post('/ro/mesaj', $this->data($quick));
+        $response->assertRedirect('/ro/servicii');
+        $this->assertStringNotContainsString('wa.me', (string) $response->headers->get('Location'));
+
+        // Alt canal decât emailul nu este primit.
+        $this->postJson('/ro/mesaj', $this->data([...$quick, 'channel' => 'sms']))->assertJsonValidationErrors('channel');
+    }
+
     public function test_what_is_wrong_is_said_field_by_field_and_nothing_is_kept(): void
     {
         $this->postJson('/ro/mesaj', $this->data(['name' => '', 'phone' => 'sună-mă', 'email' => 'nu', 'message' => '', 'consent' => '']))
@@ -148,6 +172,11 @@ class ContactFormTest extends SiteTestCase
     {
         $response = $this->get('/ro')->assertOk();
 
+        // Balonul de mesaj pe portocaliu, nu iconița WhatsApp: butonul deschide un formular.
+        $float = str($response->getContent())->after('class="contact-float"')->before('</a>')->toString();
+        $this->assertStringContainsString('chat-dots', $float);
+        $this->assertStringNotContainsString('whatsapp', $float);
+
         $response->assertSee('data-contact-open', false)
             ->assertSee('href="'.url('/ro/contact').'#contact"', false)
             ->assertSee('<dialog class="form-dialog" id="contact-dialog"', false);
@@ -160,5 +189,16 @@ class ContactFormTest extends SiteTestCase
         $this->assertStringContainsString('name="consent"', $dialog);
         $this->assertStringNotContainsString('name="email"', $dialog);
         $this->assertStringNotContainsString('name="website"', $dialog);
+
+        // Pleacă doar pe email: fără linkul WhatsApp, cu butonul „Trimite mesajul”.
+        $this->assertStringContainsString('data-channel="email"', $dialog);
+        $this->assertStringContainsString('name="channel" value="email"', $dialog);
+        $this->assertStringContainsString(__('front.contact.dialog.submit', locale: 'ro'), $dialog);
+        $this->assertStringNotContainsString('data-whatsapp', $dialog);
+
+        // După trimitere, confirmarea mare din fereastră, cu prenumele pus de site.js în locul lui :name.
+        $this->assertStringContainsString('data-contact-done', $dialog);
+        $this->assertStringContainsString('data-title="Mulțumim, :name!"', $dialog);
+        $this->assertStringContainsString(__('front.contact.dialog.done_text', locale: 'ro'), $dialog);
     }
 }

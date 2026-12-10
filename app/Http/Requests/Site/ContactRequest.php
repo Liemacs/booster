@@ -25,7 +25,7 @@ final class ContactRequest extends FormRequest
     public const int MAX_HOURS = 12;
 
     /** Răspunsurile care nu sunt date de contact: câmp → cheia din mesajul păstrat. */
-    private const array DETAILS = ['service', 'business', 'website', 'needs', 'budget'];
+    private const array DETAILS = ['service', 'business', 'website', 'needs', 'budget', 'channel'];
 
     public function authorize(): bool
     {
@@ -46,6 +46,8 @@ final class ContactRequest extends FormRequest
             'needs' => ['nullable', 'array', 'max:8'],
             'needs.*' => ['string', 'max:80'],
             'budget' => ['nullable', 'string', 'max:40'],
+            // Formularul din fereastra butonului plutitor pleacă doar pe email.
+            'channel' => ['nullable', 'string', 'in:email'],
             'consent' => ['accepted'],
             'company_url' => ['nullable', 'string', 'max:255'],
             'started' => ['required', 'string', 'max:1024'],
@@ -95,6 +97,12 @@ final class ContactRequest extends FormRequest
                 }
             },
         ];
+    }
+
+    /** Formularul din fereastra butonului plutitor: pleacă doar pe email, fără WhatsApp. */
+    public function isEmailOnly(): bool
+    {
+        return $this->input('channel') === 'email';
     }
 
     /** Capcana a fost completată: doar un robot scrie într-un câmp pe care oamenii nu îl văd. */

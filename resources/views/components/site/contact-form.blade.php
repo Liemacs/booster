@@ -1,6 +1,6 @@
 {{--
     Formularul de contact. Cu `service`, este cel scurt de pe paginile de serviciu; cu `quick`, cel din fereastra
-    deschisă de butonul din colțul din dreapta jos (nume, telefon, mesaj). Continuă în WhatsApp
+    deschisă de butonul din colțul din dreapta jos (nume, telefon, mesaj), care pleacă doar pe email. Celelalte continuă în WhatsApp
     (resources/js/site/contact.js), iar mesajul se păstrează și în admin; fără JavaScript, serverul îl salvează
     și duce vizitatorul în WhatsApp.
 --}}
@@ -21,13 +21,14 @@
         'greeting' => __('front.contact.whatsapp.greeting'),
         'labels' => collect($labels)->mapWithKeys(fn (string $key): array => [$key => __('front.contact.whatsapp.'.$key)])->all(),
         'consent' => __('front.contact.errors.consent'),
-        'sent' => __('front.contact.sent'),
-        'failed' => __('front.contact.failed'),
+        'sent' => __($quick ? 'front.contact.dialog.sent' : 'front.contact.sent'),
+        'failed' => __($quick ? 'front.contact.dialog.failed' : 'front.contact.failed'),
+        'sending' => __('front.contact.dialog.sending'),
     ];
 @endphp
 
 <form class="contact-form" action="{{ route("site.$locale.contact.send") }}" method="post" data-contact-form @unless ($quick) data-reveal @endunless
-      data-whatsapp="{{ \App\Site\SiteUrl::whatsapp() }}" data-texts="{{ json_encode($texts, JSON_UNESCAPED_UNICODE) }}">
+      @if ($quick) data-channel="email" @else data-whatsapp="{{ \App\Site\SiteUrl::whatsapp() }}" @endif data-texts="{{ json_encode($texts, JSON_UNESCAPED_UNICODE) }}">
     @csrf
     <input type="hidden" name="started" value="{{ \App\Http\Requests\Site\ContactRequest::startedToken() }}">
     <div class="contact-form__trap" aria-hidden="true">
@@ -35,6 +36,9 @@
     </div>
     @if ($service)
         <input type="hidden" name="service" value="{{ $service->tr('name') }}">
+    @endif
+    @if ($quick)
+        <input type="hidden" name="channel" value="email">
     @endif
 
     @if ($needs)
@@ -86,7 +90,7 @@
     @endif
 
     <div class="contact-form__send">
-        <x-site.button>{{ __('front.contact.submit') }}</x-site.button>
+        <x-site.button>{{ __($quick ? 'front.contact.dialog.submit' : 'front.contact.submit') }}</x-site.button>
         <p class="contact-form__status" role="status" aria-live="polite" data-form-status @if ($errors->any()) data-state="error" @endif>{{ $errors->first('form') }}</p>
     </div>
 </form>

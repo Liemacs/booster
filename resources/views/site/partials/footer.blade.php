@@ -52,13 +52,13 @@
 </footer>
 
 {{-- Butonul plutitor deschide formularul scurt (site.js); fără JavaScript duce la formularul de pe pagina de contact. --}}
-<a class="whatsapp-float" href="{{ $page('contact')['url'] ?? $chrome['home'] }}#contact" data-contact-open aria-haspopup="dialog" aria-controls="contact-dialog" aria-label="{{ __('front.contact.dialog.open') }}">
-    <x-site.icon name="whatsapp" :size="32" />
+<a class="contact-float" href="{{ $page('contact')['url'] ?? $chrome['home'] }}#contact" data-contact-open aria-haspopup="dialog" aria-controls="contact-dialog" aria-label="{{ __('front.contact.dialog.open') }}">
+    <x-site.icon name="chat-dots" :size="30" />
 </a>
 
 <dialog class="form-dialog" id="contact-dialog" aria-labelledby="contact-dialog-title" data-contact-dialog>
     <div class="form-dialog__head">
-        <div>
+        <div class="form-dialog__intro">
             <h2 class="form-dialog__title" id="contact-dialog-title">{{ __('front.contact.dialog.title') }}</h2>
             <p class="form-dialog__lead">{{ __('front.contact.dialog.lead') }}</p>
         </div>
@@ -67,4 +67,13 @@
         </button>
     </div>
     <x-site.contact-form quick />
+
+    {{-- După trimitere: confirmarea, mare, în locul formularului (site.js). La închidere fereastra revine la formular. --}}
+    <div class="form-dialog__done" data-contact-done aria-live="polite"
+         data-title="{{ __('front.contact.dialog.done_title') }}" data-title-plain="{{ __('front.contact.dialog.done_title_plain') }}">
+        <span class="form-dialog__done-icon" aria-hidden="true"><x-site.icon name="check" :size="40" /></span>
+        <h2 class="form-dialog__done-title" tabindex="-1" data-contact-done-title>{{ __('front.contact.dialog.done_title_plain') }}</h2>
+        <p class="form-dialog__done-text">{{ __('front.contact.dialog.done_text') }}</p>
+        <x-site.button type="button" class="form-dialog__done-button" data-contact-close>{{ __('front.contact.dialog.done_close') }}</x-site.button>
+    </div>
 </dialog>
