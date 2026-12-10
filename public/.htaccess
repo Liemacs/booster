@@ -5,6 +5,12 @@
 
     RewriteEngine On
 
+    # booster.md: doar https și doar adresa fără www (pe alte gazde regula nu se aplică)
+    RewriteCond %{HTTP_HOST} ^(www\.)?booster\.md$ [NC]
+    RewriteCond %{HTTPS} off [OR]
+    RewriteCond %{HTTP_HOST} ^www\. [NC]
+    RewriteRule ^ https://booster.md%{REQUEST_URI} [L,R=301]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
