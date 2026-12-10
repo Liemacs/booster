@@ -5,7 +5,7 @@
       "name": "booster",
       "runtimeExecutable": "bash",
       "runtimeArgs": [
-        "laravel/scripts/serve.sh"
+        "scripts/serve.sh"
       ],
       "port": 8000
     }
