@@ -33,7 +33,7 @@ class ModelsTest extends SiteTestCase
         $case = CaseStudy::factory()->create(['slug_ro' => 'dent-wolf']);
         $case->update(['slug_ro' => 'dent-wolf-sua']);
 
-        $this->assertSame(['/ro/studii-de-caz/dent-wolf', '/ro/studii-de-caz/dent-wolf-sua'], Redirect::query()->sole()->only(['from_path', 'to_path']) |> array_values(...));
+        $this->assertSame(['/ro/studii-de-caz/dent-wolf', '/ro/studii-de-caz/dent-wolf-sua'], array_values(Redirect::query()->sole()->only(['from_path', 'to_path'])));
     }
 
     public function test_lists_come_out_in_one_language_without_empty_rows(): void
