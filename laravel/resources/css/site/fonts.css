@@ -1,0 +1,77 @@
+/*
+ * Fonturile site-ului (SIL OFL 1.1, licențele sunt lângă fișiere), servite local, cu font-display: swap.
+ * Fișierele se fac cu scripts/fonturi-subset.py. Fiecare stil are două fișiere: „-latin" (latina de bază,
+ * Latin-1, punctuația tipografică) și „-ro" (doar ă ș ț și perechile lor cu sedilă, 1–2 KB).
+ */
+
+@font-face {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../../fonts/site/poppins-400-latin.woff2') format('woff2');
+    unicode-range: U+0000-0101, U+0104-015D, U+0160-0161, U+0164-0217, U+021C-02FF, U+2000-20CF, U+2100-214F, U+2190-21FF, U+2212, U+25CF;
+}
+
+@font-face {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../../fonts/site/poppins-400-ro.woff2') format('woff2');
+    unicode-range: U+0102-0103, U+0218-021B, U+015E-015F, U+0162-0163;
+}
+
+@font-face {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('../../fonts/site/poppins-500-latin.woff2') format('woff2');
+    unicode-range: U+0000-0101, U+0104-015D, U+0160-0161, U+0164-0217, U+021C-02FF, U+2000-20CF, U+2100-214F, U+2190-21FF, U+2212, U+25CF;
+}
+
+@font-face {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('../../fonts/site/poppins-500-ro.woff2') format('woff2');
+    unicode-range: U+0102-0103, U+0218-021B, U+015E-015F, U+0162-0163;
+}
+
+@font-face {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('../../fonts/site/poppins-600-latin.woff2') format('woff2');
+    unicode-range: U+0000-0101, U+0104-015D, U+0160-0161, U+0164-0217, U+021C-02FF, U+2000-20CF, U+2100-214F, U+2190-21FF, U+2212, U+25CF;
+}
+
+@font-face {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('../../fonts/site/poppins-600-ro.woff2') format('woff2');
+    unicode-range: U+0102-0103, U+0218-021B, U+015E-015F, U+0162-0163;
+}
+
+@font-face {
+    font-family: 'Caveat';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../../fonts/site/caveat-400-latin.woff2') format('woff2');
+    unicode-range: U+0000-0101, U+0104-015D, U+0160-0161, U+0164-0217, U+021C-02FF, U+2000-20CF, U+2100-214F, U+2190-21FF, U+2212, U+25CF;
+}
+
+@font-face {
+    font-family: 'Caveat';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../../fonts/site/caveat-400-ro.woff2') format('woff2');
+    unicode-range: U+0102-0103, U+0218-021B, U+015E-015F, U+0162-0163;
+}

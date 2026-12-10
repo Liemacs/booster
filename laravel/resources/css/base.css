@@ -1,0 +1,142 @@
+/*
+ * Base element styles shared by every page, built on the design tokens.
+ * The UI reads at 14px (text-sm) while the root stays at 16px, so user
+ * font-size preferences and rem-based spacing keep working.
+ */
+@layer base {
+    html {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
+        /* Jumps to #anchors stop below the sticky header (h-14) with some air. */
+        scroll-padding-top: 4.5rem;
+    }
+
+    /* Text size (Settings › Appearance): everything in rem follows, on top of the browser's own setting. */
+    html[data-font-size='sm'] {
+        font-size: 93.75%;
+    }
+
+    html[data-font-size='lg'] {
+        font-size: 112.5%;
+    }
+
+    body {
+        background-color: var(--color-background);
+        color: var(--color-foreground);
+        font-family: var(--font-sans);
+        font-size: var(--text-sm);
+        line-height: var(--text-sm--line-height);
+        /* Inter Tight is already tight; a hair more keeps 13–14px UI text readable. */
+        letter-spacing: 0.003em;
+        font-synthesis-weight: none;
+        font-variant-numeric: tabular-nums;
+    }
+
+    /* Code, keys and ids use the monospace stack. */
+    code,
+    kbd,
+    samp,
+    pre {
+        font-family: var(--font-mono);
+        font-size: 0.925em;
+    }
+
+    /* Tailwind defaults borders to currentColor; the system default is the border token. */
+    *,
+    ::before,
+    ::after,
+    ::backdrop {
+        border-color: var(--color-border);
+    }
+
+    ::selection {
+        background-color: var(--color-primary-soft);
+        color: var(--color-primary-ink);
+    }
+
+    /* Baseline keyboard focus for anything a component does not style itself. */
+    :focus-visible {
+        outline: 2px solid var(--color-ring);
+        outline-offset: 2px;
+    }
+}
+
+/* Keyboard users jump straight to the page content; visible only when focused. */
+@utility skip-link {
+    position: fixed;
+    top: 0.75rem;
+    inset-inline-start: 0.75rem;
+    z-index: var(--z-toast);
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius-md);
+    background-color: var(--color-popover);
+    color: var(--color-popover-foreground);
+    box-shadow: var(--shadow-md);
+    font-weight: var(--font-weight-medium);
+
+    /* Screen-reader-only until focused (still reachable with Tab). */
+    &:not(:focus-visible) {
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+        box-shadow: none;
+    }
+}
+
+/* Quiet grid pattern that fades out at the edges (guest brand panel, empty canvases). */
+@utility bg-grid {
+    background-image:
+        linear-gradient(to right, var(--color-border) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--color-border) 1px, transparent 1px);
+    background-size: 2rem 2rem;
+    mask-image: radial-gradient(ellipse at center, black 20%, transparent 70%);
+}
+
+/*
+ * Avatar initials: a soft tint of a per-person hue (--avatar-hue, set by
+ * x-ui.avatar). Lightness and chroma are fixed so every hue reads well
+ * (text ≥ 6.5:1 in light, ≥ 8:1 in dark).
+ */
+@utility avatar-tint {
+    background-color: oklch(0.93 0.045 var(--avatar-hue, 262));
+    color: oklch(0.42 0.1 var(--avatar-hue, 262));
+
+    @variant dark {
+        background-color: oklch(0.32 0.06 var(--avatar-hue, 262));
+        color: oklch(0.86 0.07 var(--avatar-hue, 262));
+    }
+}
+
+/* Skeleton shapes: a light band sweeps across (pair with animate-shimmer). */
+@utility skeleton {
+    border-radius: var(--radius-sm);
+    background-color: var(--color-muted);
+    background-image: linear-gradient(90deg, transparent 0%, var(--color-subtle-hover) 50%, transparent 100%);
+    background-size: 200% 100%;
+    background-repeat: no-repeat;
+}
+
+/* Horizontally scrolling rows (tabs, chips) that should not show a scrollbar. */
+@utility scrollbar-none {
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+/* While the theme store swaps themes, no element animates its own colours. */
+[data-theme-switching] *,
+[data-theme-switching] *::before,
+[data-theme-switching] *::after {
+    transition: none !important;
+}
+
+/* Alpine: hide elements until Alpine has initialised them. */
+[x-cloak] {
+    display: none !important;
+}

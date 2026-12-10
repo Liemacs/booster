@@ -1,0 +1,194 @@
+{
+  "categories": [
+    {
+      "name": {
+        "ro": "Google Ads"
+      },
+      "tone": "ads"
+    },
+    {
+      "name": {
+        "ro": "Meta Ads"
+      },
+      "tone": "meta"
+    },
+    {
+      "name": {
+        "ro": "CRM"
+      },
+      "tone": "crm"
+    },
+    {
+      "name": {
+        "ro": "SEO & AEO"
+      },
+      "tone": "seo"
+    },
+    {
+      "name": {
+        "ro": "Raportare & AI"
+      },
+      "tone": "raport"
+    },
+    {
+      "name": {
+        "ro": "Website"
+      },
+      "tone": "web"
+    }
+  ],
+  "articles": [
+    {
+      "category": "Google Ads",
+      "title": {
+        "ro": "De ce reclamele aduc click-uri, dar nu și apeluri"
+      },
+      "excerpt": {
+        "ro": "Cinci verificări pe care le facem în primul audit: intenția cuvintelor cheie, pagina de destinație, tracking-ul, oferta și timpul de răspuns."
+      },
+      "minutes": 7,
+      "published_at": "2026-10-14",
+      "is_featured": true,
+      "slug_ro": "click-uri-fara-apeluri",
+      "body": {
+        "ro": "<p>Raportul arată sute de click-uri, dar telefonul nu sună. Cu problema asta vin cei mai mulți clienți la primul audit, și aproape niciodată nu e vorba de buget.</p><p>Click-ul e doar începutul drumului. Între el și apel stau cuvântul căutat, pagina pe care ajunge omul, măsurarea, oferta și cineva care răspunde la timp. Dacă una dintre verigi se rupe, plătești pentru trafic care nu sună niciodată.</p><p>În primul audit le verificăm în ordinea de mai jos. Le poți parcurge și singur, cu contul de reclame deschis în față.</p><h2>1. Intenția cuvintelor cheie</h2><p>Nu orice căutare e o cerere. Cine caută „reparații apartamente Chișinău preț” e gata să sune. Cine caută „idei pentru renovarea apartamentului” abia își face un plan. Dacă anunțul apare la amândouă, plătești la fel pentru fiecare click.</p><p>Ce verificăm:</p><ul><li><strong>Termenii de căutare</strong>, nu doar lista de cuvinte cheie: raportul arată exact ce au scris oamenii înainte de click.</li><li><strong>Cuvintele negative</strong>: „gratuit”, „singur”, „curs”, „angajare” și tot ce aduce curioși în loc de clienți.</li><li><strong>Structura</strong>: campanii separate pe servicii, zone și intenție, ca bugetul să meargă unde se caută serviciul, nu informația.</li></ul><h2>2. Pagina de destinație</h2><p>Omul a dat click pe un anunț despre un serviciu și ajunge pe prima pagină a site-ului, unde trebuie să-l caute din nou. Sau pe o pagină frumoasă care nu spune clar ce primește, cât costă și cum te contactează. Pe telefon, de unde vin cele mai multe click-uri, fiecare secundă de căutat e un motiv să plece.</p><p>O pagină care aduce cereri are, în ordinea asta, <strong>oferta, dovezile, răspunsurile la obiecții și acțiunea</strong>. Iar acțiunea e la un click: buton de apel, WhatsApp și un formular scurt, nu unul cu zece câmpuri.</p><h2>3. Tracking-ul</h2><p>Dacă apelurile nu sunt măsurate, Google nu știe care click-uri au adus clienți, așa că optimizează pentru click-uri. De cele mai multe ori, asta e explicația pentru „multe click-uri, puține apeluri”: contul face exact ce i s-a cerut.</p><p>Înainte de orice altă modificare, ne asigurăm că se măsoară corect:</p><ul><li>apelurile din anunțuri și de pe site;</li><li>formularele trimise și mesajele pe WhatsApp;</li><li>conversiile din GA4 și din pixelul Meta, fără dubluri.</li></ul><p>Abia când conversiile sunt reale, strategia de licitare poate lucra pentru cereri, nu pentru click-uri.</p><h2>4. Oferta</h2><p>Uneori totul e corect tehnic și tot nu sună nimeni. Atunci problema e motivul: de ce te-ar suna pe tine și nu pe primul concurent din listă? „Calitate și profesionalism” scrie oricine. Un preț de pornire, un termen clar, o garanție sau o consultație gratuită sunt motive concrete.</p><p>Oferta o testăm în anunț și pe pagină în același timp, ca mesajul să rămână același de la căutare până la buton.</p><h2>5. Timpul de răspuns</h2><p>Ultima verigă nu ține de reclame. Dacă un mesaj primește răspuns după trei ore, omul a sunat deja la altcineva. Cererile care nu ajung într-un singur loc se pierd prin telefoane, notițe și conversații, iar clientul care „se mai gândește” nu mai e căutat niciodată.</p><p>De aceea legăm reclamele de un CRM. Fiecare cerere intră într-un pipeline, cu cine răspunde și până când, iar follow-up-ul pleacă singur. În afara programului, un chatbot poate răspunde pe loc și poate face programarea.</p>"
+      },
+      "closing": {
+        "ro": "<h2>Pe scurt</h2><p>Click-urile fără apeluri nu sunt o problemă de buget. Sunt un lanț rupt undeva între căutare și răspuns. Găsește veriga ruptă înainte să mărești bugetul, altfel plătești mai mult pentru aceeași problemă.</p><p>Dacă vrei, facem verificarea împreună. Auditul durează 20 de minute și pleci cu pașii concreți, chiar dacă nu lucrăm împreună.</p>"
+      },
+      "case": "dent-wolf",
+      "case_text": {
+        "ro": "Am separat campaniile pe PDR, PPF și brand, cu cuvinte negative atent filtrate, am măsurat din prima zi programările pe site, apelurile și formularele, iar fiecare cerere intră într-un pipeline Kommo în 5 etape."
+      },
+      "case_stats": [
+        {
+          "value": {
+            "ro": "25"
+          },
+          "label": {
+            "ro": "cereri de programare pe site, prima lună de Google Ads"
+          }
+        },
+        {
+          "value": {
+            "ro": "~$39"
+          },
+          "label": {
+            "ro": "cost per cerere de programare, iulie 2026"
+          }
+        },
+        {
+          "value": {
+            "ro": "79"
+          },
+          "label": {
+            "ro": "apeluri din Google, septembrie 2026"
+          }
+        }
+      ],
+      "checklist_title": {
+        "ro": "Verificarea în cinci minute"
+      },
+      "checklist": [
+        {
+          "ro": "Termenii de căutare arată oameni care vor serviciul, nu informații."
+        },
+        {
+          "ro": "Anunțul duce pe pagina serviciului, cu apel și WhatsApp la un click."
+        },
+        {
+          "ro": "Apelurile, formularele și mesajele sunt măsurate ca conversii."
+        },
+        {
+          "ro": "Oferta spune de ce să te sune pe tine și nu pe altcineva."
+        },
+        {
+          "ro": "Fiecare cerere ajunge în CRM și primește răspuns în aceeași zi."
+        }
+      ],
+      "cover_alt": "Femeie care vorbește la telefon la birou, lângă laptop",
+      "image": "articles/photo-1758611974917-f7f7a58b74b0.jpg",
+      "case_title": {
+        "ro": "Dent Wolf · Auto (PDR, PPF), SUA"
+      }
+    },
+    {
+      "category": "Google Ads",
+      "title": {
+        "ro": "Cât buget îți trebuie pentru Google Ads la început"
+      },
+      "excerpt": {
+        "ro": "Cum calculăm bugetul de pornire din costul per click și numărul de cereri dorit."
+      },
+      "minutes": 6,
+      "published_at": "2026-10-07",
+      "is_featured": false,
+      "image": "articles/photo-1554224155-6726b3ff858f.jpg"
+    },
+    {
+      "category": "CRM",
+      "title": {
+        "ro": "WhatsApp + CRM: cum nu mai pierzi cereri"
+      },
+      "excerpt": {
+        "ro": "Pipeline-ul simplu în 5 etape pe care îl implementăm în prima săptămână."
+      },
+      "minutes": 5,
+      "published_at": "2026-09-30",
+      "is_featured": false,
+      "image": "articles/photo-1719204718581-5c95889c8ec9.jpg"
+    },
+    {
+      "category": "SEO & AEO",
+      "title": {
+        "ro": "Ce e AEO și de ce contează când clienții întreabă ChatGPT"
+      },
+      "excerpt": {
+        "ro": "Cum ajungi să fii recomandat de asistenții AI, nu doar găsit în Google."
+      },
+      "minutes": 8,
+      "published_at": "2026-09-23",
+      "is_featured": false,
+      "image": "articles/photo-1675865254433-6ba341f0f00b.jpg"
+    },
+    {
+      "category": "Meta Ads",
+      "title": {
+        "ro": "Meta Ads pentru servicii locale: structura care funcționează"
+      },
+      "excerpt": {
+        "ro": "Campanii, audiențe și creative pentru afaceri care vând într-un singur oraș."
+      },
+      "minutes": 7,
+      "published_at": "2026-09-16",
+      "is_featured": false,
+      "image": "articles/photo-1595039838779-f3780873afdd.jpg"
+    },
+    {
+      "category": "Raportare & AI",
+      "title": {
+        "ro": "Raportul lunar: ce cifre contează cu adevărat"
+      },
+      "excerpt": {
+        "ro": "Cost per cerere, rata de răspuns și cost per client, explicate pe înțelesul tuturor."
+      },
+      "minutes": 5,
+      "published_at": "2026-09-09",
+      "is_featured": false,
+      "image": "articles/photo-1781246435700-afec19012b45.jpg"
+    },
+    {
+      "category": "Website",
+      "title": {
+        "ro": "Landing page sau site? Ce alegi pentru prima campanie"
+      },
+      "excerpt": {
+        "ro": "Când merită o pagină dedicată și ce trebuie să conțină ca să convertească."
+      },
+      "minutes": 6,
+      "published_at": "2026-09-02",
+      "is_featured": false,
+      "image": "articles/photo-1522542550221-31fd19575a2d.jpg"
+    }
+  ]
+}

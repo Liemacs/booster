@@ -1,0 +1,315 @@
+/*
+ * Motion system — one animation language for every component.
+ *
+ * Durations (utilities: duration-fast, duration-base, …)
+ *   instant 80 · fast 120 (hover, colour) · base 160 (press, pop, tooltip)
+ *   moderate 180 (menus) · glide 220 (sliding highlights) · slow 300
+ *   (drawers, modals) · toast 400. Exits run at ~75% of their entrance.
+ *   One-offs: draw 240 (a check drawing itself) · shake 360 (an error).
+ *   Loops: spin 800 · indeterminate 1.4s · breathe 1.6s · shimmer 1.6s ·
+ *   pulse 2s · blink 1s. Cascades step by stagger (40; slots by half).
+ *
+ * Easing (utilities: ease-out, ease-in-out, ease-exit, ease-spring*)
+ *   ease-out is the default for entrances and moves; ease-in-out for
+ *   morphs; ease-exit for leaving; ease-spring* are physical springs
+ *   (springs.css, generated) paired with duration-spring*.
+ *
+ * Reduced motion — the OS setting or data-motion="reduce" on <html>
+ * (user preference): nothing moves, only fades (rules at the end of this
+ * file). Elements marked [data-motion-keep] (loading indicators) switch to
+ * a gentle opacity pulse through the motion-reduce: variant.
+ */
+
+@custom-variant motion-reduce {
+    @media (prefers-reduced-motion: reduce) {
+        @slot;
+    }
+
+    &:where([data-motion='reduce'], [data-motion='reduce'] *) {
+        @slot;
+    }
+}
+
+@custom-variant motion-safe {
+    @media (prefers-reduced-motion: no-preference) {
+        &:where(:not([data-motion='reduce'], [data-motion='reduce'] *)) {
+            @slot;
+        }
+    }
+}
+
+/*
+ * Animatable custom properties for the micro interactions: registered, a
+ * transition on them glides instead of jumping, and one value can drive
+ * several properties at once (with its own easing, even a spring).
+ *   --t        progress of a state change, 0 → 1 (a check filling, a fuse burning)
+ *   --l, --r   the two edges of a moving thumb, each with its own timing
+ *              (inherited: the thumb and what is clipped to it read the same values)
+ */
+@property --t {
+    syntax: '<number>';
+    inherits: true;
+    initial-value: 0;
+}
+
+@property --l {
+    syntax: '<length-percentage>';
+    inherits: true;
+    initial-value: 0px;
+}
+
+@property --r {
+    syntax: '<length-percentage>';
+    inherits: true;
+    initial-value: 0px;
+}
+
+:root {
+    --duration-instant: 80ms;
+    --duration-fast: 120ms;
+    --duration-base: 160ms;
+    --duration-moderate: 180ms;
+    --duration-glide: 220ms;
+    --duration-slow: 300ms;
+    --duration-toast: 400ms;
+    --duration-draw: 240ms;
+    --duration-shake: 360ms;
+    --duration-stagger: 40ms;
+
+    --duration-spin: 800ms;
+    --duration-indeterminate: 1.4s;
+    --duration-breathe: 1.6s;
+    --duration-shimmer: 1.6s;
+    --duration-pulse: 2s;
+    --duration-blink: 1s;
+}
+
+/* "static": easings are always emitted, because JS (core/motion.js) reads them too. */
+@theme static {
+    --ease-*: initial;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+}
+
+@theme {
+    /* `transition-colors`, `transition` … without an explicit duration/easing */
+    --default-transition-duration: var(--duration-fast);
+    --default-transition-timing-function: var(--ease-out);
+
+    --animate-*: initial;
+    --animate-spin: spin var(--duration-spin) linear infinite;
+    --animate-fade-in: fade-in var(--duration-base) var(--ease-out) both;
+    --animate-fade-out: fade-out calc(var(--duration-base) * 0.75) var(--ease-exit) both;
+    --animate-pop-in: pop-in var(--duration-base) var(--ease-out) both;
+    --animate-pop-out: pop-out calc(var(--duration-base) * 0.75) var(--ease-exit) both;
+    --animate-rise-in: rise-in var(--duration-moderate) var(--ease-out) both;
+    --animate-shake: shake var(--duration-shake) var(--ease-in-out);
+    --animate-shimmer: shimmer var(--duration-shimmer) linear infinite;
+    --animate-indeterminate: indeterminate var(--duration-indeterminate) var(--ease-in-out) infinite;
+    --animate-pulse-soft: pulse-soft var(--duration-pulse) var(--ease-in-out) infinite;
+    --animate-breathe: breathe var(--duration-breathe) var(--ease-in-out) infinite;
+    --animate-draw: draw var(--duration-draw) var(--ease-out) var(--duration-fast) both;
+
+    @keyframes spin {
+        to {
+            transform: rotate(360deg);
+        }
+    }
+
+    @keyframes fade-in {
+        from {
+            opacity: 0;
+        }
+    }
+
+    @keyframes fade-out {
+        to {
+            opacity: 0;
+        }
+    }
+
+    /* Popovers, menus, tooltips: grow slightly from their origin. */
+    @keyframes pop-in {
+        from {
+            opacity: 0;
+            transform: scale(0.96);
+        }
+    }
+
+    @keyframes pop-out {
+        to {
+            opacity: 0;
+            transform: scale(0.96);
+        }
+    }
+
+    /* Toasts, new list items: come up a few pixels. */
+    @keyframes rise-in {
+        from {
+            opacity: 0;
+            transform: translateY(4px);
+        }
+    }
+
+    /* Error feedback: one short horizontal shake. */
+    @keyframes shake {
+        0%,
+        100% {
+            transform: translateX(0);
+        }
+        20% {
+            transform: translateX(-4px);
+        }
+        40% {
+            transform: translateX(4px);
+        }
+        60% {
+            transform: translateX(-2.5px);
+        }
+        80% {
+            transform: translateX(2.5px);
+        }
+    }
+
+    /* Skeletons: a light band sweeping across (background-size 200%). */
+    @keyframes shimmer {
+        from {
+            background-position: 100% 0;
+        }
+        to {
+            background-position: -100% 0;
+        }
+    }
+
+    /* Indeterminate progress: a third-width bar crossing the track. */
+    @keyframes indeterminate {
+        from {
+            transform: translateX(-100%);
+        }
+        to {
+            transform: translateX(300%);
+        }
+    }
+
+    /* Reduced-motion stand-in for spinners and loops. */
+    @keyframes pulse-soft {
+        50% {
+            opacity: 0.45;
+        }
+    }
+
+    /* "Working" glyphs. */
+    @keyframes breathe {
+        50% {
+            opacity: 0.55;
+        }
+    }
+
+    /* Check marks and strokes drawn with pathLength="1" + stroke-dasharray: 1. */
+    @keyframes draw {
+        from {
+            stroke-dashoffset: 1;
+        }
+        to {
+            stroke-dashoffset: 0;
+        }
+    }
+}
+
+/* Named durations; they also set --tw-duration so `transition-*` utilities pick them up. */
+@utility duration-instant {
+    --tw-duration: var(--duration-instant);
+    transition-duration: var(--duration-instant);
+}
+@utility duration-fast {
+    --tw-duration: var(--duration-fast);
+    transition-duration: var(--duration-fast);
+}
+@utility duration-base {
+    --tw-duration: var(--duration-base);
+    transition-duration: var(--duration-base);
+}
+@utility duration-moderate {
+    --tw-duration: var(--duration-moderate);
+    transition-duration: var(--duration-moderate);
+}
+@utility duration-glide {
+    --tw-duration: var(--duration-glide);
+    transition-duration: var(--duration-glide);
+}
+@utility duration-slow {
+    --tw-duration: var(--duration-slow);
+    transition-duration: var(--duration-slow);
+}
+@utility duration-toast {
+    --tw-duration: var(--duration-toast);
+    transition-duration: var(--duration-toast);
+}
+@utility duration-spring {
+    --tw-duration: var(--duration-spring);
+    transition-duration: var(--duration-spring);
+}
+@utility duration-spring-bounce {
+    --tw-duration: var(--duration-spring-bounce);
+    transition-duration: var(--duration-spring-bounce);
+}
+@utility duration-spring-snappy {
+    --tw-duration: var(--duration-spring-snappy);
+    transition-duration: var(--duration-spring-snappy);
+}
+
+/* View Transitions (theme crossfade, wire:transition) follow the same timing. */
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: var(--duration-glide);
+    animation-timing-function: var(--ease-out);
+}
+
+/*
+ * Reduced motion: nothing moves, grows, turns or blurs — it fades.
+ *
+ * Transitions keep only opacity and colours, with their own timing: a
+ * transform, a size, a position, a filter or a custom property (--t, --l,
+ * --r) changes at once. Keyframe entrances become fades and moving loops a
+ * pulse (the --animate-* tokens below); component CSS does the same for its
+ * own keyframes. [data-motion-keep] elements (loading indicators) handle
+ * reduced motion themselves (motion-reduce:animate-pulse-soft).
+ */
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --animate-spin: pulse-soft var(--duration-pulse) var(--ease-in-out) infinite;
+        --animate-pop-in: fade-in var(--duration-base) var(--ease-out) both;
+        --animate-pop-out: fade-out calc(var(--duration-base) * 0.75) var(--ease-exit) both;
+        --animate-rise-in: fade-in var(--duration-moderate) var(--ease-out) both;
+        --animate-shake: none;
+        --animate-shimmer: pulse-soft var(--duration-pulse) var(--ease-in-out) infinite;
+        --animate-indeterminate: pulse-soft var(--duration-pulse) var(--ease-in-out) infinite;
+        --animate-draw: fade-in var(--duration-draw) var(--ease-out) var(--duration-fast) both;
+    }
+
+    *:not([data-motion-keep]),
+    *:not([data-motion-keep])::before,
+    *:not([data-motion-keep])::after {
+        transition-property: opacity, color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, box-shadow, visibility, display, overlay !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+:root[data-motion='reduce'] {
+    --animate-spin: pulse-soft var(--duration-pulse) var(--ease-in-out) infinite;
+    --animate-pop-in: fade-in var(--duration-base) var(--ease-out) both;
+    --animate-pop-out: fade-out calc(var(--duration-base) * 0.75) var(--ease-exit) both;
+    --animate-rise-in: fade-in var(--duration-moderate) var(--ease-out) both;
+    --animate-shake: none;
+    --animate-shimmer: pulse-soft var(--duration-pulse) var(--ease-in-out) infinite;
+    --animate-indeterminate: pulse-soft var(--duration-pulse) var(--ease-in-out) infinite;
+    --animate-draw: fade-in var(--duration-draw) var(--ease-out) var(--duration-fast) both;
+}
+
+:root[data-motion='reduce'] *:not([data-motion-keep]),
+:root[data-motion='reduce'] *:not([data-motion-keep])::before,
+:root[data-motion='reduce'] *:not([data-motion-keep])::after {
+    transition-property: opacity, color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, box-shadow, visibility, display, overlay !important;
+    scroll-behavior: auto !important;
+}

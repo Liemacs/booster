@@ -1,0 +1,86 @@
+/*
+ * Settings › Appearance — the theme cards' small pictures of the interface
+ * and the accent hue slider. The pictures use fixed light and dark colours
+ * (they show a theme other than the current one), with the live accent.
+ */
+.theme-preview {
+    --tp-bg: oklch(0.975 0.003 260);
+    --tp-sidebar: oklch(0.955 0.004 260);
+    --tp-card: oklch(1 0 0);
+    --tp-line: oklch(0.88 0.005 260);
+    position: relative;
+    display: grid;
+    grid-template-columns: 26% 1fr;
+    gap: 8%;
+    padding: 0 8% 0 0;
+    background: var(--tp-bg);
+}
+
+.theme-preview[data-preview='dark'] {
+    --tp-bg: oklch(0.2 0.012 260);
+    --tp-sidebar: oklch(0.235 0.012 260);
+    --tp-card: oklch(0.26 0.012 260);
+    --tp-line: oklch(0.38 0.01 260);
+}
+
+/* System: the dark half over the light one, split on the diagonal. */
+.theme-preview[data-preview='system']::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: oklch(0.2 0.012 260 / 0.92);
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+
+.theme-preview-sidebar {
+    background: var(--tp-sidebar);
+}
+
+.theme-preview-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    align-self: center;
+    padding: 0.6rem;
+    border-radius: var(--radius-sm);
+    background: var(--tp-card);
+    box-shadow: 0 1px 2px oklch(0 0 0 / 0.08);
+}
+
+.theme-preview-line {
+    height: 0.3rem;
+    border-radius: 999px;
+    background: var(--tp-line);
+}
+
+.theme-preview-button {
+    width: 40%;
+    height: 0.55rem;
+    margin-top: 0.15rem;
+    border-radius: var(--radius-xs);
+    background: oklch(0.55 0.2 var(--brand-hue));
+}
+
+/* The hue slider shows every accent it can give (a .range-slider, range.css). */
+.hue-slider {
+    --range-track: linear-gradient(to right in oklch longer hue, oklch(0.6 0.19 0), oklch(0.6 0.19 359.9));
+}
+
+/*
+ * Settings › Logo & favicon: the brand on each theme's sidebar, whatever the
+ * current theme (fixed colours, as the theme pictures above).
+ */
+.brand-preview {
+    --bp-bg: oklch(1 0 0);
+    --bp-line: oklch(0.915 0.006 var(--brand-hue));
+    --bp-text: oklch(0.21 0.008 var(--brand-hue));
+    background: var(--bp-bg);
+    border-color: var(--bp-line);
+    color: var(--bp-text);
+}
+
+.brand-preview[data-preview='dark'] {
+    --bp-bg: oklch(0.17 0.006 var(--brand-hue));
+    --bp-line: oklch(0.27 0.008 var(--brand-hue));
+    --bp-text: oklch(0.955 0.004 var(--brand-hue));
+}

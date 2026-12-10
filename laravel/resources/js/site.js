@@ -1,0 +1,60 @@
+/*
+ * Site-ul public Booster.md — pornirea.
+ *
+ * Aici stă doar ce are nevoie orice pagină (meniul, limba, acordul pentru cookie-uri). Restul se încarcă
+ * singur, pe bucăți, când pagina are elementul respectiv; piesele grele (galeria WebGL, cuvântul animat)
+ * pornesc după prima afișare, iar cele de mai jos abia când se apropie de ecran.
+ */
+import { initLangMenu } from './site/lang-menu.js';
+import { initSiteMenu } from './site/site-menu.js';
+
+document.documentElement.classList.add('js');
+
+const each = (selector, start) => document.querySelectorAll(selector).forEach(start);
+
+each('[data-lang-menu]', initLangMenu);
+each('.site-header', initSiteMenu);
+
+/** Rulează după prima afișare, când browserul e liber. */
+const idle = callback => ('requestIdleCallback' in window ? requestIdleCallback(callback, { timeout: 1200 }) : setTimeout(callback, 200));
+
+/** Rulează o singură dată, când elementul e aproape de ecran. */
+const near = (element, callback, margin = '600px') => {
+  // Un element ascuns nu are loc pe ecran: pornește direct.
+  if (element.hidden || !('IntersectionObserver' in window)) return callback(element);
+  const observer = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    observer.disconnect();
+    callback(element);
+  }, { rootMargin: margin });
+  observer.observe(element);
+};
+
+/** O piesă care nu pornește nu oprește pagina. */
+const load = (importer, start) => element => importer().then(module => start(module, element)).catch(error => console.error(error));
+
+// Primul ecran al paginii principale
+each('[data-hero]', hero => idle(() => load(() => import('./site/hero.js'), (module, element) => module.initHero(element))(hero)));
+
+// Mai jos pe pagini: când se apropie
+const features = {
+  '.clients__viewport': [() => import('./site/clients-marquee.js'), (module, element) => module.initClientsMarquee(element)],
+  '[data-bounce-cards]': [() => import('./site/service-cards.js'), (module, element) => module.initServiceCards(element)],
+  '.system__stage': [() => import('./site/system-stage.js'), (module, element) => module.initSystemStage(element)],
+  '#proces': [() => import('./site/step-slider.js'), (module, element) => module.initStepSlider(element)],
+  '[data-planner]': [() => import('./site/planner.js'), (module, element) => module.initPlanner(element)],
+  '[data-dashboard]': [() => import('./site/dashboard-tabs.js'), (module, element) => module.initDashboardTabs(element)],
+  '[data-contact-form]': [() => import('./site/contact.js'), (module, element) => module.initContactForm(element)],
+  '[data-blog-filters]': [() => import('./site/blog.js'), (module, element) => module.initBlogFilters(element)]
+};
+
+for (const [selector, [importer, start]] of Object.entries(features)) {
+  each(selector, element => near(element, load(importer, start)));
+}
+
+if (document.querySelector('[data-reveal]')) import('./site/reveal.js').then(module => module.initReveal());
+
+// Acordul pentru cookie-uri și, după el, analiza: după încărcarea paginii.
+const afterLoad = callback => (document.readyState === 'complete' ? idle(callback) : addEventListener('load', () => idle(callback), { once: true }));
+
+afterLoad(() => import('./site/cookies.js').then(() => import('./site/analytics.js')));

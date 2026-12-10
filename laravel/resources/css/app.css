@@ -1,0 +1,30 @@
+/*
+ * Stylesheet entry.
+ *
+ * Automatic source detection is disabled: only the paths declared below may
+ * emit utility classes. That keeps build output predictable and lets PHP
+ * classes (table columns, navigation, component variants in app/) use
+ * Tailwind classes safely.
+ *
+ * Layers, in order: Tailwind → design tokens → motion system (+ generated
+ * spring curves) → base element styles → component CSS, only where
+ * Tailwind cannot express something (@property, keyframes, editor content).
+ */
+@import 'tailwindcss' source(none);
+@import './fonts.css';
+@import './tokens.css';
+@import './motion.css';
+@import './springs.css';
+@import './base.css';
+@import './components/select.css';
+@import './components/rich-text.css';
+@import './components/charts.css';
+@import './components/tables.css';
+@import './components/micro.css';
+@import './components/shell.css';
+@import './components/range.css';
+@import './components/settings.css';
+
+@source '../views';
+@source '../js';
+@source '../../app';

@@ -1,0 +1,20 @@
+# Booster.md — worker-ul cozii, ținut pornit de Supervisor.
+# Copiat în /etc/supervisor/conf.d/booster-worker.conf, apoi:
+#   supervisorctl reread && supervisorctl update && supervisorctl start booster-worker:*
+#
+# Coada trimite emailurile (codul de autentificare, mesajele de contact), generează
+# variantele imaginilor și anunță IndexNow. Fără worker, nimic din acestea nu se întâmplă.
+
+[program:booster-worker]
+process_name=%(program_name)s_%(process_num)02d
+command=php /var/www/booster/artisan queue:work --sleep=3 --tries=3 --max-time=3600 --timeout=300
+directory=/var/www/booster
+user=www-data
+numprocs=1
+autostart=true
+autorestart=true
+stopasgroup=true
+killasgroup=true
+stopwaitsecs=320
+redirect_stderr=true
+stdout_logfile=/var/www/booster/storage/logs/worker.log

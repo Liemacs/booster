@@ -1,0 +1,815 @@
+{
+  "home": {
+    "template": "home",
+    "title": {
+      "ro": "Booster.md"
+    },
+    "slug_ro": null,
+    "content": {
+      "hero.title": {
+        "ro": "Construim sisteme care aduc *Clienți.*"
+      },
+      "hero.lead": {
+        "ro": "Reclame, website, CRM și raportare conectate într-un singur sistem. Primești cereri relevante și vezi ce îți aduce fiecare leu investit."
+      },
+      "hero.button": {
+        "ro": "Fă-ți planul în 2 minute"
+      },
+      "hero.link": {
+        "ro": "Vezi rezultatele"
+      },
+      "clients.eyebrow": {
+        "ro": "Afaceri care ne-au ales"
+      },
+      "services.eyebrow": {
+        "ro": "Servicii"
+      },
+      "services.title": {
+        "ro": "Alege ce vrei să rezolvi.\n*Construim sistemul în jurul lui.*"
+      },
+      "services.lead": {
+        "ro": "Poți începe cu o singură soluție. Când cifrele o justifică, conectăm piesele: reclame, site, CRM și raportare."
+      },
+      "services.button": {
+        "ro": "Nu știu de unde să încep"
+      },
+      "process.eyebrow": {
+        "ro": "Cum funcționează"
+      },
+      "process.title": {
+        "ro": "De la obiectiv la rezultat, *într-un singur proces.*"
+      },
+      "process.lead": {
+        "ro": "Fiecare etapă are un responsabil, un termen și o cifră pe care o urmărim."
+      },
+      "process.button": {
+        "ro": "Fă-ți planul în 2 minute"
+      },
+      "process.steps": [
+        {
+          "title": {
+            "ro": "Ne spui obiectivul"
+          },
+          "text": {
+            "ro": "În 2 minute, prin planificator sau pe WhatsApp."
+          },
+          "tag": {
+            "ro": "Pasul 1 · ziua 1"
+          }
+        },
+        {
+          "title": {
+            "ro": "Facem auditul"
+          },
+          "text": {
+            "ro": "Vedem unde se pierd banii și cererile."
+          },
+          "tag": {
+            "ro": "Pasul 2 · zilele 2–3"
+          }
+        },
+        {
+          "title": {
+            "ro": "Primești planul"
+          },
+          "text": {
+            "ro": "Canale, buget și termene, în scris."
+          },
+          "tag": {
+            "ro": "Pasul 3 · zilele 4–5"
+          }
+        },
+        {
+          "title": {
+            "ro": "Lansăm sistemul"
+          },
+          "text": {
+            "ro": "Campanii, landing și CRM conectate."
+          },
+          "tag": {
+            "ro": "Pasul 4 · zilele 7–14"
+          }
+        },
+        {
+          "title": {
+            "ro": "Optimizăm pe cifre"
+          },
+          "text": {
+            "ro": "Raport lunar și buget mutat pe ce merge."
+          },
+          "tag": {
+            "ro": "Pasul 5 · lunar"
+          }
+        }
+      ],
+      "stats.items": [
+        {
+          "value": {
+            "ro": "25+"
+          },
+          "title": {
+            "ro": "Clienți în 4 piețe"
+          },
+          "text": {
+            "ro": "Moldova, România, UE și SUA, în servicii, auto, construcții și educație."
+          }
+        },
+        {
+          "value": {
+            "ro": "1 echipă"
+          },
+          "title": {
+            "ro": "Pentru tot sistemul"
+          },
+          "text": {
+            "ro": "Reclame, site, CRM și raport. Fără să coordonezi trei furnizori."
+          }
+        },
+        {
+          "value": {
+            "ro": "100%"
+          },
+          "title": {
+            "ro": "Conturile rămân ale tale"
+          },
+          "text": {
+            "ro": "Reclame, pixeli și CRM pe numele afacerii tale, cu acces complet."
+          }
+        }
+      ],
+      "planner.eyebrow": {
+        "ro": "Planificator Booster"
+      },
+      "planner.title": {
+        "ro": "Nu trebuie să scrii singur\n*un brief.*"
+      },
+      "planner.lead": {
+        "ro": "Răspunde la 4 întrebări și vezi pe loc cu ce am începe. Apoi ni-l trimiți pe WhatsApp."
+      },
+      "planner.questions": [
+        {
+          "text": {
+            "ro": "Ce vinzi? 🎯"
+          }
+        },
+        {
+          "text": {
+            "ro": "Ce buget ai? 💰"
+          }
+        },
+        {
+          "text": {
+            "ro": "Unde sunt clienții? 📍"
+          }
+        },
+        {
+          "text": {
+            "ro": "Ce canale? 📱"
+          }
+        },
+        {
+          "text": {
+            "ro": "Care e obiectivul? 📈"
+          }
+        },
+        {
+          "text": {
+            "ro": "În ce limbă? 💬"
+          }
+        }
+      ],
+      "planner.note": {
+        "ro": "Plan orientativ. Îl confirmăm după audit."
+      },
+      "system.visible": false,
+      "system.eyebrow": {
+        "ro": "Logica Booster"
+      },
+      "system.title": {
+        "ro": "Nu mai cauți trei furnizori.\n*Primești un sistem.*"
+      },
+      "system.lead": {
+        "ro": "Reclamele atrag, site-ul convertește, CRM-ul nu pierde nicio cerere, iar raportul îți arată unde merge bugetul."
+      },
+      "system.button": {
+        "ro": "Vezi toate serviciile"
+      },
+      "system.steps": [
+        {
+          "label": {
+            "ro": "Atragem"
+          },
+          "text": {
+            "ro": "Google, Meta, TikTok Ads"
+          }
+        },
+        {
+          "label": {
+            "ro": "Convertim"
+          },
+          "text": {
+            "ro": "Landing cu WhatsApp la un click"
+          }
+        },
+        {
+          "label": {
+            "ro": "Organizăm"
+          },
+          "text": {
+            "ro": "CRM și follow-up automat"
+          }
+        },
+        {
+          "label": {
+            "ro": "Optimizăm"
+          },
+          "text": {
+            "ro": "Raport lunar și buget pe ce merge"
+          }
+        }
+      ],
+      "dashboard.eyebrow": {
+        "ro": "Transparență"
+      },
+      "dashboard.title": {
+        "ro": "Tot marketingul tău, *într-un singur loc.*"
+      },
+      "dashboard.lead": {
+        "ro": "Știi oricând ce rulează, cât costă, câte cereri ai primit și ce urmează."
+      },
+      "rules.eyebrow": {
+        "ro": "Fără surprize"
+      },
+      "rules.title": {
+        "ro": "Regulile sunt clare *înainte să începem.*"
+      },
+      "rules.items": [
+        {
+          "icon": "coins",
+          "title": {
+            "ro": "Buget separat de onorariu"
+          },
+          "text": {
+            "ro": "Bugetul de reclame îl plătești direct platformelor. Vezi exact unde merge fiecare sumă."
+          }
+        },
+        {
+          "icon": "hand",
+          "title": {
+            "ro": "Conturile sunt ale tale"
+          },
+          "text": {
+            "ro": "Reclame, pixeli, CRM și datele rămân pe numele afacerii, chiar dacă nu mai lucrăm împreună."
+          }
+        },
+        {
+          "icon": "stats",
+          "title": {
+            "ro": "Rezultat măsurabil"
+          },
+          "text": {
+            "ro": "Setăm măsurarea înainte de lansare. Lunar vezi cererile, costul per cerere și pașii următori."
+          }
+        }
+      ],
+      "cases.eyebrow": {
+        "ro": "Studii de caz"
+      },
+      "cases.title": {
+        "ro": "Proiecte reale, cifre reale."
+      },
+      "cases.button": {
+        "ro": "Toate cazurile"
+      },
+      "faq.eyebrow": {
+        "ro": "FAQ"
+      },
+      "faq.title": {
+        "ro": "Întrebări frecvente"
+      },
+      "cta.title": {
+        "ro": "Ce vrei să obții în următoarele *90 de zile?*"
+      },
+      "cta.text": {
+        "ro": "Spune-ne obiectivul. În 20 de minute îți arătăm cum am ajunge acolo."
+      },
+      "cta.button": {
+        "ro": "Discutăm obiectivul tău"
+      }
+    },
+    "faqs": [
+      {
+        "question": {
+          "ro": "Pot începe cu un singur serviciu?"
+        },
+        "answer": {
+          "ro": "Da. Pornim de la prioritatea cu cel mai mare impact și adăugăm piese doar când cifrele o justifică."
+        }
+      },
+      {
+        "question": {
+          "ro": "Ce buget este necesar?"
+        },
+        "answer": {
+          "ro": "Depinde de obiectiv și piață. Onorariul agenției e separat de bugetul de reclame."
+        }
+      },
+      {
+        "question": {
+          "ro": "În cât timp apar rezultatele?"
+        },
+        "answer": {
+          "ro": "Primele cereri din reclame apar de obicei în primele 1–2 săptămâni după lansare. SEO are nevoie de 3–6 luni."
+        }
+      },
+      {
+        "question": {
+          "ro": "Cine deține conturile și datele?"
+        },
+        "answer": {
+          "ro": "Tu. Conturile de reclame, pixelii și CRM-ul sunt pe numele afacerii tale."
+        }
+      },
+      {
+        "question": {
+          "ro": "Cum știu dacă marketingul funcționează?"
+        },
+        "answer": {
+          "ro": "Setăm măsurarea înainte de lansare. Lunar primești cererile, costul per cerere și ce schimbăm."
+        }
+      },
+      {
+        "question": {
+          "ro": "Lucrați cu clienți din afara Moldovei?"
+        },
+        "answer": {
+          "ro": "Da: România, Uniunea Europeană și SUA, în română și engleză."
+        }
+      }
+    ],
+    "seo_title": {
+      "ro": "Booster.md — Construim sisteme care aduc clienți"
+    },
+    "seo_description": {
+      "ro": "Agenție de marketing din Chișinău. Reclame, website, CRM și raportare conectate într-un singur sistem. Primești cereri relevante și vezi ce îți aduce fiecare leu investit."
+    }
+  },
+  "services": {
+    "template": "services",
+    "title": {
+      "ro": "Servicii"
+    },
+    "slug_ro": null,
+    "content": {
+      "hero.eyebrow": {
+        "ro": "Servicii"
+      },
+      "hero.title": {
+        "ro": "Alege ce vrei să rezolvi.\n*Construim sistemul* în jurul lui."
+      },
+      "hero.lead": {
+        "ro": "Poți începe cu o singură soluție. Când cifrele o justifică, conectăm piesele: reclame, site, CRM și raportare."
+      },
+      "hero.button": {
+        "ro": "Cere un audit gratuit"
+      },
+      "hero.link": {
+        "ro": "Vezi studiile de caz"
+      },
+      "hero.note": {
+        "ro": "Auditul durează 20 de minute și pleci cu pașii concreți, chiar dacă nu lucrăm împreună."
+      },
+      "chain.eyebrow": {
+        "ro": "Cum se leagă"
+      },
+      "chain.title": {
+        "ro": "Ads atrag, site-ul convertește, *CRM-ul vinde, AI-ul raportează.*"
+      },
+      "chain.items": [
+        {
+          "title": {
+            "ro": "Trafic"
+          },
+          "text": {
+            "ro": "Oamenii potriviți, la momentul potrivit."
+          }
+        },
+        {
+          "title": {
+            "ro": "Cerere"
+          },
+          "text": {
+            "ro": "Un mesaj clar și un buton la îndemână."
+          }
+        },
+        {
+          "title": {
+            "ro": "Vânzare"
+          },
+          "text": {
+            "ro": "Follow-up la timp, până la plată."
+          }
+        },
+        {
+          "title": {
+            "ro": "Creștere"
+          },
+          "text": {
+            "ro": "Bugetul merge unde aduce clienți."
+          }
+        }
+      ],
+      "chain.button": {
+        "ro": "Nu știu de unde să încep"
+      },
+      "cta.title": {
+        "ro": "Hai să vedem unde *pierzi clienți.*"
+      },
+      "cta.text": {
+        "ro": "Audit gratuit de 20 de minute, cu pași concreți."
+      },
+      "cta.button": {
+        "ro": "Cere un audit gratuit"
+      },
+      "solve.eyebrow": {
+        "ro": "Ce rezolvăm"
+      },
+      "solve.title": {
+        "ro": "Sună cunoscut? *Uite ce facem.*"
+      },
+      "stages.eyebrow": {
+        "ro": "Etapele de lucru"
+      },
+      "stages.title": {
+        "ro": "Patru pași, *termene clare.*"
+      },
+      "why.eyebrow": {
+        "ro": "Fără surprize"
+      },
+      "why.title": {
+        "ro": "E simplu să lucrezi *cu noi.*"
+      },
+      "why.items": [
+        {
+          "icon": "layers",
+          "title": {
+            "ro": "Pornești cu ce ai nevoie"
+          },
+          "text": {
+            "ro": "Poți începe cu o singură soluție. Conectăm și restul când cifrele o justifică."
+          }
+        },
+        {
+          "icon": "key",
+          "title": {
+            "ro": "Conturile sunt ale tale"
+          },
+          "text": {
+            "ro": "Reclame, pixeli, CRM și datele rămân pe numele afacerii, chiar dacă nu mai lucrăm împreună."
+          }
+        },
+        {
+          "icon": "chart",
+          "title": {
+            "ro": "Rezultat măsurabil"
+          },
+          "text": {
+            "ro": "Setăm măsurarea înainte de lansare. Lunar vezi cererile, costul per cerere și pașii următori."
+          }
+        },
+        {
+          "icon": "users",
+          "title": {
+            "ro": "O singură echipă"
+          },
+          "text": {
+            "ro": "Reclame, site, CRM și raport. Fără să coordonezi trei furnizori."
+          }
+        },
+        {
+          "icon": "check-circle",
+          "title": {
+            "ro": "Etape clare"
+          },
+          "text": {
+            "ro": "Fiecare etapă are un responsabil, un termen și o cifră pe care o urmărim."
+          }
+        }
+      ],
+      "form.eyebrow": {
+        "ro": "Audit gratuit"
+      },
+      "form.title": {
+        "ro": "Hai să vedem unde *pierzi clienți.*"
+      },
+      "form.lead": {
+        "ro": "Audit gratuit de 20 de minute, cu pași concreți. Mesajul pleacă pe WhatsApp, ca să îți răspundem mai repede."
+      },
+      "planner.title": {
+        "ro": "Nu știi de unde să începi?"
+      },
+      "planner.text": {
+        "ro": "Fă-ți planul în 2 minute, cu 4 întrebări."
+      }
+    },
+    "faqs": [
+      {
+        "question": {
+          "ro": "Pot începe cu un singur serviciu?"
+        },
+        "answer": {
+          "ro": "Da. Pornim de la prioritatea cu cel mai mare impact și adăugăm piese doar când cifrele o justifică."
+        }
+      },
+      {
+        "question": {
+          "ro": "Lucrați cu clienți din afara Moldovei?"
+        },
+        "answer": {
+          "ro": "Da: România, Uniunea Europeană și SUA, în română și engleză."
+        }
+      }
+    ],
+    "seo_description": {
+      "ro": "Publicitate plătită, website și landing pages, CRM și automatizări, SEO + AEO, raportare cu AI. Poți începe cu o singură soluție; conectăm piesele când cifrele o justifică."
+    }
+  },
+  "cases": {
+    "template": "cases",
+    "title": {
+      "ro": "Studii de caz"
+    },
+    "slug_ro": null,
+    "content": {
+      "hero.title": {
+        "ro": "*Rezultate*, nu promisiuni."
+      },
+      "hero.lead": {
+        "ro": "Fiecare caz pornește de la o problemă concretă și se termină cu cifre. Le publicăm cu acordul clienților."
+      },
+      "cta.title": {
+        "ro": "Următorul caz poate fi *al tău.*"
+      },
+      "cta.text": {
+        "ro": "Spune-ne obiectivul și îți arătăm cum am ajunge la el."
+      },
+      "cta.button": {
+        "ro": "Cere un audit gratuit"
+      },
+      "case_cta.title": {
+        "ro": "Vrei același sistem pentru *afacerea ta?*"
+      },
+      "case_cta.text": {
+        "ro": "Audit gratuit de 20 de minute."
+      },
+      "case_cta.button": {
+        "ro": "Cere un audit gratuit"
+      }
+    },
+    "seo_description": {
+      "ro": "Rezultate, nu promisiuni. Fiecare caz pornește de la o problemă concretă și se termină cu cifre. Le publicăm cu acordul clienților."
+    }
+  },
+  "articles": {
+    "template": "articles",
+    "title": {
+      "ro": "Blog"
+    },
+    "slug_ro": null,
+    "content": {
+      "hero.eyebrow": {
+        "ro": "Blog Booster.md"
+      },
+      "hero.title": {
+        "ro": "Idei practice despre marketing care aduce *clienți.*"
+      },
+      "hero.lead": {
+        "ro": "Ce funcționează în Google Ads, Meta Ads, CRM și SEO, explicat pe scurt, cu exemple din proiectele noastre."
+      },
+      "cta.title": {
+        "ro": "Ce vrei să obții în următoarele *90 de zile?*"
+      },
+      "cta.text": {
+        "ro": "Spune-ne obiectivul. În 20 de minute îți arătăm cum am ajunge acolo."
+      },
+      "cta.button": {
+        "ro": "Discutăm obiectivul tău"
+      },
+      "article_cta.title": {
+        "ro": "Hai să vedem unde *pierzi clienți.*"
+      },
+      "article_cta.text": {
+        "ro": "Audit gratuit de 20 de minute, cu pași concreți."
+      },
+      "article_cta.button": {
+        "ro": "Cere un audit gratuit"
+      }
+    },
+    "seo_description": {
+      "ro": "Idei practice despre marketing care aduce clienți: ce funcționează în Google Ads, Meta Ads, CRM și SEO, explicat pe scurt, cu exemple din proiectele noastre."
+    }
+  },
+  "contact": {
+    "template": "contact",
+    "title": {
+      "ro": "Contacte"
+    },
+    "slug_ro": "contact",
+    "content": {
+      "hero.eyebrow": {
+        "ro": "Contacte"
+      },
+      "hero.title": {
+        "ro": "Spune-ne obiectivul. *Revenim cu un plan.*"
+      },
+      "hero.lead": {
+        "ro": "Analizăm conturile și îți trimitem planul în scris, cu pașii concreți și bugetul recomandat. Fără obligații."
+      },
+      "hero.button": {
+        "ro": "Scrie pe WhatsApp"
+      },
+      "hero.link": {
+        "ro": "Completează formularul"
+      },
+      "hero.stickers": [
+        {
+          "text": {
+            "ro": "Răspuns în aceeași zi ⚡"
+          }
+        },
+        {
+          "text": {
+            "ro": "Analiză în 48 de ore 🔍"
+          }
+        },
+        {
+          "text": {
+            "ro": "Fără obligații ✌️"
+          }
+        }
+      ],
+      "channels.whatsapp_label": {
+        "ro": "Cel mai rapid"
+      },
+      "channels.whatsapp_text": {
+        "ro": "Îți răspundem în aceeași zi."
+      },
+      "channels.email_text": {
+        "ro": "Pentru oferte și parteneriate"
+      },
+      "form.eyebrow": {
+        "ro": "Formular"
+      },
+      "form.title": {
+        "ro": "Sau lasă-ne *un mesaj.*"
+      },
+      "form.lead": {
+        "ro": "Două minute. Mesajul pleacă pe WhatsApp, ca să îți răspundem mai repede."
+      },
+      "form.steps": [
+        {
+          "title": {
+            "ro": "Ne spui obiectivul"
+          },
+          "text": {
+            "ro": "Două minute, în formularul de alături."
+          }
+        },
+        {
+          "title": {
+            "ro": "Analizăm conturile"
+          },
+          "text": {
+            "ro": "Ads, site și tracking, în 48 de ore."
+          }
+        },
+        {
+          "title": {
+            "ro": "Primești planul"
+          },
+          "text": {
+            "ro": "În scris, cu pașii concreți și bugetul recomandat."
+          }
+        }
+      ],
+      "form.needs": [
+        {
+          "text": {
+            "ro": "Google / Meta Ads"
+          }
+        },
+        {
+          "text": {
+            "ro": "Landing page"
+          }
+        },
+        {
+          "text": {
+            "ro": "CRM & follow-up"
+          }
+        },
+        {
+          "text": {
+            "ro": "SEO & AEO"
+          }
+        },
+        {
+          "text": {
+            "ro": "Raportare AI"
+          }
+        },
+        {
+          "text": {
+            "ro": "Nu am stabilit încă"
+          }
+        }
+      ],
+      "form.budgets": [
+        {
+          "text": {
+            "ro": "Sub €500"
+          }
+        },
+        {
+          "text": {
+            "ro": "€500–1.500"
+          }
+        },
+        {
+          "text": {
+            "ro": "€1.500–5.000"
+          }
+        },
+        {
+          "text": {
+            "ro": "Peste €5.000"
+          }
+        }
+      ],
+      "faq.eyebrow": {
+        "ro": "Întrebări"
+      },
+      "faq.title": {
+        "ro": "Înainte să ne *scrii.*"
+      }
+    },
+    "faqs": [
+      {
+        "question": {
+          "ro": "Pot începe cu un singur serviciu?"
+        },
+        "answer": {
+          "ro": "Da. Pornim de la prioritatea cu cel mai mare impact și adăugăm piese doar când cifrele o justifică."
+        }
+      },
+      {
+        "question": {
+          "ro": "Ce buget este necesar?"
+        },
+        "answer": {
+          "ro": "Depinde de obiectiv și piață. Onorariul agenției e separat de bugetul de reclame."
+        }
+      },
+      {
+        "question": {
+          "ro": "Cine deține conturile și datele?"
+        },
+        "answer": {
+          "ro": "Tu. Conturile de reclame, pixelii și CRM-ul sunt pe numele afacerii tale."
+        }
+      },
+      {
+        "question": {
+          "ro": "Lucrați cu clienți din afara Moldovei?"
+        },
+        "answer": {
+          "ro": "Da: România, Uniunea Europeană și SUA, în română și engleză."
+        }
+      }
+    ],
+    "seo_title": {
+      "ro": "Contact"
+    },
+    "seo_description": {
+      "ro": "Ce vrei să obții în următoarele 90 de zile? Ne spui obiectivul, analizăm conturile și îți trimitem planul în scris. Fără obligații."
+    }
+  },
+  "privacy": {
+    "template": "text",
+    "title": {
+      "ro": "Confidențialitate"
+    },
+    "slug_ro": "confidentialitate",
+    "content": {},
+    "published": false
+  },
+  "cookies": {
+    "template": "cookies",
+    "title": {
+      "ro": "Politica de cookie-uri"
+    },
+    "slug_ro": "cookie-uri",
+    "content": {},
+    "published": false
+  }
+}

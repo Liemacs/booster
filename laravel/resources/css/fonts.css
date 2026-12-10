@@ -1,0 +1,46 @@
+/*
+ * Typography: Inter Tight (SIL OFL 1.1, see resources/fonts/OFL.txt) in the
+ * three weights the system uses — 400 normal, 500 medium, 600 semibold.
+ * Tailwind's other weights are removed, so a heavier weight cannot be
+ * requested by accident (and never faux-bolded).
+ */
+@font-face {
+    font-family: 'Inter Tight';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../fonts/InterTight-Regular.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Inter Tight';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('../fonts/InterTight-Medium.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Inter Tight';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('../fonts/InterTight-SemiBold.woff2') format('woff2');
+}
+
+@theme {
+    --font-*: initial;
+    --font-sans: 'Inter Tight', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+    --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace;
+
+    /* Under text-xs, for tight spots: sidebar rows (13px), language codes (11px), counts and initials (10px, 9px). */
+    --text-nav: 0.8125rem;
+    --text-2xs: 0.6875rem;
+    --text-3xs: 0.625rem;
+    --text-4xs: 0.5625rem;
+
+    --font-weight-*: initial;
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+}

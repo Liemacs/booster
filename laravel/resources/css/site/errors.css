@@ -1,0 +1,120 @@
+/* =============================================================================
+ * Booster · pagina 404
+ *
+ * Fundalul hero-ului de pe pagina principală (gradientul întors, ca
+ * .hero__glow), „404" cu un memoji trist în locul lui „0", titlul, două
+ * butoane și două stickere. Memoji-ul și stickerele se înclină la hover, ca
+ * restul elementelor din site.
+ * ========================================================================== */
+
+.lost {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    min-height: max(100svh, 46rem);
+    overflow: hidden;
+    padding: clamp(8rem, 5rem + 6vw, 11rem) 0 clamp(4rem, 3rem + 4vw, 7rem);
+    background-color: var(--surface-page);
+}
+
+.lost__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Gradientul hero, întors, în jumătatea de jos a ecranului */
+.lost__glow {
+    position: absolute;
+    top: 40%;
+    left: -1.6667%;
+    width: 103.75%;
+    height: 79%;
+    transform: rotate(180deg);
+}
+
+.lost__glow img {
+    position: absolute;
+    top: -33.4%;
+    left: -2.86%;
+    width: 105.72%;
+    height: 140.05%;
+    max-width: none;
+}
+
+.lost__copy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    text-align: center;
+}
+
+.lost__code {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.06em;
+    margin: 4px 0 8px;
+    font-size: clamp(7rem, 3rem + 16vw, 15rem);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+}
+
+/* „0": memoji-ul trist, cât cifrele (înălțimea lui „4" în Poppins e ~0,7 em),
+   fără ramă sau fundal; la hover se clatină în cealaltă parte. */
+.lost__zero {
+    flex: none;
+    width: auto;
+    height: 0.74em;
+    margin-inline: 0.02em;
+    transform: rotate(-6deg);
+    transition: transform 500ms var(--ease-spring);
+}
+
+.lost__zero:hover {
+    transform: rotate(6deg) scale(1.05);
+}
+
+.lost__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 12px;
+}
+
+/* Stickerele, în jurul lui „404"; pe ecrane mici ar acoperi textul. */
+.lost__sticker {
+    display: none;
+    pointer-events: auto;
+    transition: transform 450ms var(--ease-spring);
+}
+
+.lost__sticker:hover {
+    transform: translate(-50%, -50%) rotate(calc(var(--tilt) + var(--tilt-hover)));
+}
+
+.lost__sticker--link {
+    --tilt: -8deg;
+    --tilt-hover: -5deg;
+    top: 30%;
+    left: 18%;
+}
+
+.lost__sticker--moved {
+    --tilt: 7deg;
+    --tilt-hover: 5deg;
+    top: 46%;
+    left: 82%;
+}
+
+@media (min-width: 1024px) {
+    .lost__sticker {
+        display: inline-flex;
+    }
+}

@@ -1,0 +1,10 @@
+/*
+ * Site-ul public Booster.md — ce are nevoie orice pagină: fonturile, valorile, baza și componentele.
+ * Stilurile fiecărei pagini se încarcă separat (resources/css/pages), deci o pagină primește doar ce
+ * folosește. Fișier separat de cel al adminului (app.css).
+ */
+@import './site/fonts.css';
+@import './site/tokens.css';
+@import './site/base.css';
+@import './site/components.css';
+@import './site/a11y.css';

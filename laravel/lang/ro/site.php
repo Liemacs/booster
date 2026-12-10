@@ -1,0 +1,75 @@
+<?php
+
+/*
+| Etichetele valorilor fixe ale site-ului (App\Enums), pentru selecturile din admin.
+*/
+
+return [
+    'tint' => [
+        'peach' => 'Piersică',
+        'green' => 'Verde',
+        'purple' => 'Mov',
+        'blue' => 'Albastru',
+        'yellow' => 'Galben',
+    ],
+    'service_icon' => [
+        'megaphone' => 'Megafon',
+        'chart' => 'Grafic',
+        'clock' => 'Ceas',
+        'zoom' => 'Lupă',
+        'calendar' => 'Calendar',
+    ],
+    'service_visual' => [
+        'ads' => 'Campanii',
+        'website' => 'Pagină web',
+        'crm' => 'Etape CRM',
+        'seo' => 'Căutare',
+        'report' => 'Raport',
+    ],
+    'memoji' => [
+        'beard' => 'Barbă',
+        'fist' => 'Pumn',
+        'johanna' => 'Johanna',
+        'mathias' => 'Mathias',
+        'paul-party' => 'Petrecere',
+        'paul-tears' => 'Râs cu lacrimi',
+        'sarah' => 'Sarah',
+        'wave' => 'Salut',
+    ],
+    'article_tone' => [
+        'ads' => 'Google Ads',
+        'meta' => 'Meta Ads',
+        'crm' => 'CRM',
+        'seo' => 'SEO',
+        'raport' => 'Raportare',
+        'web' => 'Website',
+    ],
+    'site_icon' => [
+        'search' => 'Căutare',
+        'zap' => 'Fulger',
+        'users' => 'Oameni',
+        'play' => 'Redare',
+        'return' => 'Revenire',
+        'layout' => 'Pagină',
+        'monitor' => 'Ecran',
+        'target' => 'Țintă',
+        'gauge' => 'Viteză',
+        'globe' => 'Glob',
+        'layers' => 'Straturi',
+        'chat' => 'Chat',
+        'send' => 'Trimite',
+        'bell' => 'Clopoțel',
+        'bot' => 'Robot',
+        'code' => 'Cod',
+        'pin' => 'Locație',
+        'star' => 'Stea',
+        'file' => 'Document',
+        'chart' => 'Grafic',
+        'wallet' => 'Portofel',
+        'key' => 'Cheie',
+        'check-circle' => 'Bifă',
+        'coins' => 'Monede',
+        'hand' => 'Mână',
+        'stats' => 'Statistici',
+    ],
+];

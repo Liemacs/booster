@@ -1,0 +1,622 @@
+[
+  {
+    "key": "dent-wolf",
+    "client": "Dent Wolf",
+    "badge": "DW",
+    "slug_ro": "dent-wolf",
+    "summary": {
+      "ro": "Google Ads, Meta și CRM conectate la programări, în SUA"
+    },
+    "industry": {
+      "ro": "Auto"
+    },
+    "market": {
+      "ro": "Auto, SUA"
+    },
+    "group_name": {
+      "ro": "Auto"
+    },
+    "channels": {
+      "ro": "Google Ads · Meta · Kommo"
+    },
+    "card_meta": {
+      "ro": "79 apeluri din Google · CPC $1.59"
+    },
+    "headline": {
+      "ro": "Dent Wolf: *Google Ads, Meta și CRM* conectate la programări"
+    },
+    "lead": {
+      "ro": "Reclamele Google și Meta, tracking-ul și Kommo CRM lucrează acum împreună: de la click la programare și până la raportul lunar."
+    },
+    "website": "https://dentwolf.com/",
+    "figures": [
+      {
+        "value": {
+          "ro": "25"
+        },
+        "label": {
+          "ro": "cereri de programare pe site, prima lună de Google Ads"
+        }
+      },
+      {
+        "value": {
+          "ro": "79"
+        },
+        "label": {
+          "ro": "apeluri din Google, septembrie 2026"
+        }
+      },
+      {
+        "value": {
+          "ro": "$1.59"
+        },
+        "label": {
+          "ro": "cost mediu per click, august 2026"
+        }
+      },
+      {
+        "value": {
+          "ro": "~$39"
+        },
+        "label": {
+          "ro": "cost per cerere de programare, iulie 2026"
+        }
+      }
+    ],
+    "context_title": {
+      "ro": "Contextul. *Un serviciu de nișă, pe piața din SUA.*"
+    },
+    "context": {
+      "ro": "<p>Dent Wolf repară caroserii fără vopsire (PDR), aplică folie de protecție (PPF) și organizează cursuri de PDR în Joliet, Illinois. [Situația de la care am pornit, confirmată cu clientul.]</p><p><strong>Obiectivul:</strong> un flux previzibil de programări, cu fiecare cerere urmărită până la vânzare și un raport lunar pe care proprietarul îl înțelege în 5 minute.</p>"
+    },
+    "work_title": {
+      "ro": "Ce am făcut. *Un sistem, nu doar o campanie.*"
+    },
+    "work": [
+      {
+        "title": {
+          "ro": "Google Search Ads"
+        },
+        "text": {
+          "ro": "Grupuri separate pentru PDR, PPF și brand, cu cuvinte negative atent filtrate."
+        }
+      },
+      {
+        "title": {
+          "ro": "Tracking complet"
+        },
+        "text": {
+          "ro": "Conversii pentru programări pe site, apeluri și formulare, din prima zi."
+        }
+      },
+      {
+        "title": {
+          "ro": "Kommo CRM în 5 etape"
+        },
+        "text": {
+          "ro": "Fiecare cerere intră în pipeline și e urmărită până la programare."
+        }
+      },
+      {
+        "title": {
+          "ro": "Meta Ads"
+        },
+        "text": {
+          "ro": "Leaduri și conversații pe Facebook și Instagram, pentru servicii și cursuri."
+        }
+      },
+      {
+        "title": {
+          "ro": "Audit SEO"
+        },
+        "text": {
+          "ro": "Prioritățile tehnice și de conținut pentru trafic organic."
+        }
+      },
+      {
+        "title": {
+          "ro": "Raport lunar"
+        },
+        "text": {
+          "ro": "Google Ads, Meta și apelurile, într-un document cu concluzii și pașii următori."
+        }
+      }
+    ],
+    "quote": {
+      "ro": "[Citat de la proprietarul Dent Wolf, cu acordul lui]"
+    },
+    "quote_author": "[Nume Prenume]",
+    "quote_role": {
+      "ro": "Fondator, Dent Wolf"
+    },
+    "memoji": "johanna",
+    "tilt": -2.33,
+    "position": 1,
+    "is_featured": true,
+    "feature_label": {
+      "ro": "Dent Wolf · Auto (PDR, PPF)"
+    },
+    "feature_stats": [
+      {
+        "value": {
+          "ro": "25"
+        },
+        "label": {
+          "ro": "cereri de programare, iulie 2026"
+        }
+      },
+      {
+        "value": {
+          "ro": "$1.59"
+        },
+        "label": {
+          "ro": "cost per click, august 2026"
+        }
+      },
+      {
+        "value": {
+          "ro": "79"
+        },
+        "label": {
+          "ro": "apeluri din Google, sept. 2026"
+        }
+      }
+    ],
+    "numbers_title": {
+      "ro": "Cifrele, lună de lună. *Inclusiv lunile mai slabe.*"
+    },
+    "numbers_note": {
+      "ro": "În septembrie numerele de telefon s-au schimbat, așa că raportăm totalul apelurilor din Google."
+    },
+    "numbers_columns": [
+      {
+        "ro": "Iulie 2026"
+      },
+      {
+        "ro": "August 2026"
+      },
+      {
+        "ro": "Septembrie 2026"
+      }
+    ],
+    "numbers": [
+      {
+        "label": {
+          "ro": "Investiție Google Ads"
+        },
+        "first": {
+          "ro": "$973"
+        },
+        "second": {
+          "ro": "$882"
+        },
+        "third": {
+          "ro": "$910"
+        }
+      },
+      {
+        "label": {
+          "ro": "Click-uri Google Ads"
+        },
+        "first": {
+          "ro": "425"
+        },
+        "second": {
+          "ro": "555"
+        },
+        "third": {
+          "ro": "540"
+        }
+      },
+      {
+        "label": {
+          "ro": "Cost per click"
+        },
+        "first": {
+          "ro": "$2.29"
+        },
+        "second": {
+          "ro": "$1.59"
+        },
+        "third": {
+          "ro": "$1.69"
+        }
+      },
+      {
+        "label": {
+          "ro": "Cereri de programare pe site"
+        },
+        "first": {
+          "ro": "25"
+        },
+        "second": {
+          "ro": "18"
+        },
+        "third": {
+          "ro": "13"
+        }
+      },
+      {
+        "label": {
+          "ro": "Apeluri din Google"
+        },
+        "first": {
+          "ro": "52 (Google Business)"
+        },
+        "second": {
+          "ro": "85 (Google Business)"
+        },
+        "third": {
+          "ro": "79 (total Google)"
+        }
+      },
+      {
+        "label": {
+          "ro": "Meta Ads"
+        },
+        "first": {
+          "ro": "$667 · 21 leaduri · 50 conversații"
+        },
+        "second": {
+          "ro": "$386 · o campanie activă"
+        },
+        "third": {
+          "ro": "[în verificare cont]"
+        }
+      }
+    ],
+    "next": [
+      {
+        "ro": "Meta Ads repornit la buget complet, după verificarea contului"
+      },
+      {
+        "ro": "Serviciu nou în campanii: umbrirea geamurilor"
+      },
+      {
+        "ro": "Conținut regulat pe Instagram și Facebook"
+      },
+      {
+        "ro": "Buget mai mare pentru cursurile PDR"
+      }
+    ],
+    "alt": {
+      "card": "Site-ul Dent Wolf",
+      "photo": "Dent Wolf, fotografie",
+      "hero": "Hero-ul site-ului dentwolf.com"
+    },
+    "group_position": 1
+  },
+  {
+    "key": "eurocons",
+    "client": "Eurocons",
+    "badge": "EC",
+    "slug_ro": "eurocons",
+    "summary": {
+      "ro": "Campanie Google Search construită de la zero"
+    },
+    "industry": {
+      "ro": "Construcții"
+    },
+    "market": {
+      "ro": "Construcții"
+    },
+    "group_name": {
+      "ro": "Construcții și logistică"
+    },
+    "channels": {
+      "ro": "Google Ads · Google Business"
+    },
+    "card_meta": {
+      "ro": "Google Search de la zero · AVANGARD, Ialoveni"
+    },
+    "headline": {
+      "ro": "Eurocons: *campanie Google Search* construită de la zero"
+    },
+    "lead": {
+      "ro": "Complexul rezidențial AVANGARD din Ialoveni, la 15 minute de Chișinău, are o campanie de căutare făcută de la zero și urmărită pe cereri calificate."
+    },
+    "website": "https://eurocons.md/",
+    "figures": [
+      {
+        "value": {
+          "ro": "34"
+        },
+        "label": {
+          "ro": "cereri calificate / lună"
+        }
+      },
+      {
+        "value": {
+          "ro": "Google Ads · Google Business"
+        },
+        "label": {
+          "ro": "canalele"
+        },
+        "is_text": true
+      },
+      {
+        "value": {
+          "ro": "AVANGARD, Ialoveni"
+        },
+        "label": {
+          "ro": "proiectul promovat"
+        },
+        "is_text": true
+      }
+    ],
+    "context_title": {
+      "ro": "Contextul. *Un complex nou, la 15 minute de Chișinău.*"
+    },
+    "context": {
+      "ro": "<p>Eurocons construiește complexul rezidențial AVANGARD din Ialoveni: apartamente cu 1, 2 sau 3 camere, cu rate 0% și prima rată de 20%. [Situația de la care am pornit, confirmată cu clientul.]</p><p><strong>Obiectivul:</strong> cereri calificate în fiecare lună, de la oameni care caută pe Google un apartament.</p>"
+    },
+    "work_title": {
+      "ro": "Ce am făcut. *Căutare plătită, de la zero.*"
+    },
+    "work": [
+      {
+        "title": {
+          "ro": "Campanie Google Search"
+        },
+        "text": {
+          "ro": "Construită de la zero, pe căutările oamenilor care vor să cumpere un apartament."
+        }
+      },
+      {
+        "title": {
+          "ro": "Google Business"
+        },
+        "text": {
+          "ro": "Profilul companiei, pregătit pentru apeluri și vizite din Google Maps."
+        }
+      },
+      {
+        "title": {
+          "ro": "[Alte acțiuni]"
+        },
+        "text": {
+          "ro": "[Detalii confirmate cu clientul.]"
+        }
+      }
+    ],
+    "quote": {
+      "ro": "[Citat de la reprezentantul Eurocons, cu acordul lui]"
+    },
+    "quote_author": "[Nume Prenume]",
+    "quote_role": {
+      "ro": "[Funcția], Eurocons"
+    },
+    "memoji": "paul-tears",
+    "tilt": -5.4,
+    "position": 2,
+    "is_featured": false,
+    "alt": {
+      "card": "Site-ul Eurocons",
+      "photo": "Eurocons, fotografie",
+      "hero": "Hero-ul site-ului eurocons.md"
+    },
+    "group_position": 3
+  },
+  {
+    "key": "bona-nanny",
+    "client": "Bona Nanny",
+    "badge": "BN",
+    "slug_ro": "bona-nanny",
+    "summary": {
+      "ro": "Repoziționare ca premium household staff și lansare în UE"
+    },
+    "industry": {
+      "ro": "Servicii"
+    },
+    "market": {
+      "ro": "Servicii premium"
+    },
+    "group_name": {
+      "ro": "Servicii"
+    },
+    "channels": {
+      "ro": "Strategie · Meta Ads"
+    },
+    "card_meta": {
+      "ro": "Repoziționare premium · lansare în UE"
+    },
+    "headline": {
+      "ro": "Bona Nanny: *repoziționare ca premium household staff* și lansare în UE"
+    },
+    "lead": {
+      "ro": "O agenție de bone din Chișinău, repoziționată ca serviciu premium de personal casnic și lansată pe piața din UE cu Meta Ads."
+    },
+    "website": "https://bonananny.com/ro",
+    "figures": [
+      {
+        "value": {
+          "ro": "86"
+        },
+        "label": {
+          "ro": "leaduri din Meta Ads"
+        }
+      },
+      {
+        "value": {
+          "ro": "Polonia și Germania"
+        },
+        "label": {
+          "ro": "piețele noi"
+        },
+        "is_text": true
+      },
+      {
+        "value": {
+          "ro": "Strategie · Meta Ads"
+        },
+        "label": {
+          "ro": "canalele"
+        },
+        "is_text": true
+      }
+    ],
+    "context_title": {
+      "ro": "Contextul. *Bone verificate, pentru familii exigente.*"
+    },
+    "context": {
+      "ro": "<p>Bona Nanny găsește bone profesioniste pentru familii din Chișinău: selecție riguroasă, abordare personalizată, bone cu educație pedagogică și suport 24/7. [Situația de la care am pornit, confirmată cu clientul.]</p><p><strong>Obiectivul:</strong> poziționarea ca serviciu premium de personal casnic și primele cereri din UE.</p>"
+    },
+    "work_title": {
+      "ro": "Ce am făcut. *Poziționare întâi, apoi reclame.*"
+    },
+    "work": [
+      {
+        "title": {
+          "ro": "Strategie de poziționare"
+        },
+        "text": {
+          "ro": "Mesajul și oferta, reconstruite pentru un serviciu premium de personal casnic."
+        }
+      },
+      {
+        "title": {
+          "ro": "Meta Ads în UE"
+        },
+        "text": {
+          "ro": "Campanii pentru familii din Polonia și Germania."
+        }
+      },
+      {
+        "title": {
+          "ro": "[Alte acțiuni]"
+        },
+        "text": {
+          "ro": "[Detalii confirmate cu clientul.]"
+        }
+      }
+    ],
+    "quote": {
+      "ro": "[Citat de la Bona Nanny, cu acordul clientului]"
+    },
+    "quote_author": "[Nume Prenume]",
+    "quote_role": {
+      "ro": "[Funcția], Bona Nanny"
+    },
+    "memoji": "paul-party",
+    "tilt": -15.0,
+    "position": 3,
+    "is_featured": false,
+    "alt": {
+      "card": "Site-ul Bona Nanny",
+      "photo": "Bona Nanny, fotografie",
+      "hero": "Hero-ul site-ului bonananny.com"
+    },
+    "group_position": 2
+  },
+  {
+    "key": "hey-roger-smith",
+    "client": "Hey Roger Smith",
+    "badge": "HR",
+    "slug_ro": "hey-roger-smith",
+    "summary": {
+      "ro": "Marketing pentru car hauling pe piața din SUA"
+    },
+    "industry": {
+      "ro": "Logistică"
+    },
+    "market": {
+      "ro": "Logistică"
+    },
+    "group_name": {
+      "ro": "Construcții și logistică"
+    },
+    "channels": {
+      "ro": "Strategie · Ads"
+    },
+    "card_meta": {
+      "ro": "Marketing pentru car hauling, în SUA"
+    },
+    "headline": {
+      "ro": "Hey Roger Smith: *marketing pentru car hauling* pe piața din SUA"
+    },
+    "lead": {
+      "ro": "Dispecerat și back-office pentru transportatorii de mașini și Amazon Relay din toate cele 48 de state. Am construit strategia și reclamele pentru piața din SUA."
+    },
+    "website": "https://heyrogersmith.com/",
+    "figures": [
+      {
+        "value": {
+          "ro": "27"
+        },
+        "label": {
+          "ro": "aplicații noi de la transportatori / lună"
+        }
+      },
+      {
+        "value": {
+          "ro": "Strategie · Ads"
+        },
+        "label": {
+          "ro": "canalele"
+        },
+        "is_text": true
+      },
+      {
+        "value": {
+          "ro": "48 de state"
+        },
+        "label": {
+          "ro": "acoperirea"
+        },
+        "is_text": true
+      }
+    ],
+    "context_title": {
+      "ro": "Contextul. *O echipă întreagă în spatele fiecărui camion.*"
+    },
+    "context": {
+      "ro": "<p>Hey Roger Smith preia dispeceratul și tot back-office-ul pentru transportatorii de mașini și pentru cei din Amazon Relay, în toate cele 48 de state, cu pornire în 24–48 de ore. [Situația de la care am pornit, confirmată cu clientul.]</p><p><strong>Obiectivul:</strong> [obiectivul campaniei, confirmat cu clientul].</p>"
+    },
+    "work_title": {
+      "ro": "Ce am făcut. *Strategie și reclame pentru SUA.*"
+    },
+    "work": [
+      {
+        "title": {
+          "ro": "Strategie de marketing"
+        },
+        "text": {
+          "ro": "Piața de car hauling din SUA: cui ne adresăm și cu ce mesaj."
+        }
+      },
+      {
+        "title": {
+          "ro": "Campanii plătite"
+        },
+        "text": {
+          "ro": "[Platformele și structura campaniilor, confirmate cu clientul.]"
+        }
+      },
+      {
+        "title": {
+          "ro": "[Alte acțiuni]"
+        },
+        "text": {
+          "ro": "[Detalii confirmate cu clientul.]"
+        }
+      }
+    ],
+    "quote": {
+      "ro": "[Citat de la Hey Roger Smith, cu acordul clientului]"
+    },
+    "quote_author": "[Nume Prenume]",
+    "quote_role": {
+      "ro": "[Funcția], Hey Roger Smith"
+    },
+    "memoji": "sarah",
+    "tilt": 5.4,
+    "position": 4,
+    "is_featured": false,
+    "alt": {
+      "card": "Site-ul Hey Roger Smith",
+      "photo": "Hey Roger Smith, fotografie",
+      "hero": "Hero-ul site-ului heyrogersmith.com"
+    },
+    "group_position": 3
+  }
+]

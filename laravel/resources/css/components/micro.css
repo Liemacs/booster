@@ -1,0 +1,759 @@
+/*
+ * Micro interactions — the parts that need more than utilities.
+ */
+
+/*
+ * Status ring — <x-micro.status-ring>. One SVG glyph, four layers, driven by
+ * [data-state] (so a Livewire morph that changes the state plays the move):
+ *   pending    dashed ring
+ *   running    the dashes close into a faint ring, an arc spins on it
+ *              (with [data-progress]: the arc shows the progress instead)
+ *   done       green ring, a check draws in, the label is struck through
+ *   failed     red ring, a cross draws in
+ *   cancelled  grey ring and cross
+ * On the first render the final state is simply there; only changes move.
+ */
+.status-ring {
+    --ring: var(--muted-foreground);
+}
+
+.status-ring[data-state='running'] {
+    --ring: var(--primary);
+}
+
+.status-ring[data-state='done'] {
+    --ring: var(--success);
+}
+
+.status-ring[data-state='failed'] {
+    --ring: var(--danger);
+}
+
+.status-ring-glyph {
+    overflow: visible;
+}
+
+.status-ring-glyph :is(circle, path) {
+    fill: none;
+    stroke: var(--ring);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: stroke var(--duration-fast) var(--ease-out);
+}
+
+/* The ring: dashes (pathLength 24 → eight of them) that close into a line. */
+.status-ring-track {
+    stroke-dasharray: 24 0;
+    opacity: 0.3;
+    transition:
+        stroke-dasharray var(--duration-slow) var(--ease-out),
+        opacity var(--duration-slow) var(--ease-out),
+        stroke var(--duration-fast) var(--ease-out);
+}
+
+.status-ring[data-state='pending'] .status-ring-track {
+    stroke-dasharray: 1.5 1.5;
+    opacity: 1;
+}
+
+.status-ring:is([data-state='done'], [data-state='failed']) .status-ring-track {
+    opacity: 1;
+}
+
+/* The arc, from 12 o'clock: part of the ring while running, all of it when settled. */
+.status-ring-arc {
+    stroke-dasharray: 0 1;
+    transform-box: fill-box;
+    transform-origin: center;
+    rotate: -90deg;
+    opacity: 0; /* a zero-length dash with round caps would still be a dot */
+    transition:
+        stroke-dasharray var(--duration-slow) var(--ease-out),
+        opacity var(--duration-fast) var(--ease-out);
+}
+
+.status-ring:is([data-state='running'], [data-state='done'], [data-state='failed']) .status-ring-arc {
+    opacity: 1;
+}
+
+.status-ring[data-state='running'] .status-ring-arc {
+    stroke-dasharray: 0.3 1;
+    animation: status-ring-spin var(--duration-spin) linear infinite;
+}
+
+.status-ring[data-state='running'][data-progress] .status-ring-arc {
+    stroke-dasharray: var(--progress) 1;
+    animation: none;
+}
+
+/* Settled: the arc sweeps round to a full ring. */
+.status-ring:is([data-state='done'], [data-state='failed']) .status-ring-arc {
+    stroke-dasharray: 1 0;
+}
+
+@keyframes status-ring-spin {
+    to {
+        rotate: 270deg;
+    }
+}
+
+/* Check and cross draw in (pathLength 1), a little after the ring settles. */
+.status-ring-check,
+.status-ring-cross {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    opacity: 0;
+    transition:
+        stroke-dashoffset var(--duration-fast) var(--ease-exit),
+        opacity 0s linear var(--duration-fast);
+}
+
+.status-ring[data-state='done'] .status-ring-check,
+.status-ring:is([data-state='failed'], [data-state='cancelled']) .status-ring-cross {
+    stroke-dashoffset: 0;
+    opacity: 1;
+    transition:
+        stroke-dashoffset 240ms var(--ease-out) 120ms,
+        opacity 0s linear 120ms;
+}
+
+/* Done: the label dims and a line crosses it (on every line it wraps to). */
+.status-ring-label {
+    background: linear-gradient(currentColor, currentColor) no-repeat 0 55% / 0 1px;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    transition:
+        background-size var(--duration-slow) var(--ease-out),
+        color var(--duration-fast) var(--ease-out);
+}
+
+.status-ring[data-state='done'] .status-ring-label {
+    color: var(--muted-foreground);
+    background-size: 100% 1px;
+}
+
+/* Reduced motion: the spinning arc becomes a slow pulse (it still says "working"). */
+@media (prefers-reduced-motion: reduce) {
+    .status-ring[data-state='running']:not([data-progress]) .status-ring-arc {
+        stroke-dasharray: 1 0;
+        animation: status-ring-pulse var(--duration-pulse) var(--ease-in-out) infinite;
+    }
+}
+
+:root[data-motion='reduce'] .status-ring[data-state='running']:not([data-progress]) .status-ring-arc {
+    stroke-dasharray: 1 0;
+    animation: status-ring-pulse var(--duration-pulse) var(--ease-in-out) infinite;
+}
+
+@keyframes status-ring-pulse {
+    50% {
+        opacity: 0.35;
+    }
+}
+
+/*
+ * Check item — <x-micro.check-item>. No JavaScript: a native checkbox, and
+ * one registered number, --t, that springs from 0 to 1 when it is checked.
+ * Everything is computed from --t: the box swells and settles, the colour
+ * fills it from the centre, the tick draws in a little later, the label
+ * dims and a line wipes across it (data-strike). Keyboard toggles are
+ * instant, as keyboard commits are; reduced motion settles at once.
+ */
+.check-item {
+    --t: 0;
+    transition:
+        --t var(--duration-spring-snappy) var(--ease-spring-snappy),
+        background-color var(--duration-fast) var(--ease-out);
+}
+
+.check-item:has(input:checked) {
+    --t: 1;
+}
+
+.check-item:has(input:focus-visible) {
+    transition-duration: 0s;
+}
+
+.check-item-box {
+    scale: calc(1 + 0.6 * var(--t) * (1 - var(--t)));
+    box-shadow: inset 0 0 0 2px var(--control);
+    transition: transform var(--duration-base) var(--ease-out);
+}
+
+.check-item:active .check-item-box {
+    transform: scale(0.94);
+}
+
+.check-item-fill {
+    scale: max(0, var(--t));
+}
+
+.check-item-tick {
+    stroke-dasharray: 1;
+    stroke-dashoffset: clamp(0, calc((1 - var(--t)) / 0.75), 1);
+    opacity: clamp(0, calc(var(--t) * 4), 1); /* no dot while it is not drawn */
+}
+
+.check-item[data-strike] .check-item-label {
+    color: color-mix(in oklab, var(--muted-foreground) clamp(0%, calc(var(--t) * 100%), 100%), var(--foreground));
+    background: linear-gradient(currentColor, currentColor) no-repeat 0 55% / calc(clamp(0, var(--t), 1) * 100%) 1px;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+}
+
+/*
+ * Chip radio — <x-micro.chip-radio>. Colours and the chosen chip's extra
+ * room are utilities; the jelly and the sliding are chip-radio.js. Here:
+ * once something is chosen, the other chips step back a little.
+ */
+.chip-radio-option {
+    transition:
+        scale var(--duration-spring) var(--ease-spring),
+        background-color var(--duration-fast) var(--ease-out),
+        border-color var(--duration-fast) var(--ease-out),
+        color var(--duration-fast) var(--ease-out);
+}
+
+.chip-radio:has(:checked) .chip-radio-option:not(:has(:checked)) {
+    scale: 0.96;
+}
+
+/*
+ * Segmented — <x-micro.segmented>. The rail holds the thumb's two edges,
+ * --l and --r (registered, inherited by the thumb and by the active labels
+ * clipped to it). Each edge has its own transition, chosen by the
+ * direction of the move (data-dir, set by segmented.js): the edge in front
+ * springs quickly to its place, the one behind follows a moment later and
+ * overshoots a little — the thumb stretches, then settles.
+ */
+.segmented-rail {
+    transition:
+        --l var(--duration-spring) var(--ease-spring),
+        --r var(--duration-spring) var(--ease-spring);
+}
+
+.segmented[data-dir='right'] .segmented-rail {
+    transition:
+        --r var(--duration-spring-snappy) var(--ease-spring-snappy),
+        --l var(--duration-spring-wobbly) var(--ease-spring-wobbly) 40ms;
+}
+
+.segmented[data-dir='left'] .segmented-rail {
+    transition:
+        --l var(--duration-spring-snappy) var(--ease-spring-snappy),
+        --r var(--duration-spring-wobbly) var(--ease-spring-wobbly) 40ms;
+}
+
+.segmented:is([data-instant], [data-dragging]) .segmented-rail {
+    transition: none;
+}
+
+.segmented-thumb {
+    left: var(--l);
+    right: var(--r);
+}
+
+.segmented-active {
+    clip-path: inset(0 var(--r) 0 var(--l) round var(--radius-md));
+}
+
+.segmented[data-empty] :is(.segmented-thumb, .segmented-active) {
+    visibility: hidden;
+}
+
+.segmented[data-dragging] .segmented-rail {
+    cursor: grabbing;
+}
+
+/*
+ * Select menu and icon picker (<x-micro.select-menu>, <x-forms.icon-picker>):
+ * the one highlight glides from option to option; it is placed without
+ * moving when the list opens or is filtered (data-instant).
+ */
+.select-menu-highlight,
+.icon-picker-highlight {
+    transition:
+        transform var(--duration-glide) var(--ease-out),
+        width var(--duration-glide) var(--ease-out),
+        height var(--duration-glide) var(--ease-out),
+        opacity var(--duration-fast) var(--ease-out);
+}
+
+.select-menu-highlight[data-instant],
+.icon-picker-highlight[data-instant] {
+    transition: none;
+}
+
+/*
+ * Tooltip — the page's one label (micro/tooltip.js places it). It glides
+ * between the triggers of a warm group (data-glide): position and size
+ * move together; otherwise it simply appears where it is needed.
+ */
+.tooltip-label {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: var(--z-tooltip);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 4px 8px;
+    border-radius: var(--radius-md);
+    background: var(--foreground);
+    color: var(--background);
+    font-size: 0.75rem;
+    line-height: 1rem;
+    font-weight: 500;
+    pointer-events: none;
+    box-shadow: var(--shadow-md);
+}
+
+.tooltip-label[data-visible] {
+    display: flex;
+}
+
+.tooltip-label[data-glide] {
+    transition:
+        translate var(--duration-glide) var(--ease-out),
+        width var(--duration-glide) var(--ease-out),
+        height var(--duration-glide) var(--ease-out);
+}
+
+.tooltip-content {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.tooltip-keys {
+    display: inline-flex;
+    gap: 2px;
+}
+
+.tooltip-keys kbd {
+    min-width: 1.125rem;
+    padding: 0 4px;
+    border-radius: var(--radius-xs);
+    background: color-mix(in oklab, var(--background) 18%, transparent);
+    font-family: inherit;
+    font-size: 0.6875rem;
+    text-align: center;
+}
+
+/* Toasts — <x-micro.toast-stack>: the fuse takes the toast's tone. */
+.toast-fuse {
+    background: var(--primary);
+    opacity: 0.6;
+}
+
+.toast[data-tone='success'] .toast-fuse {
+    background: var(--success);
+}
+
+.toast[data-tone='warning'] .toast-fuse {
+    background: var(--warning);
+}
+
+.toast[data-tone='danger'] .toast-fuse {
+    background: var(--danger);
+}
+
+.toast[data-tone='neutral'] .toast-fuse {
+    background: var(--muted-foreground);
+}
+
+/*
+ * Undo button — <x-micro.undo-button>. The faces share one grid cell, so
+ * the button keeps the width of the widest; the one for the state shows.
+ * The rim is a rect with pathLength 1: undo-button.js shortens its dash
+ * as the time runs out.
+ */
+.undo-faces {
+    grid-template-areas: 'face';
+}
+
+.undo-face {
+    grid-area: face;
+    transition:
+        opacity var(--duration-base) var(--ease-out),
+        translate var(--duration-base) var(--ease-out);
+}
+
+.undo-button:not([data-state='idle']) .undo-face[data-face='idle'],
+.undo-button:not([data-state='pending']) .undo-face[data-face='pending'],
+.undo-button:not([data-state='done']) .undo-face[data-face='done'] {
+    opacity: 0;
+    translate: 0 4px;
+}
+
+.undo-rim rect {
+    x: 1px;
+    y: 1px;
+    width: calc(100% - 2px);
+    height: calc(100% - 2px);
+    rx: calc(var(--radius-md) - 1px);
+    fill: none;
+    stroke: var(--primary);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-dasharray: 0 1;
+}
+
+/* A zero-length dash with round caps still draws a dot: the rim shows only while it burns. */
+.undo-rim {
+    opacity: 0;
+    transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+.undo-button[data-state='pending'] .undo-rim {
+    opacity: 1;
+}
+
+/*
+ * Code input — <x-micro.code-input>. Slots light up as characters come
+ * (the fill grows from the centre, the character rises in); a pasted code
+ * cascades (data-cascade, 20 ms a slot), a rejected one drains from the
+ * end (data-drain). Error: red; success: a green wash across the row, the
+ * characters settle and a check appears. --i is the slot, --n how many.
+ */
+.code-slot {
+    transition:
+        border-color var(--duration-fast) var(--ease-out),
+        box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.code-slot[data-active] {
+    border-color: var(--ring);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 20%, transparent);
+}
+
+.code-fill {
+    background: var(--primary-soft);
+    scale: 0;
+    transition:
+        scale var(--duration-spring-snappy) var(--ease-spring-snappy),
+        background-color var(--duration-base) var(--ease-out);
+}
+
+.code-char {
+    opacity: 0;
+    translate: 0 6px;
+    transition:
+        opacity var(--duration-base) var(--ease-out),
+        translate var(--duration-base) var(--ease-out),
+        color var(--duration-base) var(--ease-out);
+}
+
+.code-slot[data-filled] .code-fill {
+    scale: 1;
+}
+
+.code-slot[data-filled] .code-char {
+    opacity: 1;
+    translate: 0 0;
+}
+
+.code-input[data-cascade] :is(.code-fill, .code-char) {
+    transition-delay: calc(var(--i) * var(--duration-stagger) / 2);
+}
+
+.code-input[data-drain] :is(.code-fill, .code-char) {
+    transition-delay: calc((var(--n) - 1 - var(--i)) * var(--duration-stagger) / 2);
+}
+
+.code-caret {
+    transition: left var(--duration-base) var(--ease-out);
+    animation: code-caret-blink var(--duration-blink) steps(1) infinite;
+}
+
+@keyframes code-caret-blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+.code-input[data-state='error'] .code-slot {
+    border-color: var(--danger);
+}
+
+.code-input[data-state='error'] .code-fill {
+    background: var(--danger-soft);
+}
+
+.code-input[data-state='error'] .code-char {
+    color: var(--danger-ink);
+}
+
+.code-input[data-state='success'] :is(.code-slot, .code-fill, .code-char) {
+    transition-delay: calc(var(--i) * var(--duration-stagger));
+}
+
+.code-input[data-state='success'] .code-slot {
+    border-color: color-mix(in oklab, var(--success) 45%, var(--input));
+}
+
+.code-input[data-state='success'] .code-fill {
+    background: var(--success-soft);
+}
+
+.code-input[data-state='success'] .code-char {
+    color: var(--success-ink);
+}
+
+.code-check {
+    opacity: 0;
+    scale: 0.5;
+    transition:
+        opacity var(--duration-base) var(--ease-out),
+        scale var(--duration-spring-bounce) var(--ease-spring-bounce);
+}
+
+.code-input[data-state='success'] .code-check {
+    opacity: 1;
+    scale: 1;
+    transition-delay: calc(var(--n) * var(--duration-stagger));
+}
+
+/*
+ * Task chip — <x-micro.task-chip>. The fill's growth is task-chip.js
+ * (WAAPI, so it can stop or complete from where it is); here, the colours
+ * of each state and the icon that rolls into a check or a retry arrow.
+ */
+.task-chip-fill {
+    background: var(--primary-soft);
+    transform: scaleX(0);
+}
+
+.task-chip[data-status='done'] {
+    border-color: color-mix(in oklab, var(--success) 45%, var(--input));
+    color: var(--success-ink);
+}
+
+.task-chip[data-status='done'] .task-chip-fill {
+    background: var(--success-soft);
+}
+
+.task-chip[data-status='error'] {
+    border-color: var(--danger);
+    color: var(--danger-ink);
+}
+
+.task-chip[data-status='error'] .task-chip-fill {
+    background: var(--danger-soft);
+}
+
+.task-chip-icons {
+    grid-template-areas: 'icon';
+}
+
+.task-chip-icon {
+    grid-area: icon;
+    display: grid;
+    place-items: center;
+    transition:
+        opacity var(--duration-base) var(--ease-out),
+        rotate 240ms var(--ease-out),
+        scale 240ms var(--ease-out);
+}
+
+.task-chip:is([data-status='done'], [data-status='error']) .task-chip-icon[data-icon='task'] {
+    opacity: 0;
+    rotate: 90deg;
+    scale: 0.6;
+}
+
+.task-chip:not([data-status='done']) .task-chip-icon[data-icon='done'],
+.task-chip:not([data-status='error']) .task-chip-icon[data-icon='retry'] {
+    opacity: 0;
+    rotate: -90deg;
+    scale: 0.6;
+}
+
+/*
+ * Process line — <x-micro.process-line>. Working: the glyph breathes and
+ * the label shimmers. Settled: glyph and label crossfade (a slight blur).
+ * The steps open with grid rows (0fr → 1fr); a new step slides in.
+ */
+.process-line-glyphs,
+.process-line-labels {
+    grid-template-areas: 'stack';
+}
+
+.process-line-glyph,
+.process-line-label {
+    grid-area: stack;
+    transition:
+        opacity 350ms var(--ease-out),
+        filter 350ms var(--ease-out),
+        translate 350ms var(--ease-out);
+}
+
+.process-line-glyph {
+    display: grid;
+    place-items: center;
+}
+
+.process-line:not([data-status='working']) :is([data-glyph='working'], [data-label='working']),
+.process-line:not([data-status='done']) :is([data-glyph='done'], [data-label='done']),
+.process-line:not([data-status='failed']) :is([data-glyph='failed'], [data-label='failed']) {
+    opacity: 0;
+    filter: blur(2px);
+    translate: 0 3px;
+}
+
+.process-line[data-status='working'] [data-glyph='working'] {
+    animation: process-breathe var(--duration-breathe) var(--ease-in-out) infinite;
+}
+
+.process-line-shimmer {
+    background: linear-gradient(90deg, var(--muted-foreground) 30%, var(--foreground) 50%, var(--muted-foreground) 70%) 0 0 / 250% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: process-shimmer var(--duration-shimmer) linear infinite;
+}
+
+.process-line-steps {
+    grid-template-rows: 0fr;
+    transition: grid-template-rows var(--duration-slow) var(--ease-out);
+}
+
+.process-line-steps[data-open] {
+    grid-template-rows: 1fr;
+}
+
+.process-line-step {
+    animation: process-step-in var(--duration-base) var(--ease-out) both;
+}
+
+@keyframes process-breathe {
+    50% {
+        opacity: 0.45;
+        scale: 0.86;
+    }
+}
+
+@keyframes process-shimmer {
+    from {
+        background-position: 100% 0;
+    }
+    to {
+        background-position: 0 0;
+    }
+}
+
+@keyframes process-step-in {
+    from {
+        opacity: 0;
+        translate: 0 -4px;
+    }
+}
+
+/* Reduced motion: the label stays readable and still (no shimmer); the glyph only breathes, new steps only fade in. */
+@media (prefers-reduced-motion: reduce) {
+    .process-line-shimmer {
+        animation: none;
+        color: var(--foreground);
+    }
+
+    .process-line[data-status='working'] [data-glyph='working'] {
+        animation-name: process-fade-pulse;
+    }
+
+    .process-line-step {
+        animation-name: process-fade-in;
+    }
+}
+
+:root[data-motion='reduce'] .process-line-shimmer {
+    animation: none;
+    color: var(--foreground);
+}
+
+:root[data-motion='reduce'] .process-line[data-status='working'] [data-glyph='working'] {
+    animation-name: process-fade-pulse;
+}
+
+:root[data-motion='reduce'] .process-line-step {
+    animation-name: process-fade-in;
+}
+
+@keyframes process-fade-pulse {
+    50% {
+        opacity: 0.45;
+    }
+}
+
+@keyframes process-fade-in {
+    from {
+        opacity: 0;
+    }
+}
+
+/*
+ * Sortable list — <x-data-display.sortable-list> (data/sortable-list.js).
+ * The dragged item is lifted: a little larger, a shadow, a tilt that
+ * follows the hand; the others slide out of its way on a spring. While
+ * the new order is put in place (data-settling), nothing moves.
+ */
+/*
+ * Each item's frame, from its own list's variant (">": a list inside an
+ * item — a tree — keeps its own look). Set here rather than by the item:
+ * a component cannot reliably ask which list it is in.
+ *   bands   a rounded card each, a little apart
+ *   lines   rows inside one rounded frame, separated by lines
+ */
+.sortable-list[data-variant='bands'] > [data-sortable-item] {
+    padding: 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+}
+
+.sortable-list[data-variant='lines'] > [data-sortable-item] {
+    padding: 0.75rem;
+
+    &:first-child {
+        border-start-start-radius: var(--radius-xl);
+        border-start-end-radius: var(--radius-xl);
+    }
+
+    &:last-child {
+        border-end-start-radius: var(--radius-xl);
+        border-end-end-radius: var(--radius-xl);
+    }
+}
+
+.sortable-list [data-sortable-item] {
+    transition:
+        scale var(--duration-spring-snappy) var(--ease-spring-snappy),
+        box-shadow var(--duration-base) var(--ease-out),
+        rotate var(--duration-fast) var(--ease-out);
+}
+
+.sortable-list[data-dragging-list] [data-sortable-item]:not([data-dragging]) {
+    transition:
+        translate var(--duration-spring) var(--ease-spring),
+        scale var(--duration-spring-snappy) var(--ease-spring-snappy),
+        box-shadow var(--duration-base) var(--ease-out);
+}
+
+.sortable-list [data-sortable-item][data-dragging] {
+    position: relative;
+    z-index: 10;
+    scale: 1.02;
+    box-shadow: var(--shadow-lg);
+    cursor: grabbing;
+    user-select: none;
+}
+
+.sortable-list[data-dragging-list] {
+    cursor: grabbing;
+}
+
+.sortable-list[data-settling] [data-sortable-item] {
+    transition: none;
+}

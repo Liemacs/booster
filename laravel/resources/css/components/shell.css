@@ -1,0 +1,231 @@
+/*
+ * Shell — the sidebar (<x-navigation.sidebar>, .app-sidebar) on every screen.
+ *
+ *   desktop (≥ 64rem)   in the page, full or a rail of icons ([data-collapsed],
+ *                       the user's choice, kept in a cookie)
+ *   tablet (48–64rem)   a rail fixed at the side; opened ([data-drawer-open])
+ *                       the full sidebar over the page
+ *   phone (< 48rem)     off the screen; opened, a drawer from the side
+ *
+ * `rail:` styles what changes in the rail (labels and badges hidden, rows
+ * as square icon buttons); it never applies to the phone drawer.
+ */
+@custom-variant rail {
+    @media (width >= 64rem) {
+        &:where(.group\/sidebar[data-collapsed] *) {
+            @slot;
+        }
+    }
+    @media (width >= 48rem) and (width < 64rem) {
+        &:where(.group\/sidebar:not([data-drawer-open]) *) {
+            @slot;
+        }
+    }
+}
+
+.sidebar-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    width: 100%;
+    height: 2.25rem;
+    padding-inline: 0.625rem;
+    border-radius: var(--radius-md);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    text-align: start;
+    white-space: nowrap;
+    transition:
+        background-color var(--duration-fast) var(--ease-out),
+        color var(--duration-fast) var(--ease-out);
+
+    &:focus-visible {
+        outline: 2px solid var(--color-ring);
+        outline-offset: -2px;
+    }
+}
+
+/* Rail rows: square icon buttons, centred. */
+@media (width >= 64rem) {
+    .app-sidebar[data-collapsed] .sidebar-row {
+        flex: none;
+        justify-content: center;
+        width: 2.5rem;
+        height: 2.5rem;
+        margin-inline: auto;
+        padding-inline: 0;
+    }
+}
+
+/* Tablets are touch screens: 44px rows, in a rail with a little less padding. */
+@media (width >= 48rem) and (width < 64rem) {
+    .app-sidebar:not([data-drawer-open]) .sidebar-row {
+        flex: none;
+        justify-content: center;
+        width: 2.75rem;
+        height: 2.75rem;
+        margin-inline: auto;
+        padding-inline: 0;
+    }
+
+    .app-sidebar:not([data-drawer-open]) :is(nav, .sidebar-foot) {
+        padding-inline: 0.625rem;
+    }
+}
+
+/* Width: the page makes room for the sidebar, except on phones. */
+.app-sidebar {
+    width: 16rem;
+}
+
+@media (width >= 64rem) {
+    .app-sidebar[data-collapsed] {
+        width: 4rem;
+    }
+}
+
+/* Tablets: fixed at the side over a 4rem gap in the page; opened, 16rem over the page. */
+@media (width >= 48rem) and (width < 64rem) {
+    .app-sidebar {
+        position: fixed;
+        inset-block: 0;
+        inset-inline-start: 0;
+        z-index: var(--z-overlay);
+        width: 4rem;
+    }
+
+    .app-sidebar[data-drawer-open] {
+        width: 16rem;
+        box-shadow: var(--shadow-lg);
+    }
+}
+
+/* Phones: a drawer from the side, out of reach until opened. */
+@media (width < 48rem) {
+    .app-sidebar {
+        position: fixed;
+        inset-block: 0;
+        inset-inline-start: 0;
+        z-index: var(--z-overlay);
+        width: min(18rem, 85vw);
+        box-shadow: var(--shadow-lg);
+        translate: -100% 0;
+        visibility: hidden;
+        transition:
+            translate var(--duration-moderate) var(--ease-out),
+            opacity var(--duration-moderate) var(--ease-out),
+            visibility 0s linear var(--duration-moderate);
+    }
+
+    [dir='rtl'] .app-sidebar {
+        translate: 100% 0;
+    }
+
+    .app-sidebar[data-drawer-open] {
+        translate: none;
+        visibility: visible;
+        transition:
+            translate var(--duration-moderate) var(--ease-out),
+            opacity var(--duration-moderate) var(--ease-out);
+    }
+
+    /* Following the finger: no transition until it lets go. */
+    .app-sidebar[data-dragging] {
+        transition: none;
+    }
+
+    /* Reduced motion: it fades in place instead of sliding. */
+    @media (prefers-reduced-motion: reduce) {
+        .app-sidebar:not([data-drawer-open]) {
+            opacity: 0;
+        }
+    }
+
+    :root[data-motion='reduce'] .app-sidebar:not([data-drawer-open]) {
+        opacity: 0;
+    }
+
+    /* Touch targets of at least 44px. */
+    .app-sidebar .sidebar-row {
+        height: 2.75rem !important;
+    }
+}
+
+/* The page under an opened drawer. */
+.sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: calc(var(--z-overlay) - 1);
+    background-color: var(--color-overlay);
+    backdrop-filter: blur(2px);
+}
+
+/*
+ * Save bar (<x-ui.save-bar>): out of sight until there is something to
+ * say — unsaved changes ([data-dirty] from the browser, [data-unsaved] from
+ * the server) or a save that just came back ([data-saved]) — or always
+ * ([data-always]). It rises with a spring and sinks away quickly.
+ *
+ * Hidden, it waits only a little lower (1rem), inside the page's bottom
+ * padding: pushed further down, at the end of the page it would stick out
+ * of it and lengthen the document — the page, sidebar included, would
+ * scroll past its end.
+ */
+.save-bar-panel {
+    translate: 0 1rem;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+        translate var(--duration-fast) var(--ease-exit),
+        opacity var(--duration-fast) var(--ease-exit),
+        visibility 0s linear var(--duration-fast);
+}
+
+.save-bar:is([data-dirty], [data-unsaved], [data-saved], [data-always]) .save-bar-panel {
+    translate: none;
+    opacity: 1;
+    visibility: visible;
+    transition:
+        translate var(--duration-spring) var(--ease-spring),
+        opacity var(--duration-fast) var(--ease-out);
+}
+
+.save-bar-saved {
+    display: none;
+}
+
+.save-bar[data-saved]:not([data-dirty], [data-unsaved]) {
+    .save-bar-saved {
+        display: flex;
+    }
+
+    .save-bar-dirty,
+    .save-bar-actions {
+        display: none;
+    }
+}
+
+/* Always in view with nothing to save yet: just the actions. */
+.save-bar:not([data-dirty], [data-unsaved]) {
+    .save-bar-dirty {
+        visibility: hidden;
+    }
+
+    [data-discard-button] {
+        display: none;
+    }
+}
+
+/*
+ * Split view (<x-ui.split-view>): one column under 48rem of its own
+ * width (tabs switch the panes); side by side above, the editor taking
+ * --split of the width, the divider between them.
+ */
+@container split (width >= 48rem) {
+    .split-view-panes {
+        display: grid;
+        grid-template-columns: minmax(0, calc(var(--split, 50%) - 0.75rem)) 1.5rem minmax(0, 1fr);
+        align-items: start;
+    }
+}

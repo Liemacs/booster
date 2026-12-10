@@ -1,0 +1,75 @@
+<?php
+
+/*
+| Etichetele valorilor fixe ale site-ului (App\Enums), pentru selecturile din admin.
+*/
+
+return [
+    'tint' => [
+        'peach' => 'Персиковый',
+        'green' => 'Зелёный',
+        'purple' => 'Фиолетовый',
+        'blue' => 'Синий',
+        'yellow' => 'Жёлтый',
+    ],
+    'service_icon' => [
+        'megaphone' => 'Мегафон',
+        'chart' => 'График',
+        'clock' => 'Часы',
+        'zoom' => 'Лупа',
+        'calendar' => 'Календарь',
+    ],
+    'service_visual' => [
+        'ads' => 'Кампании',
+        'website' => 'Веб-страница',
+        'crm' => 'Этапы CRM',
+        'seo' => 'Поиск',
+        'report' => 'Отчёт',
+    ],
+    'memoji' => [
+        'beard' => 'Борода',
+        'fist' => 'Кулак',
+        'johanna' => 'Johanna',
+        'mathias' => 'Mathias',
+        'paul-party' => 'Праздник',
+        'paul-tears' => 'Смех до слёз',
+        'sarah' => 'Sarah',
+        'wave' => 'Привет',
+    ],
+    'article_tone' => [
+        'ads' => 'Google Ads',
+        'meta' => 'Meta Ads',
+        'crm' => 'CRM',
+        'seo' => 'SEO',
+        'raport' => 'Отчёты',
+        'web' => 'Сайт',
+    ],
+    'site_icon' => [
+        'search' => 'Поиск',
+        'zap' => 'Молния',
+        'users' => 'Люди',
+        'play' => 'Воспроизведение',
+        'return' => 'Возврат',
+        'layout' => 'Макет',
+        'monitor' => 'Экран',
+        'target' => 'Цель',
+        'gauge' => 'Скорость',
+        'globe' => 'Глобус',
+        'layers' => 'Слои',
+        'chat' => 'Чат',
+        'send' => 'Отправка',
+        'bell' => 'Колокольчик',
+        'bot' => 'Робот',
+        'code' => 'Код',
+        'pin' => 'Место',
+        'star' => 'Звезда',
+        'file' => 'Документ',
+        'chart' => 'График',
+        'wallet' => 'Кошелёк',
+        'key' => 'Ключ',
+        'check-circle' => 'Галочка',
+        'coins' => 'Монеты',
+        'hand' => 'Рука',
+        'stats' => 'Статистика',
+    ],
+];

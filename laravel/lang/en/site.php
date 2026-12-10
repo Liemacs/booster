@@ -1,0 +1,75 @@
+<?php
+
+/*
+| Etichetele valorilor fixe ale site-ului (App\Enums), pentru selecturile din admin.
+*/
+
+return [
+    'tint' => [
+        'peach' => 'Peach',
+        'green' => 'Green',
+        'purple' => 'Purple',
+        'blue' => 'Blue',
+        'yellow' => 'Yellow',
+    ],
+    'service_icon' => [
+        'megaphone' => 'Megaphone',
+        'chart' => 'Chart',
+        'clock' => 'Clock',
+        'zoom' => 'Magnifier',
+        'calendar' => 'Calendar',
+    ],
+    'service_visual' => [
+        'ads' => 'Campaigns',
+        'website' => 'Web page',
+        'crm' => 'CRM stages',
+        'seo' => 'Search',
+        'report' => 'Report',
+    ],
+    'memoji' => [
+        'beard' => 'Beard',
+        'fist' => 'Fist',
+        'johanna' => 'Johanna',
+        'mathias' => 'Mathias',
+        'paul-party' => 'Party',
+        'paul-tears' => 'Tears of joy',
+        'sarah' => 'Sarah',
+        'wave' => 'Wave',
+    ],
+    'article_tone' => [
+        'ads' => 'Google Ads',
+        'meta' => 'Meta Ads',
+        'crm' => 'CRM',
+        'seo' => 'SEO',
+        'raport' => 'Reporting',
+        'web' => 'Website',
+    ],
+    'site_icon' => [
+        'search' => 'Search',
+        'zap' => 'Lightning',
+        'users' => 'People',
+        'play' => 'Play',
+        'return' => 'Return',
+        'layout' => 'Layout',
+        'monitor' => 'Screen',
+        'target' => 'Target',
+        'gauge' => 'Speed',
+        'globe' => 'Globe',
+        'layers' => 'Layers',
+        'chat' => 'Chat',
+        'send' => 'Send',
+        'bell' => 'Bell',
+        'bot' => 'Robot',
+        'code' => 'Code',
+        'pin' => 'Location',
+        'star' => 'Star',
+        'file' => 'Document',
+        'chart' => 'Chart',
+        'wallet' => 'Wallet',
+        'key' => 'Key',
+        'check-circle' => 'Check',
+        'coins' => 'Coins',
+        'hand' => 'Hand',
+        'stats' => 'Statistics',
+    ],
+];

@@ -1,0 +1,95 @@
+/*
+ * Ce nu se vede la o vizită obișnuită: linkul „Sari la conținut" (apare la tastatură) și locul
+ * conținutului care încă se încarcă (blocuri gri, fără spinnere).
+ */
+
+.skip-link {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 100;
+    padding: 10px 16px;
+    border-radius: var(--r-btn);
+    background-color: var(--surface-dark);
+    color: #ffffff;
+    transform: translateY(-200%);
+}
+
+.skip-link:focus-visible {
+    transform: none;
+}
+
+/* <picture> nu ține loc în pagină: imaginea lui se așază ca și cum ar sta direct în părinte. */
+picture {
+    display: contents;
+}
+
+picture > source {
+    display: none;
+}
+
+/* Fotografiile: un fond gri cald până se încarcă. */
+.case__media,
+.post__media,
+.case-shot img,
+.article-cover__photo {
+    background-color: #efeae5;
+}
+
+/* Galeria din hero: carduri goale, la locul lor, până se desenează cele adevărate. */
+.gallery-skeleton {
+    position: absolute;
+    inset: 0;
+    display: none;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.js .gallery-skeleton {
+    display: block;
+}
+
+.circular-gallery > .gallery-skeleton,
+.circular-gallery--static > .gallery-skeleton {
+    display: none;
+}
+
+.gallery-skeleton span {
+    position: absolute;
+    top: 41%;
+    left: calc(50% + var(--slot) * clamp(16.5rem, 22.4vw, 26.875rem));
+    width: clamp(13.5rem, 18.2vw, 21.875rem);
+    aspect-ratio: 1;
+    border-radius: 8.6%;
+    background: rgba(255, 255, 255, 0.35);
+    transform: translate(-50%, calc(-50% + var(--slot) * var(--slot) * 18%)) rotate(calc(var(--slot) * 9deg));
+    animation: skeleton-pulse 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes skeleton-pulse {
+    from { opacity: 0.55; }
+    to { opacity: 1; }
+}
+
+.contact-form__status {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--ink-muted);
+}
+
+.contact-form__status:empty {
+    display: none;
+}
+
+.contact-form__status[data-state='error'] {
+    color: #b42318;
+}
+
+/* Capcana pentru roboți: un câmp pe care oamenii nu îl văd. */
+.contact-form__trap {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}

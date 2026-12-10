@@ -1,0 +1,46 @@
+/*
+ * Charts — the first-display drawing of <x-data-display.chart.*>. Lines
+ * and areas are revealed left to right, bars grow from the baseline,
+ * donut segments sweep in. Only while [data-chart-pending] is set, which
+ * JavaScript does for charts not yet seen (never under reduced motion) —
+ * without it every chart is simply there. Values that change later
+ * (Livewire) glide to their new size.
+ */
+.chart-draw {
+    transition: clip-path calc(var(--duration-slow) * 2.5) var(--ease-out);
+}
+
+[data-chart-pending] .chart-draw {
+    clip-path: inset(0 100% 0 0);
+}
+
+.chart-bar {
+    transform-origin: bottom;
+    transition:
+        transform var(--duration-slow) var(--ease-out),
+        height var(--duration-slow) var(--ease-out),
+        width var(--duration-slow) var(--ease-out),
+        opacity var(--duration-fast) var(--ease-out);
+}
+
+.chart-bar-horizontal {
+    transform-origin: left;
+}
+
+[data-chart-pending] .chart-bar {
+    transform: scaleY(0);
+}
+
+[data-chart-pending] .chart-bar-horizontal {
+    transform: scaleX(0);
+}
+
+.chart-segment {
+    transition:
+        stroke-dasharray calc(var(--duration-slow) * 2.5) var(--ease-out),
+        opacity var(--duration-fast) var(--ease-out);
+}
+
+[data-chart-pending] .chart-segment {
+    stroke-dasharray: 0 100;
+}

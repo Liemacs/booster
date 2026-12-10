@@ -1,0 +1,1481 @@
+[
+  {
+    "key": "publicitate",
+    "slug_ro": "publicitate-platita",
+    "name": {
+      "ro": "Publicitate plătită"
+    },
+    "tint": "peach",
+    "icon": "megaphone",
+    "visual": "ads",
+    "memoji": "beard",
+    "tag": {
+      "ro": "Mai multe cereri"
+    },
+    "menu_label": {
+      "ro": "Google & Meta Ads"
+    },
+    "headline": {
+      "ro": "Reclame care aduc cereri, *nu doar click-uri*"
+    },
+    "lead": {
+      "ro": "Google Ads, Meta Ads și TikTok Ads construite pe obiectivul tău: programări, apeluri, comenzi. Cu tracking corect din prima zi."
+    },
+    "facts": [
+      {
+        "ro": "Tracking corect din prima zi"
+      },
+      {
+        "ro": "Optimizare în fiecare săptămână"
+      }
+    ],
+    "stickers": [
+      {
+        "ro": "Cereri, nu click-uri 🎯"
+      },
+      {
+        "ro": "Știi de unde vin clienții 📈"
+      }
+    ],
+    "card_title": {
+      "ro": "Publicitate plătită"
+    },
+    "card_text": {
+      "ro": "Google Ads, Meta Ads și TikTok Ads construite pe programări, apeluri și comenzi."
+    },
+    "card_items": [
+      {
+        "ro": "Structură pe obiectiv"
+      },
+      {
+        "ro": "Creative și texte"
+      },
+      {
+        "ro": "Tracking conversii"
+      },
+      {
+        "ro": "Optimizare săptămânală"
+      }
+    ],
+    "steps_title": {
+      "ro": "Cum lucrează *reclamele tale*"
+    },
+    "steps": [
+      {
+        "title": {
+          "ro": "Audit cont și tracking"
+        },
+        "text": {
+          "ro": "Vedem unde se pierd banii înainte să cheltuim alții. Verificăm conturile, conversiile și paginile pe care ajung oamenii."
+        }
+      },
+      {
+        "title": {
+          "ro": "Structură pe obiectiv"
+        },
+        "text": {
+          "ro": "Campanii separate pe servicii, zone și intenție de căutare. Așa vezi ce aduce cereri și ce nu."
+        }
+      },
+      {
+        "title": {
+          "ro": "Creative și texte"
+        },
+        "text": {
+          "ro": "Mesaje în română sau engleză, testate A/B. Păstrăm ce merge și schimbăm restul."
+        }
+      },
+      {
+        "title": {
+          "ro": "Tracking conversii"
+        },
+        "text": {
+          "ro": "GA4, pixel Meta, apeluri și formulare, măsurate corect. Știi din ce reclamă a venit fiecare cerere."
+        }
+      },
+      {
+        "title": {
+          "ro": "Optimizare săptămânală"
+        },
+        "text": {
+          "ro": "Cuvinte negative, bugete, audiențe și licitări. Banii merg spre campaniile care aduc cereri."
+        }
+      },
+      {
+        "title": {
+          "ro": "Raport lunar clar"
+        },
+        "text": {
+          "ro": "Investiție, cereri, cost per cerere și pașii următori. Pe scurt, fără termeni complicați."
+        }
+      }
+    ],
+    "formats_eyebrow": {
+      "ro": "Canale"
+    },
+    "formats_title": {
+      "ro": "Reclama potrivită, *pe canalul potrivit*"
+    },
+    "formats_lead": {
+      "ro": "Alegem canalele după obiectivul tău, nu după ce e la modă."
+    },
+    "formats": [
+      {
+        "icon": "search",
+        "name": {
+          "ro": "Google Search"
+        },
+        "text": {
+          "ro": "Apari când clientul caută exact ce oferi."
+        }
+      },
+      {
+        "icon": "zap",
+        "name": {
+          "ro": "Performance Max"
+        },
+        "text": {
+          "ro": "O campanie pentru tot Google-ul."
+        }
+      },
+      {
+        "icon": "users",
+        "name": {
+          "ro": "Meta Ads"
+        },
+        "text": {
+          "ro": "Reclame pe Facebook și Instagram."
+        }
+      },
+      {
+        "icon": "play",
+        "name": {
+          "ro": "TikTok Ads"
+        },
+        "text": {
+          "ro": "Video scurt, pentru publicul de pe TikTok."
+        }
+      },
+      {
+        "icon": "return",
+        "name": {
+          "ro": "Retargeting"
+        },
+        "text": {
+          "ro": "Revii la cei care au intrat pe site și nu au scris."
+        }
+      }
+    ],
+    "problems": [
+      {
+        "problem": {
+          "ro": "Plătești pentru click-uri, dar telefonul nu sună."
+        },
+        "title": {
+          "ro": "Reclame legate de cereri"
+        },
+        "text": {
+          "ro": "Fiecare campanie are un obiectiv clar: programări, apeluri sau comenzi."
+        }
+      },
+      {
+        "problem": {
+          "ro": "Nu știi ce campanie aduce clienți și ce doar consumă buget."
+        },
+        "title": {
+          "ro": "Cost pe fiecare campanie"
+        },
+        "text": {
+          "ro": "Măsurăm apelurile, formularele și mesajele. Vezi cât te costă o cerere."
+        }
+      },
+      {
+        "problem": {
+          "ro": "Primești rapoarte cu afișări, nu cu cereri și vânzări."
+        },
+        "title": {
+          "ro": "Raport cu cifre utile"
+        },
+        "text": {
+          "ro": "Investiție, cereri, cost per cerere și ce schimbăm luna viitoare."
+        }
+      }
+    ],
+    "stages": [
+      {
+        "title": {
+          "ro": "Audit"
+        },
+        "time": {
+          "ro": "3–5 zile"
+        },
+        "points": {
+          "ro": "Verificăm conturile și conversiile\nVedem unde se pierde bugetul\nPrimești planul în scris"
+        }
+      },
+      {
+        "title": {
+          "ro": "Lansare"
+        },
+        "time": {
+          "ro": "în 7–10 zile"
+        },
+        "points": {
+          "ro": "Structura campaniilor\nCreative și texte\nConversii măsurate"
+        }
+      },
+      {
+        "title": {
+          "ro": "Optimizare"
+        },
+        "time": {
+          "ro": "săptămânal"
+        },
+        "points": {
+          "ro": "Cuvinte negative\nBugete și licitări\nTeste A/B pe mesaje"
+        }
+      },
+      {
+        "title": {
+          "ro": "Scalare"
+        },
+        "time": {
+          "ro": "după primele 30 de zile"
+        },
+        "points": {
+          "ro": "Mai mult buget pe ce merge\nAudiențe și zone noi\nRaport lunar cu pașii următori"
+        }
+      }
+    ],
+    "reasons": [
+      {
+        "icon": "wallet",
+        "title": {
+          "ro": "Buget separat de onorariu"
+        },
+        "text": {
+          "ro": "Bugetul de reclame îl plătești direct platformelor. Vezi exact unde merge fiecare sumă."
+        }
+      },
+      {
+        "icon": "key",
+        "title": {
+          "ro": "Conturile sunt ale tale"
+        },
+        "text": {
+          "ro": "Reclame, pixeli, CRM și datele rămân pe numele afacerii, chiar dacă nu mai lucrăm împreună."
+        }
+      },
+      {
+        "icon": "chart",
+        "title": {
+          "ro": "Rezultat măsurabil"
+        },
+        "text": {
+          "ro": "Setăm măsurarea înainte de lansare. Lunar vezi cererile, costul per cerere și pașii următori."
+        }
+      },
+      {
+        "icon": "users",
+        "title": {
+          "ro": "O singură echipă"
+        },
+        "text": {
+          "ro": "Reclame, site, CRM și raport. Fără să coordonezi trei furnizori."
+        }
+      },
+      {
+        "icon": "check-circle",
+        "title": {
+          "ro": "Etape clare"
+        },
+        "text": {
+          "ro": "Fiecare etapă are un responsabil, un termen și o cifră pe care o urmărim."
+        }
+      }
+    ],
+    "field_placeholder": {
+      "ro": "Exemplu: clinică dentară"
+    },
+    "position": 1,
+    "case": "dent-wolf",
+    "cases": [
+      "dent-wolf",
+      "eurocons",
+      "hey-roger-smith"
+    ],
+    "faqs": [
+      {
+        "question": {
+          "ro": "Cât buget de reclame îmi trebuie?"
+        },
+        "answer": {
+          "ro": "Îl stabilim împreună în prima discuție, după obiectiv, zonă și concurență."
+        }
+      },
+      {
+        "question": {
+          "ro": "Cine deține contul de reclame?"
+        },
+        "answer": {
+          "ro": "Tu. Lucrăm în conturile afacerii tale, cu acces de administrator."
+        }
+      },
+      {
+        "question": {
+          "ro": "În cât timp apar primele cereri?"
+        },
+        "answer": {
+          "ro": "De obicei în primele 1–2 săptămâni după lansare."
+        }
+      }
+    ]
+  },
+  {
+    "key": "website",
+    "slug_ro": "website-landing-pages",
+    "name": {
+      "ro": "Website & landing pages"
+    },
+    "tint": "green",
+    "icon": "chart",
+    "visual": "website",
+    "memoji": "sarah",
+    "tag": {
+      "ro": "Conversie mai mare"
+    },
+    "menu_label": {
+      "ro": "Website & CRO"
+    },
+    "headline": {
+      "ro": "Pagini care transformă vizitatorii *în cereri*"
+    },
+    "lead": {
+      "ro": "Landing pages și site-uri de prezentare construite pentru conversie: mesaj clar, dovezi, formular scurt și WhatsApp la un click."
+    },
+    "facts": [
+      {
+        "ro": "Gândit întâi pentru telefon"
+      },
+      {
+        "ro": "WhatsApp la un click"
+      }
+    ],
+    "stickers": [
+      {
+        "ro": "Mesaj clar ✍️"
+      },
+      {
+        "ro": "Merge pe telefon 📱"
+      }
+    ],
+    "card_title": {
+      "ro": "Website & landing"
+    },
+    "card_text": {
+      "ro": "Pagini care transformă vizitatorii în cereri, cu WhatsApp la un click."
+    },
+    "card_items": [
+      {
+        "ro": "Structură de conversie"
+      },
+      {
+        "ro": "Texte care vând"
+      },
+      {
+        "ro": "WhatsApp și formulare"
+      },
+      {
+        "ro": "Testare A/B"
+      }
+    ],
+    "steps_title": {
+      "ro": "Cum facem *o pagină care vinde*"
+    },
+    "steps": [
+      {
+        "title": {
+          "ro": "Structură de conversie"
+        },
+        "text": {
+          "ro": "Ofertă, dovezi, obiecții, acțiune, în ordinea corectă. Vizitatorul înțelege repede ce primește."
+        }
+      },
+      {
+        "title": {
+          "ro": "Texte care vând"
+        },
+        "text": {
+          "ro": "Copywriting pe beneficii, în română sau engleză. Scriem pe limba clientului tău."
+        }
+      },
+      {
+        "title": {
+          "ro": "Design premium"
+        },
+        "text": {
+          "ro": "Adaptat brandului, gândit întâi pentru telefon. Se citește ușor pe orice ecran."
+        }
+      },
+      {
+        "title": {
+          "ro": "WhatsApp și formulare"
+        },
+        "text": {
+          "ro": "Contact la un click, conectat direct în CRM. Cererea ajunge imediat la tine."
+        }
+      },
+      {
+        "title": {
+          "ro": "Tracking complet"
+        },
+        "text": {
+          "ro": "Fiecare formular, apel și mesaj, măsurat. Știi ce pagină aduce cereri."
+        }
+      },
+      {
+        "title": {
+          "ro": "Testare A/B"
+        },
+        "text": {
+          "ro": "Titluri, oferte și butoane optimizate pe date. Pagina devine mai bună și după lansare."
+        }
+      }
+    ],
+    "formats_eyebrow": {
+      "ro": "Ce construim"
+    },
+    "formats_title": {
+      "ro": "De la o pagină *la un site întreg*"
+    },
+    "formats_lead": {
+      "ro": "Pornim de la obiectiv și alegem formatul potrivit."
+    },
+    "formats": [
+      {
+        "icon": "layout",
+        "name": {
+          "ro": "Landing pages"
+        },
+        "text": {
+          "ro": "O pagină, o ofertă, un singur pas de făcut."
+        }
+      },
+      {
+        "icon": "monitor",
+        "name": {
+          "ro": "Site de prezentare"
+        },
+        "text": {
+          "ro": "Toată afacerea ta, explicată clar."
+        }
+      },
+      {
+        "icon": "target",
+        "name": {
+          "ro": "CRO"
+        },
+        "text": {
+          "ro": "Îmbunătățim site-ul pe care îl ai deja."
+        }
+      },
+      {
+        "icon": "gauge",
+        "name": {
+          "ro": "Viteză"
+        },
+        "text": {
+          "ro": "Pagini care se deschid repede, și pe telefon."
+        }
+      },
+      {
+        "icon": "globe",
+        "name": {
+          "ro": "RO + EN"
+        },
+        "text": {
+          "ro": "Site în română și în engleză."
+        }
+      }
+    ],
+    "problems": [
+      {
+        "problem": {
+          "ro": "Ai trafic, dar vizitatorii pleacă fără să scrie."
+        },
+        "title": {
+          "ro": "Drum scurt până la mesaj"
+        },
+        "text": {
+          "ro": "Butonul de WhatsApp și formularul sunt mereu la îndemână."
+        }
+      },
+      {
+        "problem": {
+          "ro": "Site-ul arată bine, dar nu spune clar ce primește clientul."
+        },
+        "title": {
+          "ro": "Mesaj clar din primul ecran"
+        },
+        "text": {
+          "ro": "Oferta, dovezile și răspunsurile stau în ordinea corectă."
+        }
+      },
+      {
+        "problem": {
+          "ro": "Formularul e lung și nimeni nu-l completează de pe telefon."
+        },
+        "title": {
+          "ro": "Formular scurt"
+        },
+        "text": {
+          "ro": "Cerem doar ce îți trebuie ca să răspunzi. Restul afli în discuție."
+        }
+      }
+    ],
+    "stages": [
+      {
+        "title": {
+          "ro": "Brief și structură"
+        },
+        "time": {
+          "ro": "2–3 zile"
+        },
+        "points": {
+          "ro": "Discutăm obiectivul și publicul\nStabilim ordinea secțiunilor\nAprobi structura"
+        }
+      },
+      {
+        "title": {
+          "ro": "Texte și design"
+        },
+        "time": {
+          "ro": "5–7 zile"
+        },
+        "points": {
+          "ro": "Scriem textele\nFacem designul pentru telefon și desktop\nAplicăm observațiile tale"
+        }
+      },
+      {
+        "title": {
+          "ro": "Dezvoltare"
+        },
+        "time": {
+          "ro": "7–14 zile"
+        },
+        "points": {
+          "ro": "Construim pagina\nConectăm WhatsApp, formularele și CRM-ul\nPunem tracking-ul"
+        }
+      },
+      {
+        "title": {
+          "ro": "Lansare și testare"
+        },
+        "time": {
+          "ro": "continuu"
+        },
+        "points": {
+          "ro": "Verificăm tot înainte de lansare\nTestăm titluri, oferte și butoane\nÎmbunătățim pe baza datelor"
+        }
+      }
+    ],
+    "reasons": [],
+    "field_placeholder": {
+      "ro": "Exemplu: salon de frumusețe"
+    },
+    "position": 2,
+    "case": null,
+    "cases": [
+      "bona-nanny",
+      "dent-wolf",
+      "eurocons"
+    ],
+    "faqs": [
+      {
+        "question": {
+          "ro": "Lucrați și pe site-ul existent?"
+        },
+        "answer": {
+          "ro": "Da. Pornim de la un audit și îmbunătățim ce aduce cel mai mult."
+        }
+      },
+      {
+        "question": {
+          "ro": "Pe ce platformă construiți?"
+        },
+        "answer": {
+          "ro": "Alegem după nevoie: WordPress, Webflow sau cod la comandă."
+        }
+      },
+      {
+        "question": {
+          "ro": "Cât durează un landing page?"
+        },
+        "answer": {
+          "ro": "De obicei 2–4 săptămâni, de la brief până la lansare."
+        }
+      }
+    ]
+  },
+  {
+    "key": "crm",
+    "slug_ro": "crm-automatizari",
+    "name": {
+      "ro": "CRM & automatizări"
+    },
+    "tint": "purple",
+    "icon": "clock",
+    "visual": "crm",
+    "memoji": "mathias",
+    "tag": {
+      "ro": "Niciun lead pierdut"
+    },
+    "menu_label": {
+      "ro": "CRM & follow-up"
+    },
+    "headline": {
+      "ro": "Niciun lead pierdut. *Fiecare cerere, urmărită până la vânzare.*"
+    },
+    "lead": {
+      "ro": "Implementăm Kommo CRM, conectăm WhatsApp, Telegram, formularele și reclamele, apoi automatizăm follow-up-ul."
+    },
+    "facts": [
+      {
+        "ro": "Toate canalele într-un singur loc"
+      },
+      {
+        "ro": "Follow-up care pleacă singur"
+      }
+    ],
+    "stickers": [
+      {
+        "ro": "Răspuns la timp ⏰"
+      },
+      {
+        "ro": "Toate mesajele aici 💬"
+      }
+    ],
+    "card_title": {
+      "ro": "CRM & automatizări"
+    },
+    "card_text": {
+      "ro": "Kommo CRM, WhatsApp, Telegram, follow-up automat și chatbot AI."
+    },
+    "card_items": [
+      {
+        "ro": "Pipeline pe etape"
+      },
+      {
+        "ro": "Toate canalele într-un loc"
+      },
+      {
+        "ro": "Follow-up automat"
+      },
+      {
+        "ro": "Chatbot AI"
+      }
+    ],
+    "steps_title": {
+      "ro": "Ce face *CRM-ul tău*"
+    },
+    "steps": [
+      {
+        "title": {
+          "ro": "Pipeline pe etape"
+        },
+        "text": {
+          "ro": "Etape clare, de la cerere nouă la client plătitor. Vezi dintr-o privire unde e fiecare cerere."
+        }
+      },
+      {
+        "title": {
+          "ro": "Toate canalele într-un loc"
+        },
+        "text": {
+          "ro": "WhatsApp, Telegram, Instagram, formulare și apeluri. Nu mai cauți mesaje prin mai multe aplicații."
+        }
+      },
+      {
+        "title": {
+          "ro": "Follow-up automat"
+        },
+        "text": {
+          "ro": "Mesaje și sarcini care pleacă singure, la timp. Nimeni nu mai uită să revină la client."
+        }
+      },
+      {
+        "title": {
+          "ro": "Chatbot AI"
+        },
+        "text": {
+          "ro": "Răspunde instant, califică și programează. Și seara, și în weekend."
+        }
+      },
+      {
+        "title": {
+          "ro": "Instruirea echipei"
+        },
+        "text": {
+          "ro": "Echipa ta știe exact ce face cu fiecare lead. Exersăm pe cererile voastre."
+        }
+      },
+      {
+        "title": {
+          "ro": "Rapoarte de vânzări"
+        },
+        "text": {
+          "ro": "Conversie pe etape, surse și manageri. Vezi unde se blochează vânzările."
+        }
+      }
+    ],
+    "formats_eyebrow": {
+      "ro": "Ce conectăm"
+    },
+    "formats_title": {
+      "ro": "Toate conversațiile, *într-un singur loc*"
+    },
+    "formats_lead": {
+      "ro": "Legăm între ele aplicațiile pe care le folosești deja."
+    },
+    "formats": [
+      {
+        "icon": "layers",
+        "name": {
+          "ro": "Kommo CRM"
+        },
+        "text": {
+          "ro": "CRM făcut pentru vânzări prin mesaje."
+        }
+      },
+      {
+        "icon": "chat",
+        "name": {
+          "ro": "WhatsApp Business"
+        },
+        "text": {
+          "ro": "Conversațiile echipei, la un loc."
+        }
+      },
+      {
+        "icon": "send",
+        "name": {
+          "ro": "Telegram"
+        },
+        "text": {
+          "ro": "Mesajele intră direct în pipeline."
+        }
+      },
+      {
+        "icon": "bell",
+        "name": {
+          "ro": "Follow-up automat"
+        },
+        "text": {
+          "ro": "Mesaje și sarcini, la momentul potrivit."
+        }
+      },
+      {
+        "icon": "bot",
+        "name": {
+          "ro": "Chatbot AI"
+        },
+        "text": {
+          "ro": "Primul răspuns vine imediat."
+        }
+      }
+    ],
+    "problems": [
+      {
+        "problem": {
+          "ro": "Cererile se pierd prin mesaje, notițe și telefoane."
+        },
+        "title": {
+          "ro": "Un singur loc pentru cereri"
+        },
+        "text": {
+          "ro": "Fiecare mesaj, apel și formular devine o cerere în CRM."
+        }
+      },
+      {
+        "problem": {
+          "ro": "Nimeni nu revine la clientul care „se mai gândește”."
+        },
+        "title": {
+          "ro": "Revenire automată"
+        },
+        "text": {
+          "ro": "CRM-ul trimite mesajul sau îi pune echipei sarcina, la timp."
+        }
+      },
+      {
+        "problem": {
+          "ro": "Nu știi câte cereri devin vânzări și unde se blochează."
+        },
+        "title": {
+          "ro": "Vânzări pe etape"
+        },
+        "text": {
+          "ro": "Vezi câte cereri merg mai departe și unde se opresc."
+        }
+      }
+    ],
+    "stages": [
+      {
+        "title": {
+          "ro": "Maparea procesului"
+        },
+        "time": {
+          "ro": "2–3 zile"
+        },
+        "points": {
+          "ro": "Vedem cum vinzi acum\nStabilim etapele\nAlegem ce se automatizează"
+        }
+      },
+      {
+        "title": {
+          "ro": "Setup CRM"
+        },
+        "time": {
+          "ro": "5–7 zile"
+        },
+        "points": {
+          "ro": "Configurăm Kommo\nConectăm canalele\nMutăm datele, dacă e nevoie"
+        }
+      },
+      {
+        "title": {
+          "ro": "Automatizări"
+        },
+        "time": {
+          "ro": "7–10 zile"
+        },
+        "points": {
+          "ro": "Mesaje și sarcini automate\nChatbot AI\nTeste pe cereri reale"
+        }
+      },
+      {
+        "title": {
+          "ro": "Instruire și suport"
+        },
+        "time": {
+          "ro": "continuu"
+        },
+        "points": {
+          "ro": "Instruim echipa\nRapoarte de vânzări\nAjustăm pe parcurs"
+        }
+      }
+    ],
+    "reasons": [],
+    "field_placeholder": {
+      "ro": "Exemplu: service auto"
+    },
+    "position": 3,
+    "case": "dent-wolf",
+    "cases": [
+      "dent-wolf",
+      "hey-roger-smith",
+      "bona-nanny"
+    ],
+    "faqs": [
+      {
+        "question": {
+          "ro": "De ce Kommo?"
+        },
+        "answer": {
+          "ro": "E construit pentru vânzări prin mesagerie: WhatsApp, Telegram, Instagram."
+        }
+      },
+      {
+        "question": {
+          "ro": "Pot păstra CRM-ul actual?"
+        },
+        "answer": {
+          "ro": "Da, dacă se poate integra. Altfel migrăm datele."
+        }
+      },
+      {
+        "question": {
+          "ro": "Cât durează implementarea?"
+        },
+        "answer": {
+          "ro": "De obicei 2–3 săptămâni, de la maparea procesului până la instruirea echipei."
+        }
+      }
+    ]
+  },
+  {
+    "key": "seo",
+    "slug_ro": "seo-aeo",
+    "name": {
+      "ro": "SEO + AEO"
+    },
+    "tint": "blue",
+    "icon": "zoom",
+    "visual": "seo",
+    "memoji": "johanna",
+    "tag": {
+      "ro": "Să fii găsit"
+    },
+    "menu_label": {
+      "ro": "SEO + AEO"
+    },
+    "headline": {
+      "ro": "Vizibil când clientul caută. *Pe Google, în Maps și în AI.*"
+    },
+    "lead": {
+      "ro": "SEO clasic plus AEO (Answer Engine Optimization): să apari în Google, Google Maps și în răspunsurile ChatGPT, Gemini sau Perplexity."
+    },
+    "facts": [
+      {
+        "ro": "Google, Maps și răspunsuri AI"
+      },
+      {
+        "ro": "Raport lunar cu apeluri și cereri"
+      }
+    ],
+    "stickers": [
+      {
+        "ro": "Și pe Google Maps 📍"
+      },
+      {
+        "ro": "Și în ChatGPT 🤖"
+      }
+    ],
+    "card_title": {
+      "ro": "SEO + AEO"
+    },
+    "card_text": {
+      "ro": "Vizibil în Google, în Maps și în răspunsurile ChatGPT și Gemini."
+    },
+    "card_items": [
+      {
+        "ro": "Audit SEO + AEO"
+      },
+      {
+        "ro": "SEO local"
+      },
+      {
+        "ro": "Optimizare tehnică"
+      },
+      {
+        "ro": "Conținut"
+      },
+      {
+        "ro": "Raport lunar"
+      }
+    ],
+    "steps_title": {
+      "ro": "Cum te facem *ușor de găsit*"
+    },
+    "steps": [
+      {
+        "title": {
+          "ro": "Audit SEO + AEO"
+        },
+        "text": {
+          "ro": "Tehnic, conținut, concurență și vizibilitate în AI. Aflăm ce te ține pe loc."
+        }
+      },
+      {
+        "title": {
+          "ro": "SEO local"
+        },
+        "text": {
+          "ro": "Google Business, recenzii, citări locale. Ca să apari când cineva caută în zona ta."
+        }
+      },
+      {
+        "title": {
+          "ro": "Optimizare tehnică"
+        },
+        "text": {
+          "ro": "Viteză, structură, date structurate. Google înțelege mai ușor site-ul tău."
+        }
+      },
+      {
+        "title": {
+          "ro": "Conținut"
+        },
+        "text": {
+          "ro": "Pagini de servicii și articole care răspund la întrebări reale."
+        }
+      },
+      {
+        "title": {
+          "ro": "AEO"
+        },
+        "text": {
+          "ro": "Conținut structurat pe care AI-ul îl poate cita. Răspunsuri scurte și clare."
+        }
+      },
+      {
+        "title": {
+          "ro": "Raport lunar"
+        },
+        "text": {
+          "ro": "Poziții, trafic organic, apeluri și cereri. Plus ce facem luna următoare."
+        }
+      }
+    ],
+    "formats_eyebrow": {
+      "ro": "Unde lucrăm"
+    },
+    "formats_title": {
+      "ro": "Tot ce ține *de vizibilitate*"
+    },
+    "formats_lead": {
+      "ro": "De la cum e făcut site-ul până la ce răspunde AI-ul despre tine."
+    },
+    "formats": [
+      {
+        "icon": "code",
+        "name": {
+          "ro": "SEO tehnic"
+        },
+        "text": {
+          "ro": "Site rapid, ușor de citit pentru Google."
+        }
+      },
+      {
+        "icon": "pin",
+        "name": {
+          "ro": "SEO local"
+        },
+        "text": {
+          "ro": "Căutări din orașul și zona ta."
+        }
+      },
+      {
+        "icon": "star",
+        "name": {
+          "ro": "Google Business"
+        },
+        "text": {
+          "ro": "Profil complet, recenzii și apeluri din Maps."
+        }
+      },
+      {
+        "icon": "bot",
+        "name": {
+          "ro": "AEO"
+        },
+        "text": {
+          "ro": "ChatGPT, Gemini și Perplexity."
+        }
+      },
+      {
+        "icon": "file",
+        "name": {
+          "ro": "Conținut"
+        },
+        "text": {
+          "ro": "Pagini și articole pe întrebări reale."
+        }
+      }
+    ],
+    "problems": [
+      {
+        "problem": {
+          "ro": "Concurenții apar primii, tu pe pagina a doua."
+        },
+        "title": {
+          "ro": "Pagini pe ce se caută"
+        },
+        "text": {
+          "ro": "Fiecare serviciu primește pagina lui, cu răspunsuri la ce întreabă clienții."
+        }
+      },
+      {
+        "problem": {
+          "ro": "Profilul Google Business nu aduce apeluri."
+        },
+        "title": {
+          "ro": "Profil pus la punct"
+        },
+        "text": {
+          "ro": "Completăm profilul, lucrăm la recenzii și urmărim apelurile."
+        }
+      },
+      {
+        "problem": {
+          "ro": "Când clienții întreabă ChatGPT, nu ești recomandat."
+        },
+        "title": {
+          "ro": "Conținut pe înțelesul AI-ului"
+        },
+        "text": {
+          "ro": "Scriem informația astfel încât AI-ul să o poată prelua și cita."
+        }
+      }
+    ],
+    "stages": [
+      {
+        "title": {
+          "ro": "Audit"
+        },
+        "time": {
+          "ro": "5–7 zile"
+        },
+        "points": {
+          "ro": "Verificare tehnică\nAnaliza concurenței\nVizibilitatea în AI"
+        }
+      },
+      {
+        "title": {
+          "ro": "Corecturi tehnice"
+        },
+        "time": {
+          "ro": "luna 1"
+        },
+        "points": {
+          "ro": "Viteză\nStructura paginilor\nDate structurate"
+        }
+      },
+      {
+        "title": {
+          "ro": "Conținut și local"
+        },
+        "time": {
+          "ro": "lunile 2–3"
+        },
+        "points": {
+          "ro": "Pagini de servicii\nArticole\nGoogle Business și recenzii"
+        }
+      },
+      {
+        "title": {
+          "ro": "Creștere"
+        },
+        "time": {
+          "ro": "din luna 3"
+        },
+        "points": {
+          "ro": "Conținut nou\nAEO\nRaport lunar"
+        }
+      }
+    ],
+    "reasons": [],
+    "field_placeholder": {
+      "ro": "Exemplu: firmă de construcții"
+    },
+    "position": 4,
+    "case": null,
+    "cases": [
+      "eurocons",
+      "dent-wolf",
+      "bona-nanny"
+    ],
+    "faqs": [
+      {
+        "question": {
+          "ro": "Ce e AEO?"
+        },
+        "answer": {
+          "ro": "Optimizarea pentru motoarele de răspuns AI: ChatGPT, Gemini, Perplexity."
+        }
+      },
+      {
+        "question": {
+          "ro": "În cât timp vin rezultatele?"
+        },
+        "answer": {
+          "ro": "Primele semnale în 1–2 luni, rezultate stabile în 3–6 luni."
+        }
+      },
+      {
+        "question": {
+          "ro": "Garantați locul 1?"
+        },
+        "answer": {
+          "ro": "Nu, nimeni serios nu poate. Garantăm munca, transparența și rapoartele."
+        }
+      }
+    ]
+  },
+  {
+    "key": "raportare",
+    "slug_ro": "raportare-ai",
+    "name": {
+      "ro": "Raportare & AI"
+    },
+    "tint": "yellow",
+    "icon": "calendar",
+    "visual": "report",
+    "memoji": "fist",
+    "tag": {
+      "ro": "Decizii pe cifre"
+    },
+    "menu_label": {
+      "ro": "Date & automatizări"
+    },
+    "headline": {
+      "ro": "Cifre clare, *fără să le cauți*"
+    },
+    "lead": {
+      "ro": "Dashboard live și raport lunar generat cu AI: cât ai investit, câte cereri, cât te costă un client și ce facem mai departe."
+    },
+    "facts": [
+      {
+        "ro": "Un singur ecran pentru toate canalele"
+      },
+      {
+        "ro": "Concluzii scrise pe înțeles"
+      }
+    ],
+    "stickers": [
+      {
+        "ro": "Dashboard live 📊"
+      },
+      {
+        "ro": "Afli imediat 🔔"
+      }
+    ],
+    "card_title": {
+      "ro": "Raportare & AI"
+    },
+    "card_text": {
+      "ro": "Dashboard live și raport lunar cu concluzii și recomandări."
+    },
+    "card_items": [
+      {
+        "ro": "Tracking unificat"
+      },
+      {
+        "ro": "Dashboard live"
+      },
+      {
+        "ro": "Raport lunar AI"
+      },
+      {
+        "ro": "Alerte automate"
+      }
+    ],
+    "steps_title": {
+      "ro": "Cum ajung *cifrele la tine*"
+    },
+    "steps": [
+      {
+        "title": {
+          "ro": "Tracking unificat"
+        },
+        "text": {
+          "ro": "GA4, pixeli, apeluri și CRM, conectate. Toate datele vin din același loc."
+        }
+      },
+      {
+        "title": {
+          "ro": "Dashboard live"
+        },
+        "text": {
+          "ro": "Toate canalele într-un singur ecran. Îl deschizi și de pe telefon."
+        }
+      },
+      {
+        "title": {
+          "ro": "Raport lunar AI"
+        },
+        "text": {
+          "ro": "Concluzii și recomandări scrise clar. Știi ce a mers și ce urmează."
+        }
+      },
+      {
+        "title": {
+          "ro": "KPI pe business"
+        },
+        "text": {
+          "ro": "Cost per cerere, per client, ROAS. Cifre legate de vânzări, nu de afișări."
+        }
+      },
+      {
+        "title": {
+          "ro": "Alerte automate"
+        },
+        "text": {
+          "ro": "Afli imediat când ceva scade. Nu aștepți sfârșitul lunii."
+        }
+      },
+      {
+        "title": {
+          "ro": "Automatizări"
+        },
+        "text": {
+          "ro": "Fluxuri Make + AI care economisesc ore pe lună. Datele se adună singure."
+        }
+      }
+    ],
+    "formats_eyebrow": {
+      "ro": "Cu ce lucrăm"
+    },
+    "formats_title": {
+      "ro": "Datele tale, *la un loc*"
+    },
+    "formats_lead": {
+      "ro": "Conectăm Google Ads, Meta, TikTok, GA4, Google Business, Kommo și altele."
+    },
+    "formats": [
+      {
+        "icon": "chart",
+        "name": {
+          "ro": "Looker Studio"
+        },
+        "text": {
+          "ro": "Rapoarte vizuale, ușor de citit."
+        }
+      },
+      {
+        "icon": "users",
+        "name": {
+          "ro": "GA4"
+        },
+        "text": {
+          "ro": "Ce fac oamenii pe site-ul tău."
+        }
+      },
+      {
+        "icon": "gauge",
+        "name": {
+          "ro": "Dashboard live"
+        },
+        "text": {
+          "ro": "Cifrele la zi, într-un singur ecran."
+        }
+      },
+      {
+        "icon": "file",
+        "name": {
+          "ro": "Raport AI"
+        },
+        "text": {
+          "ro": "Concluzii scrise în cuvinte simple."
+        }
+      },
+      {
+        "icon": "zap",
+        "name": {
+          "ro": "Automatizări Make"
+        },
+        "text": {
+          "ro": "Datele se mută singure între aplicații."
+        }
+      }
+    ],
+    "problems": [
+      {
+        "problem": {
+          "ro": "Datele sunt împrăștiate în cinci platforme."
+        },
+        "title": {
+          "ro": "Un singur ecran"
+        },
+        "text": {
+          "ro": "Reclamele, site-ul, apelurile și CRM-ul stau la un loc."
+        }
+      },
+      {
+        "problem": {
+          "ro": "Raportul vine târziu și nimeni nu-l înțelege."
+        },
+        "title": {
+          "ro": "Raport pe înțeles"
+        },
+        "text": {
+          "ro": "Vine în fiecare lună, cu concluzii și pașii următori."
+        }
+      },
+      {
+        "problem": {
+          "ro": "Iei decizii de buget „după senzație”."
+        },
+        "title": {
+          "ro": "Decizii pe cifre"
+        },
+        "text": {
+          "ro": "Vezi cât te costă o cerere și un client pe fiecare canal."
+        }
+      }
+    ],
+    "stages": [
+      {
+        "title": {
+          "ro": "Audit tracking"
+        },
+        "time": {
+          "ro": "2–3 zile"
+        },
+        "points": {
+          "ro": "Verificăm ce se măsoară\nGăsim ce lipsește\nAlegem indicatorii"
+        }
+      },
+      {
+        "title": {
+          "ro": "Setup dashboard"
+        },
+        "time": {
+          "ro": "5–7 zile"
+        },
+        "points": {
+          "ro": "Conectăm sursele\nConstruim ecranul\nÎl verificăm cu tine"
+        }
+      },
+      {
+        "title": {
+          "ro": "Automatizare raport"
+        },
+        "time": {
+          "ro": "3–5 zile"
+        },
+        "points": {
+          "ro": "Raport generat cu AI\nAlerte automate\nFluxuri Make"
+        }
+      },
+      {
+        "title": {
+          "ro": "Raport lunar"
+        },
+        "time": {
+          "ro": "continuu"
+        },
+        "points": {
+          "ro": "Concluzii\nRecomandări\nPașii următori"
+        }
+      }
+    ],
+    "reasons": [],
+    "field_placeholder": {
+      "ro": "Exemplu: magazin online"
+    },
+    "position": 5,
+    "case": "dent-wolf",
+    "cases": [
+      "dent-wolf",
+      "eurocons",
+      "bona-nanny"
+    ],
+    "faqs": [
+      {
+        "question": {
+          "ro": "Ce surse puteți conecta?"
+        },
+        "answer": {
+          "ro": "Google Ads, Meta, TikTok, GA4, Google Business, Kommo și altele."
+        }
+      },
+      {
+        "question": {
+          "ro": "Pot vedea datele oricând?"
+        },
+        "answer": {
+          "ro": "Da, dashboard-ul e live și se deschide și de pe telefon."
+        }
+      },
+      {
+        "question": {
+          "ro": "Datele mele sunt în siguranță?"
+        },
+        "answer": {
+          "ro": "Datele rămân în conturile tale; AI-ul doar le sintetizează."
+        }
+      }
+    ]
+  }
+]

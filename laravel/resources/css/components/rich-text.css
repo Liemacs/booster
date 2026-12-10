@@ -1,0 +1,126 @@
+/*
+ * Rich text — content written with <x-forms.rich-editor> and shown with
+ * <x-data-display.rich-text>: the same look while editing and reading.
+ * Only the elements the editor schema allows are styled.
+ */
+.rich-text {
+    overflow-wrap: anywhere;
+    line-height: 1.65;
+
+    & > * + * {
+        margin-top: 0.75em;
+    }
+
+    & > :first-child {
+        margin-top: 0;
+    }
+
+    & h2 {
+        margin-top: 1.4em;
+        font-size: 1.25rem;
+        font-weight: var(--font-weight-semibold);
+        line-height: 1.3;
+        letter-spacing: -0.01em;
+    }
+
+    & h3 {
+        margin-top: 1.2em;
+        font-size: 1.0625rem;
+        font-weight: var(--font-weight-semibold);
+        line-height: 1.35;
+    }
+
+    & strong {
+        font-weight: var(--font-weight-semibold);
+    }
+
+    & ul {
+        padding-inline-start: 1.4em;
+        list-style: disc;
+    }
+
+    & ol {
+        padding-inline-start: 1.5em;
+        list-style: decimal;
+    }
+
+    & li + li {
+        margin-top: 0.25em;
+    }
+
+    & li > p {
+        margin: 0;
+    }
+
+    & li::marker {
+        color: var(--muted-foreground);
+    }
+
+    & blockquote {
+        padding-inline-start: 1em;
+        border-inline-start: 3px solid var(--border);
+        color: var(--muted-foreground);
+    }
+
+    & a {
+        color: var(--primary-ink);
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 3px;
+    }
+
+    & code {
+        padding: 0.1em 0.35em;
+        border-radius: var(--radius-xs);
+        background: var(--subtle);
+        font-family: var(--font-mono);
+        font-size: 0.875em;
+    }
+
+    & pre {
+        overflow-x: auto;
+        padding: 0.75em 1em;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        background: var(--muted);
+        font-family: var(--font-mono);
+        font-size: 0.8125rem;
+        line-height: 1.55;
+
+        & code {
+            padding: 0;
+            background: none;
+            font-size: inherit;
+        }
+    }
+
+    & hr {
+        margin-block: 1.5em;
+        border: 0;
+        border-top: 1px solid var(--border);
+    }
+
+    & img {
+        max-width: 100%;
+        height: auto;
+        border-radius: var(--radius-md);
+    }
+}
+
+/* While editing (ProseMirror). */
+.rich-text.ProseMirror {
+    outline: none;
+
+    & p.is-editor-empty:first-child::before {
+        content: attr(data-placeholder);
+        float: inline-start;
+        height: 0;
+        color: var(--muted-foreground);
+        pointer-events: none;
+    }
+
+    & img.ProseMirror-selectednode {
+        outline: 2px solid var(--ring);
+        outline-offset: 2px;
+    }
+}
