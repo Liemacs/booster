@@ -3,12 +3,11 @@
   "configurations": [
     {
       "name": "booster",
-      "runtimeExecutable": "python3",
+      "runtimeExecutable": "bash",
       "runtimeArgs": [
-        "serve.py",
-        "8090"
+        "laravel/scripts/serve.sh"
       ],
-      "port": 8090
+      "port": 8000
     }
   ]
 }
