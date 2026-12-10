@@ -28,6 +28,9 @@ final class ContactMessageReceived extends Mailable implements ShouldQueue
     /** @var list<int> pauza dintre încercări, în secunde */
     public array $backoff = [60, 300];
 
+    /** Ora din email e cea de la Chișinău, oricare ar fi fusul serverului. */
+    private const string TIMEZONE = 'Europe/Chisinau';
+
     public function __construct(public readonly ContactMessage $contactMessage)
     {
         $this->locale(Locales::default());
@@ -46,9 +49,40 @@ final class ContactMessageReceived extends Mailable implements ShouldQueue
 
     public function content(): Content
     {
+        $message = $this->contactMessage;
+
         return new Content(markdown: 'mail.contact-message', with: [
-            'contactMessage' => $this->contactMessage,
+            'contactMessage' => $message,
+            'name' => preg_replace('/\s+/', ' ', trim($message->name)),
+            'date' => $message->created_at?->timezone(self::TIMEZONE)->format('d.m.Y, H:i') ?? '',
+            'rows' => $this->rows(),
             'url' => route('messages'),
         ]);
+    }
+
+    /**
+     * Datele de contact și răspunsurile, pentru tabelul din email. Telefonul și emailul au link,
+     * ca destinatarul să poată suna sau scrie dintr-o atingere.
+     *
+     * @return list<array{label: string, value: string, url: string|null}>
+     */
+    private function rows(): array
+    {
+        $message = $this->contactMessage;
+        $rows = [['label' => __('front.contact.name'), 'value' => $message->name, 'url' => null]];
+
+        if (filled($message->phone)) {
+            $rows[] = ['label' => __('front.contact.phone'), 'value' => $message->phone, 'url' => 'tel:'.preg_replace('/[^\d+]/', '', $message->phone)];
+        }
+
+        if (filled($message->email)) {
+            $rows[] = ['label' => __('front.contact.email'), 'value' => $message->email, 'url' => 'mailto:'.$message->email];
+        }
+
+        foreach ($message->answers() as $label => $value) {
+            $rows[] = ['label' => $label, 'value' => $value, 'url' => null];
+        }
+
+        return $rows;
     }
 }

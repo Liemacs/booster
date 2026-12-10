@@ -7,4 +7,5 @@
 @import './site/tokens.css';
 @import './site/base.css';
 @import './site/components.css';
+@import './site/forms.css';
 @import './site/a11y.css';

@@ -1,36 +1,23 @@
-{{-- Emailul către destinatarul din setări: un mesaj nou din formularul de contact. Tot ce a scris vizitatorul iese cu escape. --}}
+{{--
+    Emailul către destinatarul din setări: un mesaj nou din formularul de contact. Ce a scris vizitatorul
+    iese cu escape și nu trece prin Markdown (titlul în HTML, x-mail::fields, x-mail::quote).
+--}}
 <x-mail::message>
-# {{ __('front.contact.mail.heading') }}
+<p class="eyebrow">{{ __('front.contact.mail.eyebrow') }}</p>
 
-@if ($contactMessage->reason)
-**{{ __('front.contact.reason') }}:** {{ $contactMessage->reason }}
+<h1>{{ __('front.contact.mail.heading', ['name' => $name]) }}</h1>
+
+<p class="lead">{{ __('front.contact.mail.lead', ['date' => $date]) }}</p>
+
+<x-mail::fields :rows="$rows" />
+
+@if (filled($contactMessage->message))
+<x-mail::quote :label="__('front.contact.message')" :text="$contactMessage->message" />
+
 @endif
-
-**{{ __('front.contact.name') }}:** {{ $contactMessage->name }}
-
-@if ($contactMessage->email)
-**{{ __('front.contact.email') }}:** {{ $contactMessage->email }}
-
-@endif
-@if ($contactMessage->phone)
-**{{ __('front.contact.phone') }}:** {{ $contactMessage->phone }}
-@endif
-
-@foreach ($contactMessage->answers() as $label => $value)
-**{{ $label }}:** {{ $value }}
-
-@endforeach
-@if ($contactMessage->message)
-**{{ __('front.contact.message') }}:**
-
-<x-mail::panel>
-{{ $contactMessage->message }}
-</x-mail::panel>
-@endif
-
 <x-mail::button :url="$url">
 {{ __('front.contact.mail.open') }}
 </x-mail::button>
 
-{{ __('front.contact.mail.reply_hint') }}
+<p class="note">{{ __('front.contact.mail.reply_hint') }}@if ($contactMessage->email) {{ __('front.contact.mail.reply_email', ['email' => $contactMessage->email]) }}@endif</p>
 </x-mail::message>

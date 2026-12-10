@@ -185,6 +185,12 @@ return [
         'submit' => 'Trimite pe WhatsApp',
         'sent' => 'Mesajul s-a deschis în WhatsApp. L-am salvat și la noi.',
         'failed' => 'Mesajul s-a deschis în WhatsApp, dar nu l-am putut salva la noi. Trimite-l de acolo sau încearcă din nou.',
+        'dialog' => [
+            'open' => 'Scrie-ne un mesaj',
+            'title' => 'Scrie-ne',
+            'lead' => 'Lasă numele, telefonul și ce ai nevoie. Mesajul se deschide în WhatsApp și ajunge la noi și pe email.',
+            'close' => 'Închide',
+        ],
         'trap' => 'Lasă necompletat',
         'reason' => 'Subiect',
         'answers' => ['service' => 'Serviciul', 'business' => 'Afacerea', 'website' => 'Website sau Instagram', 'needs' => 'Vrea să îmbunătățească', 'budget' => 'Buget lunar'],
@@ -210,9 +216,13 @@ return [
         ],
         'mail' => [
             'subject' => 'Mesaj nou de pe site: :name',
-            'heading' => 'Un mesaj nou de pe site',
+            'eyebrow' => 'Mesaj nou de pe booster.md',
+            'heading' => ':name vrea să discutăm',
+            'lead' => 'Trimis prin formularul de pe site pe :date. Mai jos e tot ce a completat.',
+            'date' => 'Trimis',
             'open' => 'Deschide mesajele',
             'reply_hint' => 'Vizitatorul a continuat conversația și pe WhatsApp.',
+            'reply_email' => 'Răspunsul la acest email ajunge direct la :email.',
         ],
     ],
 

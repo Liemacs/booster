@@ -1405,6 +1405,7 @@
 .cookie-btn:focus-visible,
 .cookie-link:focus-visible,
 .cookie-dialog__close:focus-visible,
+.form-dialog__close:focus-visible,
 .site-footer__cookies:focus-visible {
     outline: 2px solid var(--brand-orange);
     outline-offset: 3px;
@@ -1465,7 +1466,8 @@
     letter-spacing: -0.02em;
 }
 
-.cookie-dialog__close {
+.cookie-dialog__close,
+.form-dialog__close {
     display: grid;
     flex: none;
     place-items: center;
@@ -1479,7 +1481,8 @@
     transition: background-color var(--duration) var(--ease);
 }
 
-.cookie-dialog__close:hover {
+.cookie-dialog__close:hover,
+.form-dialog__close:hover {
     background-color: var(--tint-peach);
 }
 

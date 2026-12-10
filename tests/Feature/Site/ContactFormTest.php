@@ -121,4 +121,44 @@ class ContactFormTest extends SiteTestCase
         $this->assertStringNotContainsString('<script>alert(1)</script>', $html);
         $this->assertStringNotContainsString('<b>Ana</b>', $html);
     }
+
+    public function test_the_email_is_styled_and_markdown_in_the_message_stays_plain_text(): void
+    {
+        $message = ContactMessage::query()->create([
+            'name' => 'Ion *Popescu*', 'phone' => '+373 69 123 456', 'email' => 'ion@exemplu.md',
+            'message' => "Rândul unu\n\n[apasă aici](https://rau.example) **gras**", 'locale' => 'ro',
+        ]);
+        $html = (new ContactMessageReceived($message))->render();
+
+        // Brandul: logo-ul PNG de pe site, butonul portocaliu, datele în tabel cu linkuri de apel și email.
+        $this->assertStringContainsString(rtrim(config('app.url'), '/').'/mail/logo-booster.png', $html);
+        $this->assertStringContainsString('background-color: #ff7f02', $html);
+        $this->assertStringContainsString('href="tel:+37369123456"', $html);
+        $this->assertStringContainsString('href="mailto:ion@exemplu.md"', $html);
+        $this->assertStringContainsString('Ion *Popescu* vrea să discutăm', $html);
+
+        // Ce a scris vizitatorul nu devine link sau formatare.
+        $this->assertStringContainsString('Rândul unu<br><br>[apasă aici](https://rau.example) **gras**', $html);
+        $this->assertStringNotContainsString('href="https://rau.example"', $html);
+        $this->assertStringNotContainsString('<strong>gras</strong>', $html);
+        $this->assertStringNotContainsString('<em>Popescu</em>', $html);
+    }
+
+    public function test_the_floating_button_opens_the_short_form_and_falls_back_to_the_contact_page(): void
+    {
+        $response = $this->get('/ro')->assertOk();
+
+        $response->assertSee('data-contact-open', false)
+            ->assertSee('href="'.url('/ro/contact').'#contact"', false)
+            ->assertSee('<dialog class="form-dialog" id="contact-dialog"', false);
+
+        // Formularul scurt: nume, telefon, mesaj și acordul, fără câmpurile celui mare.
+        $dialog = str($response->getContent())->after('id="contact-dialog"')->before('</dialog>')->toString();
+        $this->assertStringContainsString('name="name"', $dialog);
+        $this->assertStringContainsString('name="phone"', $dialog);
+        $this->assertStringContainsString('name="message"', $dialog);
+        $this->assertStringContainsString('name="consent"', $dialog);
+        $this->assertStringNotContainsString('name="email"', $dialog);
+        $this->assertStringNotContainsString('name="website"', $dialog);
+    }
 }

@@ -185,6 +185,12 @@ return [
         'submit' => 'Send on WhatsApp',
         'sent' => 'Your message opened in WhatsApp. We saved it on our side too.',
         'failed' => 'Your message opened in WhatsApp, but we could not save it on our side. Send it from there or try again.',
+        'dialog' => [
+            'open' => 'Send us a message',
+            'title' => 'Write to us',
+            'lead' => 'Leave your name, phone and what you need. The message opens in WhatsApp and reaches us by email too.',
+            'close' => 'Close',
+        ],
         'trap' => 'Leave empty',
         'reason' => 'Subject',
         'answers' => ['service' => 'Service', 'business' => 'Business', 'website' => 'Website or Instagram', 'needs' => 'Wants to improve', 'budget' => 'Monthly budget'],
@@ -210,9 +216,13 @@ return [
         ],
         'mail' => [
             'subject' => 'New message from the site: :name',
-            'heading' => 'A new message from the site',
+            'eyebrow' => 'New message from booster.md',
+            'heading' => ':name wants to talk',
+            'lead' => 'Sent through the website form on :date. Everything they filled in is below.',
+            'date' => 'Sent',
             'open' => 'Open messages',
             'reply_hint' => 'The visitor also continued the conversation on WhatsApp.',
+            'reply_email' => 'Replying to this email goes straight to :email.',
         ],
     ],
 

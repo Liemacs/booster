@@ -1,4 +1,4 @@
-{{-- Subsolul: firma, serviciile, paginile, contactul și rândul cu politicile și limbile. Butonul plutitor WhatsApp. --}}
+{{-- Subsolul: firma, serviciile, paginile, contactul și rândul cu politicile și limbile. Butonul plutitor și fereastra cu formularul scurt. --}}
 @php
     $company = $chrome['company'];
     $page = static fn (string $key): ?array => collect($chrome['menu'])->firstWhere('key', $key);
@@ -51,6 +51,20 @@
     </div>
 </footer>
 
-<a class="whatsapp-float" href="{{ $chrome['whatsapp'] }}" target="_blank" rel="noopener" aria-label="{{ __('front.whatsapp_write') }}">
+{{-- Butonul plutitor deschide formularul scurt (site.js); fără JavaScript duce la formularul de pe pagina de contact. --}}
+<a class="whatsapp-float" href="{{ $page('contact')['url'] ?? $chrome['home'] }}#contact" data-contact-open aria-haspopup="dialog" aria-controls="contact-dialog" aria-label="{{ __('front.contact.dialog.open') }}">
     <x-site.icon name="whatsapp" :size="32" />
 </a>
+
+<dialog class="form-dialog" id="contact-dialog" aria-labelledby="contact-dialog-title" data-contact-dialog>
+    <div class="form-dialog__head">
+        <div>
+            <h2 class="form-dialog__title" id="contact-dialog-title">{{ __('front.contact.dialog.title') }}</h2>
+            <p class="form-dialog__lead">{{ __('front.contact.dialog.lead') }}</p>
+        </div>
+        <button class="form-dialog__close" type="button" data-contact-close aria-label="{{ __('front.contact.dialog.close') }}">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+    </div>
+    <x-site.contact-form quick />
+</dialog>

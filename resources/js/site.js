@@ -15,6 +15,25 @@ const each = (selector, start) => document.querySelectorAll(selector).forEach(st
 each('[data-lang-menu]', initLangMenu);
 each('.site-header', initSiteMenu);
 
+// Butonul din colțul din dreapta jos deschide formularul scurt într-o fereastră (formularul pornește
+// singur, prin contact.js, când devine vizibil). Fără JavaScript, linkul duce la pagina de contact.
+const contactDialog = document.querySelector('[data-contact-dialog]');
+if (contactDialog?.showModal) {
+  // Se închide la un clic pe fundal, dar nu și când selectarea textului începută în fereastră se termină afară.
+  let pressedBackdrop = false;
+  contactDialog.addEventListener('pointerdown', event => {
+    pressedBackdrop = event.target === contactDialog;
+  });
+  document.addEventListener('click', event => {
+    if (event.target.closest('[data-contact-open]')) {
+      event.preventDefault();
+      if (!contactDialog.open) contactDialog.showModal();
+    } else if (event.target.closest('[data-contact-close]') || (pressedBackdrop && event.target === contactDialog)) {
+      contactDialog.close();
+    }
+  });
+}
+
 /** Rulează după prima afișare, când browserul e liber. */
 const idle = callback => ('requestIdleCallback' in window ? requestIdleCallback(callback, { timeout: 1200 }) : setTimeout(callback, 200));
 

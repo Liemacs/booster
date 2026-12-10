@@ -1,0 +1,232 @@
+/*
+ * Formularul de contact, pe orice pagină: cel mare (contact), cel scurt (servicii) și fereastra
+ * deschisă de butonul din colțul din dreapta jos (site.js). Mesajele de stare stau în a11y.css,
+ * opțiunile (.chip) în components.css.
+ */
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding: clamp(24px, 1rem + 2.5vw, 48px);
+    border-radius: var(--r-box);
+    background-color: var(--surface-white);
+    box-shadow: var(--shadow-card);
+}
+
+.contact-form__group {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.contact-form__group legend {
+    margin-bottom: 12px;
+    padding: 0;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 24px;
+}
+
+.contact-form__optional {
+    font-weight: 400;
+    color: var(--ink-muted);
+}
+
+.contact-form__options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.contact-form__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.contact-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 24px;
+}
+
+/* Câmpuri pline, pe crem, care se aprind portocaliu când scrii în ele */
+.contact-field input,
+.contact-field textarea {
+    width: 100%;
+    min-height: 56px;
+    padding: 14px 18px;
+    border: 1px solid transparent;
+    border-radius: 14px;
+    background-color: var(--surface-page);
+    font: inherit;
+    font-weight: 400;
+    color: var(--ink);
+    transition:
+        border-color var(--duration) var(--ease),
+        background-color var(--duration) var(--ease),
+        box-shadow var(--duration) var(--ease);
+}
+
+.contact-field textarea {
+    min-height: 132px;
+    resize: vertical;
+}
+
+.contact-field input::placeholder,
+.contact-field textarea::placeholder {
+    color: rgba(32, 32, 32, 0.4);
+}
+
+.contact-field input:focus-visible,
+.contact-field textarea:focus-visible {
+    outline: none;
+    border-color: var(--brand-orange);
+    background-color: var(--surface-white);
+    box-shadow: 0 0 0 4px rgba(255, 127, 2, 0.12);
+}
+
+/* Acordul pentru date: bifa portocalie, obligatorie înainte de trimitere */
+.contact-consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--ink-muted);
+    cursor: pointer;
+}
+
+.contact-consent input {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    margin: 1px 0 0;
+    border: 1.5px solid rgba(32, 32, 32, 0.25);
+    border-radius: 7px;
+    background: var(--surface-white) center / 14px no-repeat;
+    cursor: pointer;
+    appearance: none;
+    transition:
+        background-color var(--duration) var(--ease),
+        border-color var(--duration) var(--ease);
+}
+
+.contact-consent input:hover {
+    border-color: var(--brand-orange);
+}
+
+.contact-consent input:checked {
+    border-color: var(--brand-orange);
+    background-color: var(--brand-orange);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+}
+
+.contact-consent input:focus-visible {
+    outline: 2px solid var(--brand-orange);
+    outline-offset: 2px;
+}
+
+.contact-form__send {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 24px;
+}
+
+/* -----------------------------------------------------------------------------
+ * Fereastra cu formularul scurt: dialogul nativ (<dialog>), centrat peste pagină
+ * -------------------------------------------------------------------------- */
+
+.form-dialog {
+    width: min(560px, 100vw - 32px);
+    max-height: calc(100dvh - 32px);
+    padding: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 0;
+    border-radius: var(--r-box);
+    background-color: var(--surface-white);
+    color: var(--ink);
+    box-shadow: 0 40px 100px rgba(16, 18, 25, 0.3);
+}
+
+.form-dialog[open] {
+    animation: form-dialog-in 0.32s var(--ease);
+}
+
+.form-dialog::backdrop {
+    background-color: rgba(32, 32, 32, 0.45);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+}
+
+/* Pagina nu se derulează în spate cât fereastra e deschisă */
+html:has(.form-dialog[open]) {
+    overflow: hidden;
+}
+
+.form-dialog__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: clamp(24px, 1rem + 2vw, 36px) clamp(24px, 1rem + 2vw, 36px) 0;
+}
+
+.form-dialog__title {
+    font-size: clamp(1.5rem, 1.25rem + 0.8vw, 2rem);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+.form-dialog__lead {
+    margin-top: 8px;
+    font-size: 1rem;
+    line-height: 1.55;
+    color: var(--ink-muted);
+}
+
+.form-dialog .contact-form {
+    gap: 20px;
+    padding: 24px clamp(24px, 1rem + 2vw, 36px) clamp(24px, 1rem + 2vw, 36px);
+    border-radius: 0;
+    box-shadow: none;
+}
+
+@keyframes form-dialog-in {
+    from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.98);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .form-dialog[open] {
+        animation: none;
+    }
+}
+
+@media (max-width: 640px) {
+    .contact-form {
+        border-radius: var(--r-card);
+    }
+
+    .contact-form__grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .contact-form__send .btn {
+        width: 100%;
+    }
+
+    .form-dialog .contact-form {
+        border-radius: 0;
+    }
+}

@@ -56,7 +56,7 @@ class LoginTest extends TestCase
         $code = null;
 
         Notification::assertSentTo($user, LoginCodeNotification::class, function (LoginCodeNotification $notification) use ($user, &$code) {
-            preg_match('/\*\*(\d{6})\*\*/', implode(' ', $notification->toMail($user)->introLines), $found);
+            preg_match('/<span class="code">(\d{6})<\/span>/', implode(' ', $notification->toMail($user)->introLines), $found);
             $code = $found[1] ?? null;
 
             return true;

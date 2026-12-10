@@ -1,9 +1,10 @@
 {{--
-    Formularul de contact. Cu `service`, este cel scurt de pe paginile de serviciu. Continuă în WhatsApp
+    Formularul de contact. Cu `service`, este cel scurt de pe paginile de serviciu; cu `quick`, cel din fereastra
+    deschisă de butonul din colțul din dreapta jos (nume, telefon, mesaj). Continuă în WhatsApp
     (resources/js/site/contact.js), iar mesajul se păstrează și în admin; fără JavaScript, serverul îl salvează
     și duce vizitatorul în WhatsApp.
 --}}
-@props(['service' => null, 'needs' => [], 'budgets' => []])
+@props(['service' => null, 'quick' => false, 'needs' => [], 'budgets' => []])
 
 @php
     use Illuminate\Support\ViewErrorBag;
@@ -11,9 +12,11 @@
     // Auditul SEO redă pagina în afara unei cereri obișnuite: fără sesiune, deci fără erori.
     $errors ??= new ViewErrorBag;
     $locale = app()->getLocale();
-    $labels = $service
-        ? ['service', 'name', 'phone', 'business']
-        : ['name', 'phone', 'email', 'website', 'needs', 'message', 'budget'];
+    $labels = match (true) {
+        $service !== null => ['service', 'name', 'phone', 'business'],
+        $quick => ['name', 'phone', 'message'],
+        default => ['name', 'phone', 'email', 'website', 'needs', 'message', 'budget'],
+    };
     $texts = [
         'greeting' => __('front.contact.whatsapp.greeting'),
         'labels' => collect($labels)->mapWithKeys(fn (string $key): array => [$key => __('front.contact.whatsapp.'.$key)])->all(),
@@ -23,7 +26,7 @@
     ];
 @endphp
 
-<form class="contact-form" action="{{ route("site.$locale.contact.send") }}" method="post" data-contact-form data-reveal
+<form class="contact-form" action="{{ route("site.$locale.contact.send") }}" method="post" data-contact-form @unless ($quick) data-reveal @endunless
       data-whatsapp="{{ \App\Site\SiteUrl::whatsapp() }}" data-texts="{{ json_encode($texts, JSON_UNESCAPED_UNICODE) }}">
     @csrf
     <input type="hidden" name="started" value="{{ \App\Http\Requests\Site\ContactRequest::startedToken() }}">
@@ -49,7 +52,7 @@
         <x-site.field name="name" :label="__('front.contact.name')" :placeholder="__('front.contact.name_placeholder')" autocomplete="name" maxlength="120" />
         <x-site.field name="phone" type="tel" :label="__('front.contact.phone')" placeholder="+373 …" autocomplete="tel" inputmode="tel" maxlength="20"
                       pattern="\+?[\d\s\(\)\-]{6,20}" :title="__('front.contact.phone_hint')" />
-        @unless ($service)
+        @unless ($service || $quick)
             <x-site.field name="email" type="email" :label="__('front.contact.email')" optional placeholder="nume@firma.md" autocomplete="email" maxlength="160" />
             <x-site.field name="website" :label="__('front.contact.website')" optional placeholder="https://" inputmode="url" autocomplete="url" maxlength="160" />
         @endunless
@@ -58,7 +61,7 @@
     @if ($service)
         <x-site.field name="business" :label="__('front.contact.business')" :placeholder="$service->tr('field_placeholder')" maxlength="160" />
     @else
-        <x-site.field name="message" multiline :label="__('front.contact.message')" :placeholder="__('front.contact.message_placeholder')" maxlength="5000" />
+        <x-site.field name="message" multiline :rows="$quick ? 3 : 4" :label="__('front.contact.message')" :placeholder="__('front.contact.message_placeholder')" maxlength="5000" />
     @endif
 
     @if ($budgets)

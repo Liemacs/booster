@@ -10,6 +10,7 @@ use Illuminate\Contracts\Queue\ShouldBeEncrypted;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
+use Illuminate\Support\HtmlString;
 
 /**
  * Codul de șase cifre pentru al doilea pas al autentificării (sau pentru
@@ -45,7 +46,8 @@ final class LoginCodeNotification extends Notification implements ShouldBeEncryp
             // O adresă încă neconfirmată nu are un cont (și un nume) în spate.
             ->greeting(filled($notifiable->name ?? null) ? __('auth.mail.greeting', ['name' => $notifiable->name]) : __('auth.mail.greeting_plain'))
             ->line(__("$key.intro"))
-            ->line('**'.$this->code.'**')
+            // Codul mare, pe piersică (clasa .code din tema emailurilor); sunt doar cifre, dar ies tot cu escape.
+            ->line(new HtmlString('<span class="code">'.e($this->code).'</span>'))
             ->line(__('auth.mail.expires', ['minutes' => OneTimeCodes::MINUTES]))
             ->line(__("$key.outro"));
     }
