@@ -42,6 +42,8 @@ class SeoSettings extends SiteSettings
             Section::make(__('admin.seo.settings.measuring'), [
                 Field::text('seo__analytics_id')->max(30)->rules('nullable', 'regex:/^G-[A-Z0-9]{4,20}$/')->placeholder('G-XXXXXXXXXX')
                     ->label(__('admin.seo.settings.analytics'))->hint(__('admin.seo.settings.analytics_hint')),
+                Field::text('seo__gtm_id')->max(30)->rules('nullable', 'regex:/^GTM-[A-Z0-9]{4,12}$/')->placeholder('GTM-XXXXXXX')
+                    ->label(__('admin.seo.settings.gtm'))->hint(__('admin.seo.settings.gtm_hint')),
                 Field::text('seo__indexnow_key')->max(128)->rules('nullable', 'regex:/^[A-Za-z0-9\-]{8,128}$/')
                     ->label(__('admin.seo.settings.indexnow'))->hint(__('admin.seo.settings.indexnow_hint')),
             ]),

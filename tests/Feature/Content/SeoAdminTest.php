@@ -46,6 +46,7 @@ class SeoAdminTest extends SiteTestCase
             ->set('state.seo__google_verification', 'google-abc_123')
             ->set('state.seo__bing_verification', 'BING456')
             ->set('state.seo__analytics_id', 'G-ABC1234567')
+            ->set('state.seo__gtm_id', 'GTM-5R6PXR65')
             ->set('state.seo__indexnow_key', 'abcdef1234567890')
             ->set('state.contact__opening_hours', 'Mo-Fr 09:00-18:00; Sa 10:00-14:00')
             ->call('save')
@@ -55,6 +56,7 @@ class SeoAdminTest extends SiteTestCase
 
         $this->assertSame('google-abc_123', Settings::get('seo.google_verification'));
         $this->assertSame('G-ABC1234567', Settings::get('seo.analytics_id'));
+        $this->assertSame('GTM-5R6PXR65', Settings::get('seo.gtm_id'));
         $this->assertSame('abcdef1234567890', Settings::get('seo.indexnow_key'));
 
         // The public pages carry them: the verification tags, the analytics id for the script, the hours in the data.
@@ -62,7 +64,9 @@ class SeoAdminTest extends SiteTestCase
         $page->forceFill(['key' => Page::HOME, 'template' => 'home'])->save();
 
         $this->get('/ro')
-            ->assertSee('<html lang="ro" data-analytics="G-ABC1234567">', false)
+            // Scripturile Google le pornește analytics.js, doar după acordul pentru cookie-uri: în pagină stau doar ID-urile.
+            ->assertSee('<html lang="ro" data-analytics="G-ABC1234567" data-gtm="GTM-5R6PXR65">', false)
+            ->assertDontSee('googletagmanager.com/gtm.js', false)
             ->assertSee('<meta name="google-site-verification" content="google-abc_123">', false)
             ->assertSee('<meta name="msvalidate.01" content="BING456">', false)
             ->assertSee('"openingHours":["Mo-Fr 09:00-18:00","Sa 10:00-14:00"]', false);
@@ -71,10 +75,11 @@ class SeoAdminTest extends SiteTestCase
         Livewire::test(SeoSettings::class)
             ->set('state.seo__google_verification', '"><script>')
             ->set('state.seo__analytics_id', 'UA-123')
+            ->set('state.seo__gtm_id', 'GTM-"><b>')
             ->set('state.seo__indexnow_key', 'scurt')
             ->set('state.contact__opening_hours', 'luni-vineri 9-18')
             ->call('save')
-            ->assertHasErrors(['state.seo__google_verification', 'state.seo__analytics_id', 'state.seo__indexnow_key', 'state.contact__opening_hours']);
+            ->assertHasErrors(['state.seo__google_verification', 'state.seo__analytics_id', 'state.seo__gtm_id', 'state.seo__indexnow_key', 'state.contact__opening_hours']);
     }
 
     public function test_each_crawler_can_be_allowed_or_blocked(): void

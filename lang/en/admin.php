@@ -557,6 +557,8 @@ return [
             'measuring' => 'Measuring and notifying search engines',
             'analytics' => 'Google Analytics ID',
             'analytics_hint' => 'Like G-XXXXXXXXXX. The script loads only after the visitor accepts analytics cookies.',
+            'gtm' => 'Google Tag Manager',
+            'gtm_hint' => 'Like GTM-XXXXXXX. The container loads only after the visitor accepts analytics or marketing cookies; its tags receive the visitor\'s choice (Consent Mode).',
             'indexnow' => 'IndexNow key',
             'indexnow_hint' => 'On publishing, addresses are sent to Bing, Yandex and other engines. Without a key nothing is sent.',
             'structured' => 'Structured data',

@@ -9,7 +9,7 @@
     $editing = app(\App\Site\VisualEdit::class)->active();
 @endphp
 <!DOCTYPE html>
-<html lang="{{ app()->getLocale() }}"@if ($analytics = \App\Support\Settings::get('seo.analytics_id')) data-analytics="{{ $analytics }}"@endif>
+<html lang="{{ app()->getLocale() }}"@if ($analytics = \App\Support\Settings::get('seo.analytics_id')) data-analytics="{{ $analytics }}"@endif{!! ($gtm = \App\Support\Settings::get('seo.gtm_id')) ? ' data-gtm="'.e($gtm).'"' : '' !!}>
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">

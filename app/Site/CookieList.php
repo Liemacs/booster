@@ -29,6 +29,11 @@ final class CookieList
             $rows[] = ['name' => '_ga, _ga_*', 'type' => 'cookie_analytics', 'purpose' => 'analytics', 'duration' => __('front.cookies.durations.analytics')];
         }
 
+        // Google Tag Manager: cookie-urile vin de la etichetele din container, după acord.
+        if (Settings::get('seo.gtm_id')) {
+            $rows[] = ['name' => '_ga, _ga_*, _gcl_*', 'type' => 'cookie_analytics', 'purpose' => 'tag_manager', 'duration' => __('front.cookies.durations.analytics')];
+        }
+
         return array_map(static fn (array $row): array => [
             'name' => $row['name'],
             'type' => __('front.cookies.types.'.$row['type']),

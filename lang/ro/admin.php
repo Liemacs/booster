@@ -557,6 +557,8 @@ return [
             'measuring' => 'Măsurare și anunțarea motoarelor',
             'analytics' => 'ID Google Analytics',
             'analytics_hint' => 'De forma G-XXXXXXXXXX. Scriptul se încarcă doar după ce vizitatorul acceptă cookie-urile de analiză.',
+            'gtm' => 'Google Tag Manager',
+            'gtm_hint' => 'De forma GTM-XXXXXXX. Containerul se încarcă doar după acordul pentru cookie-urile de analiză sau de marketing; etichetele din el primesc alegerea vizitatorului (Consent Mode).',
             'indexnow' => 'Cheia IndexNow',
             'indexnow_hint' => 'La publicare, adresele se trimit automat către Bing, Yandex și alte motoare. Fără cheie nu se trimite nimic.',
             'structured' => 'Date structurate',

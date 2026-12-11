@@ -244,6 +244,7 @@ return [
             'xsrf' => 'Apără formularul de trimiteri făcute în numele tău.',
             'consent' => 'Ține minte alegerea ta despre cookie-uri.',
             'analytics' => 'Google Analytics: cum este folosit site-ul. Doar după acord.',
+            'tag_manager' => 'Google Tag Manager: măsurarea vizitelor și, cu acordul pentru marketing, a reclamelor. Doar după acord.',
         ],
         'durations' => ['analytics' => 'cel mult 2 ani'],
         'days' => ':count zi|:count zile|:count de zile',

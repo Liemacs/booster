@@ -71,11 +71,13 @@ final class SecurityHeaders
             'default-src' => ["'self'"],
             'script-src' => $script,
             'style-src' => ["'self'", "'unsafe-inline'", $cdn, $hot],
-            'img-src' => ["'self'", $app, $cdn, 'data:', 'blob:', 'https://www.google-analytics.com', 'https://*.google-analytics.com', 'https://www.googletagmanager.com'],
+            // Google Analytics și Tag Manager (doar după acordul pentru cookie-uri, resources/js/site/analytics.js).
+            'img-src' => ["'self'", $app, $cdn, 'data:', 'blob:', 'https://www.google-analytics.com', 'https://*.google-analytics.com', 'https://*.googletagmanager.com', 'https://*.google.com', 'https://*.doubleclick.net'],
             'font-src' => ["'self'", 'data:', $cdn, $hot],
             'media-src' => ["'self'", $app],
-            'connect-src' => ["'self'", $cdn, 'https://challenges.cloudflare.com', 'https://*.google-analytics.com', 'https://*.analytics.google.com', 'https://www.googletagmanager.com', $hot, $hotWs],
-            'frame-src' => ['https://challenges.cloudflare.com'],
+            'connect-src' => ["'self'", $cdn, 'https://challenges.cloudflare.com', 'https://*.google-analytics.com', 'https://*.analytics.google.com', 'https://*.googletagmanager.com', 'https://*.google.com', 'https://*.doubleclick.net', $hot, $hotWs],
+            // Turnstile; Tag Manager pentru modul de previzualizare (Tag Assistant).
+            'frame-src' => ['https://challenges.cloudflare.com', 'https://*.googletagmanager.com', 'https://tagassistant.google.com'],
             'worker-src' => ["'self'", 'blob:'],
             'manifest-src' => ["'self'"],
             'object-src' => ["'none'"],

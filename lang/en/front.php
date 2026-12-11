@@ -244,6 +244,7 @@ return [
             'xsrf' => 'Protects the form from submissions made on your behalf.',
             'consent' => 'Remembers your cookie choice.',
             'analytics' => 'Google Analytics: how the site is used. Only after consent.',
+            'tag_manager' => 'Google Tag Manager: measuring visits and, with marketing consent, ads. Only after consent.',
         ],
         'durations' => ['analytics' => 'up to 2 years'],
         'days' => ':count day|:count days',
