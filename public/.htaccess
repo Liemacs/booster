@@ -11,6 +11,15 @@
     RewriteCond %{HTTP_HOST} ^www\. [NC]
     RewriteRule ^ https://booster.md%{REQUEST_URI} [L,R=301]
 
+    # Panoul de administrare: doar pe https. Subdomeniul are rădăcina în public/admin-host, o legătură
+    # spre acest folder (cPanel cere o rădăcină sub public_html/); pe site, calea aceea nu există.
+    RewriteCond %{HTTP_HOST} ^admin\.booster\.md$ [NC]
+    RewriteCond %{HTTPS} off
+    RewriteRule ^ https://admin.booster.md%{REQUEST_URI} [L,R=301]
+    RewriteCond %{HTTP_HOST} !^admin\. [NC]
+    RewriteCond %{REQUEST_URI} ^/admin-host(/|$) [NC]
+    RewriteRule ^ - [R=404,L]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]

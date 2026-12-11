@@ -10,6 +10,7 @@ use App\Dashboard\Tables\Actions\BulkAction;
 use App\Dashboard\Tables\Actions\RowAction;
 use App\Dashboard\Tables\DataTable;
 use App\Dashboard\Tables\Sources\TableSource;
+use App\Site\SiteUrl;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Gate;
 use Livewire\Attributes\Locked;
@@ -89,7 +90,7 @@ class ResourceTable extends DataTable
                 ->href(fn (array $row): string => route('resources.edit', ['resource' => $resource::key(), 'record' => $row['id']])),
             RowAction::make('view', __('admin.actions.view_on_site'))->icon('external-link')
                 ->visible(fn (array $row): bool => filled($row['public_path'] ?? null))
-                ->href(fn (array $row): string => url($row['public_path'])),
+                ->href(fn (array $row): string => SiteUrl::path($row['public_path'])),
             ...($editable ? [
                 RowAction::make('delete', __('admin.actions.delete'))->icon('trash')->danger()
                     ->confirm(

@@ -1,5 +1,6 @@
 <?php
 
+use App\Dashboard\Support\AdminArea;
 use App\Http\Middleware\EnsureAccountIsActive;
 use App\Http\Middleware\LogBotVisits;
 use App\Http\Middleware\PreventIndexing;
@@ -16,17 +17,35 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
-        web: __DIR__.'/../routes/web.php',
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
         then: function (): void {
-            // Panoul de administrare, sub prefixul din ADMIN_PATH, niciodată indexat.
-            Route::middleware(['web', PreventIndexing::class])
-                ->prefix(config('dashboard.path'))
-                ->group(base_path('routes/admin.php'));
+            $panel = AdminArea::domain();
+            // Cu panoul pe subdomeniu, site-ul răspunde doar pe domeniul lui (cel din APP_URL).
+            $site = $panel !== null ? parse_url((string) config('app.url'), PHP_URL_HOST) : null;
+            $onSite = static fn () => $site !== null ? Route::domain($site) : Route::middleware([]);
+
+            // Panoul de administrare, niciodată indexat: pe subdomeniul din ADMIN_DOMAIN sau sub prefixul
+            // din ADMIN_PATH. Se încarcă primul, ca pe subdomeniu adresele lui („/”) să câștige.
+            $admin = Route::middleware(['web', PreventIndexing::class]);
+            $panel !== null
+                ? $admin->domain($panel)->group(base_path('routes/admin.php'))
+                : $admin->prefix(config('dashboard.path'))->group(base_path('routes/admin.php'));
+
+            if ($panel !== null) {
+                // Editarea pe pagină salvează pe domeniul paginii editate (aceeași origine, aceeași sesiune).
+                $onSite()->middleware(['web', PreventIndexing::class, 'auth', 'account.active'])
+                    ->prefix('_admin/visual-edit')
+                    ->group(base_path('routes/admin/visual-edit.php'));
+
+                // Vechile adrese /admin/… de pe site nu duc nicăieri (404): adresa panoului nu se ghicește de pe site.
+            }
+
+            // Site-ul public.
+            $onSite()->middleware('web')->group(base_path('routes/web.php'));
 
             // robots.txt, sitemap-urile, llms.txt: citite de roboți, fără sesiune și fără cookie-uri.
-            Route::group([], base_path('routes/files.php'));
+            $onSite()->group(base_path('routes/files.php'));
         },
     )
     ->withMiddleware(function (Middleware $middleware): void {

@@ -48,6 +48,12 @@ final class SiteUrl
         return $path === null ? null : url($path);
     }
 
+    /** Adresa întreagă a unei căi de pe site („/ro/servicii”), pe domeniul site-ului (APP_URL), oricare ar fi gazda cererii. */
+    public static function path(string $path): string
+    {
+        return rtrim((string) config('app.url'), '/').'/'.ltrim($path, '/');
+    }
+
     /** Linkul WhatsApp al firmei, cu un mesaj deja scris dacă este dat. */
     public static function whatsapp(?string $message = null): string
     {

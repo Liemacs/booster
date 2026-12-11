@@ -1,6 +1,8 @@
 {{--
     Formularul de contact. Cu `service`, este cel scurt de pe paginile de serviciu; cu `quick`, cel din fereastra
-    deschisă de butonul din colțul din dreapta jos (nume, telefon, mesaj), care pleacă doar pe email. Celelalte continuă în WhatsApp
+    deschisă de butonul din colțul din dreapta jos (nume, telefon, mesaj). Aceste două pleacă doar pe email; după
+    trimitere, cel de serviciu arată confirmarea în locul câmpurilor (cel din fereastră, confirmarea ferestrei).
+    Formularul mare (pagina de contact) continuă în WhatsApp
     (resources/js/site/contact.js), iar mesajul se păstrează și în admin; fără JavaScript, serverul îl salvează
     și duce vizitatorul în WhatsApp.
 --}}
@@ -12,6 +14,7 @@
     // Auditul SEO redă pagina în afara unei cereri obișnuite: fără sesiune, deci fără erori.
     $errors ??= new ViewErrorBag;
     $locale = app()->getLocale();
+    $emailOnly = $quick || $service !== null;
     $labels = match (true) {
         $service !== null => ['service', 'name', 'phone', 'business'],
         $quick => ['name', 'phone', 'message'],
@@ -21,14 +24,14 @@
         'greeting' => __('front.contact.whatsapp.greeting'),
         'labels' => collect($labels)->mapWithKeys(fn (string $key): array => [$key => __('front.contact.whatsapp.'.$key)])->all(),
         'consent' => __('front.contact.errors.consent'),
-        'sent' => __($quick ? 'front.contact.dialog.sent' : 'front.contact.sent'),
-        'failed' => __($quick ? 'front.contact.dialog.failed' : 'front.contact.failed'),
+        'sent' => __($emailOnly ? 'front.contact.dialog.sent' : 'front.contact.sent'),
+        'failed' => __($emailOnly ? 'front.contact.dialog.failed' : 'front.contact.failed'),
         'sending' => __('front.contact.dialog.sending'),
     ];
 @endphp
 
 <form class="contact-form" action="{{ route("site.$locale.contact.send") }}" method="post" data-contact-form @unless ($quick) data-reveal @endunless
-      @if ($quick) data-channel="email" @else data-whatsapp="{{ \App\Site\SiteUrl::whatsapp() }}" @endif data-texts="{{ json_encode($texts, JSON_UNESCAPED_UNICODE) }}">
+      @if ($emailOnly) data-channel="email" @else data-whatsapp="{{ \App\Site\SiteUrl::whatsapp() }}" @endif data-texts="{{ json_encode($texts, JSON_UNESCAPED_UNICODE) }}">
     @csrf
     <input type="hidden" name="started" value="{{ \App\Http\Requests\Site\ContactRequest::startedToken() }}">
     <div class="contact-form__trap" aria-hidden="true">
@@ -37,7 +40,7 @@
     @if ($service)
         <input type="hidden" name="service" value="{{ $service->tr('name') }}">
     @endif
-    @if ($quick)
+    @if ($emailOnly)
         <input type="hidden" name="channel" value="email">
     @endif
 
@@ -90,7 +93,18 @@
     @endif
 
     <div class="contact-form__send">
-        <x-site.button>{{ __($quick ? 'front.contact.dialog.submit' : 'front.contact.submit') }}</x-site.button>
+        <x-site.button>{{ __($emailOnly ? 'front.contact.dialog.submit' : 'front.contact.submit') }}</x-site.button>
         <p class="contact-form__status" role="status" aria-live="polite" data-form-status @if ($errors->any()) data-state="error" @endif>{{ $errors->first('form') }}</p>
     </div>
+
+    @if ($emailOnly && ! $quick)
+        {{-- După trimitere: confirmarea mare, în locul câmpurilor (contact.js); „Trimite alt mesaj” readuce formularul. --}}
+        <div class="contact-form__done" data-form-done aria-live="polite"
+             data-title="{{ __('front.contact.dialog.done_title') }}" data-title-plain="{{ __('front.contact.dialog.done_title_plain') }}">
+            <span class="form-dialog__done-icon" aria-hidden="true"><x-site.icon name="check" :size="40" /></span>
+            <h3 class="form-dialog__done-title" tabindex="-1" data-form-done-title>{{ __('front.contact.dialog.done_title_plain') }}</h3>
+            <p class="form-dialog__done-text">{{ __('front.contact.dialog.done_text') }}</p>
+            <x-site.button type="button" variant="ghost" class="form-dialog__done-button" data-form-again>{{ __('front.contact.dialog.again') }}</x-site.button>
+        </div>
+    @endif
 </form>

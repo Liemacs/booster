@@ -198,6 +198,7 @@ return [
             'done_title_plain' => 'Mulțumim!',
             'done_text' => 'Mesajul tău a ajuns la noi. Te contactăm cât mai repede la numărul pe care ni l-ai lăsat.',
             'done_close' => 'Închide',
+            'again' => 'Trimite alt mesaj',
         ],
         'trap' => 'Lasă necompletat',
         'reason' => 'Subiect',

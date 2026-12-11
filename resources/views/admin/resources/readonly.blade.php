@@ -10,7 +10,7 @@
     <x-ui.page :$title :back="route('resources.index', ['resource' => $definition::key()])" :back-label="$definition::label('plural')">
         @if ($publicPath)
             <x-slot:actions>
-                <x-ui.button variant="outline" icon-trailing="external-link" :href="url($publicPath)" target="_blank" rel="noopener">{{ __('admin.actions.view_on_site') }}</x-ui.button>
+                <x-ui.button variant="outline" icon-trailing="external-link" :href="\App\Site\SiteUrl::path($publicPath)" target="_blank" rel="noopener">{{ __('admin.actions.view_on_site') }}</x-ui.button>
             </x-slot:actions>
         @endif
 

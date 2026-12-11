@@ -20,13 +20,17 @@ use Illuminate\Auth\Middleware\Authorize;
 |
 */
 
-$admin = trim((string) env('ADMIN_PATH', 'admin'), '/') ?: 'admin';
+// Panoul pe subdomeniul lui (ADMIN_DOMAIN, de ex. admin.booster.md): adresele încep de la rădăcină.
+// Altfel stă sub prefixul ADMIN_PATH de pe domeniul site-ului (App\Dashboard\Support\AdminArea).
+$domain = trim((string) env('ADMIN_DOMAIN', '')) ?: null;
+$admin = $domain !== null ? '' : (trim((string) env('ADMIN_PATH', 'admin'), '/') ?: 'admin');
+$at = static fn (string $path): string => '/'.ltrim(($admin === '' ? '' : "$admin/").$path, '/');
 
 // Un tip de conținut din admin (app/Admin/Resources): lista lui, curentă și pe paginile de adăugare / editare.
 $resource = static fn (string $key, string $label, string $icon, string $can): array => [
     'label' => $label, 'route' => ['resources.index', ['resource' => $key]], 'icon' => $icon,
     'description' => "admin.resources.$key.description", 'can' => $can, 'key' => "resources.$key",
-    'active' => ["/$admin/content/$key", "/$admin/content/$key/*"],
+    'active' => [$at("content/$key"), $at("content/$key/*")],
 ];
 
 return [
@@ -36,6 +40,12 @@ return [
     | „admin” → /admin/login, /admin/dashboard. Fără bare la capete.
     */
     'path' => $admin,
+
+    /*
+    | Subdomeniul panoului (ADMIN_DOMAIN în .env), de ex. „admin.booster.md”: panoul răspunde acolo
+    | de la rădăcină; pe site, /admin/… dă 404. Gol = panoul sub prefixul de mai sus.
+    */
+    'domain' => $domain,
 
     /*
     | Brand shown in the sidebar, the auth screens and the browser tab.

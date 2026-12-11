@@ -26,6 +26,7 @@
         <env name="APP_FALLBACK_LOCALE" value="en"/>
         <env name="APP_MAINTENANCE_DRIVER" value="file"/>
         <env name="ADMIN_PATH" value="admin"/>
+        <env name="ADMIN_DOMAIN" value=""/>
         <env name="DASHBOARD_DEMO" value="false"/>
         <env name="DASHBOARD_TIMEZONE" value="UTC"/>
         <env name="BCRYPT_ROUNDS" value="4"/>

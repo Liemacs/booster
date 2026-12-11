@@ -279,6 +279,24 @@ html:has(.form-dialog[open]) {
     }
 }
 
+/* Formularul de pe paginile de serviciu, după trimitere: confirmarea în locul câmpurilor */
+.contact-form__done {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    padding: clamp(8px, 1vw, 16px) 0;
+    text-align: center;
+}
+
+.contact-form[data-state='done'] > :not(.contact-form__done) {
+    display: none;
+}
+
+.contact-form[data-state='done'] .contact-form__done {
+    display: flex;
+    animation: form-done-in 0.4s var(--ease);
+}
+
 /* Cât timp pleacă mesajul, butonul așteaptă */
 .contact-form button[type='submit']:disabled {
     cursor: progress;
@@ -385,6 +403,7 @@ html:has(.form-dialog[open]) {
 @media (prefers-reduced-motion: reduce) {
     .form-dialog[open],
     .form-dialog[data-state='done'] .form-dialog__done,
+    .contact-form[data-state='done'] .contact-form__done,
     .form-dialog__done-icon {
         animation: none;
     }

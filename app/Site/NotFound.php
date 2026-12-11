@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Site;
 
+use App\Dashboard\Support\AdminArea;
 use App\Models\Redirect;
 use App\Support\Locales;
 use Illuminate\Http\Request;
@@ -27,9 +28,7 @@ final class NotFound
     /** Cererea este pentru site-ul public (nu pentru admin, Livewire sau un client care așteaptă JSON)? */
     public static function isPublic(Request $request): bool
     {
-        $admin = trim((string) config('dashboard.path'), '/');
-
-        return ! $request->expectsJson() && ! $request->is($admin, $admin.'/*', 'livewire/*', 'livewire-*');
+        return ! $request->expectsJson() && ! AdminArea::owns($request);
     }
 
     public static function response(Request $request): ?Response

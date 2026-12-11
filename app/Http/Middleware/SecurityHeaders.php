@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Middleware;
 
+use App\Dashboard\Support\AdminArea;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Vite;
@@ -105,8 +106,6 @@ final class SecurityHeaders
 
     private function isAdmin(Request $request): bool
     {
-        $prefix = trim((string) config('dashboard.path'), '/');
-
-        return $request->is($prefix, $prefix.'/*', 'livewire/*', 'livewire-*');
+        return AdminArea::owns($request);
     }
 }

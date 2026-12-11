@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Dashboard\Support\AdminArea;
 use App\Livewire\Profile;
 use App\Livewire\Users;
 use App\Models\User;
@@ -28,4 +29,4 @@ Route::middleware('can:viewAny,'.User::class)->group(function (): void {
 Route::get('/profile', Profile\Show::class)->name('profile');
 
 // Datele proprii se editează pe pagina de profil; intrarea din Setări duce acolo.
-Route::redirect('/settings/profile', '/'.config('dashboard.path').'/profile')->name('settings.profile');
+Route::redirect('/settings/profile', AdminArea::path('profile'))->name('settings.profile');

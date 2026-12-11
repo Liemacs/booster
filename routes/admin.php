@@ -3,8 +3,8 @@
 declare(strict_types=1);
 
 use App\Admin\Resources\Registry;
+use App\Dashboard\Support\AdminArea;
 use App\Enums\Permission;
-use App\Http\Controllers\Admin\VisualEditController;
 use App\Http\Controllers\Auth\LogoutController;
 use App\Livewire\Admin\BotVisits;
 use App\Livewire\Admin\ContactMessages;
@@ -41,7 +41,7 @@ Route::middleware('guest')->group(function (): void {
 Route::post('/logout', LogoutController::class)->middleware('auth')->name('logout');
 
 Route::middleware(['auth', 'account.active'])->group(function (): void {
-    Route::redirect('/', '/'.config('dashboard.path').'/dashboard')->name('admin.home');
+    Route::redirect('/', AdminArea::path('dashboard'))->name('admin.home');
     Route::get('/dashboard', Overview::class)->name('dashboard');
     require __DIR__.'/admin/accounts.php';
 
@@ -56,13 +56,12 @@ Route::middleware(['auth', 'account.active'])->group(function (): void {
         Route::get('/{record}/edit', ResourceEditor::class)->whereNumber('record')->name('edit');
     });
 
-    // Un text schimbat direct pe pagina site-ului (modul de editare, App\Site\VisualEdit).
-    Route::prefix('visual-edit')->name('visual-edit.')->middleware('can:'.Permission::ManageContent->value)->group(function (): void {
-        Route::post('/', [VisualEditController::class, 'text'])->name('save');
-        Route::post('/pick', [VisualEditController::class, 'pick'])->name('pick');
-        Route::post('/image', [VisualEditController::class, 'image'])->name('image');
-        Route::get('/media', [VisualEditController::class, 'media'])->name('media');
-    });
+    // Un text schimbat direct pe pagina site-ului (modul de editare, App\Site\VisualEdit). Cu panoul
+    // pe subdomeniu, aceste rute stau pe domeniul site-ului (bootstrap/app.php), ca salvarea să rămână
+    // pe aceeași origine cu pagina editată.
+    if (AdminArea::domain() === null) {
+        Route::prefix('visual-edit')->group(__DIR__.'/admin/visual-edit.php');
+    }
 
     Route::get('/messages', ContactMessages::class)->middleware('can:'.Permission::ViewMessages->value)->name('messages');
 
@@ -74,7 +73,7 @@ Route::middleware(['auth', 'account.active'])->group(function (): void {
     });
 
     // Aspectul interfeței este al fiecărui cont; setările site-ului cer dreptul lor.
-    Route::redirect('/settings', '/'.config('dashboard.path').'/settings/appearance')->name('settings');
+    Route::redirect('/settings', AdminArea::path('settings/appearance'))->name('settings');
     Route::prefix('settings')->name('settings.')->group(function (): void {
         Route::get('/appearance', Settings\Appearance::class)->name('appearance');
         Route::get('/site', SiteSettings::class)->middleware('can:'.Permission::ManageSettings->value)->name('site');

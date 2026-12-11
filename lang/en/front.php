@@ -198,6 +198,7 @@ return [
             'done_title_plain' => 'Thank you!',
             'done_text' => 'Your message reached us. We will get back to you soon at the number you left.',
             'done_close' => 'Close',
+            'again' => 'Send another message',
         ],
         'trap' => 'Leave empty',
         'reason' => 'Subject',

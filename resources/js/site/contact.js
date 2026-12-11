@@ -36,6 +36,13 @@ export function initContactForm(form) {
   const phone = form.elements.phone;
   const emailOnly = form.dataset.channel === 'email';
   const button = form.querySelector('button[type="submit"]');
+  const done = form.querySelector('[data-form-done]');
+
+  // „Trimite alt mesaj”: înapoi la câmpuri, goale.
+  form.querySelector('[data-form-again]')?.addEventListener('click', () => {
+    delete form.dataset.state;
+    form.elements.name?.focus();
+  });
   let request = null;
 
   phone?.addEventListener('input', () => {
@@ -92,7 +99,16 @@ export function initContactForm(form) {
           show('', '');
           // Fereastra arată confirmarea mare (site.js); în afara ei rămâne mesajul de sub buton.
           const shown = !form.dispatchEvent(new CustomEvent('contact:sent', { bubbles: true, cancelable: true, detail: { name } }));
-          if (!shown) show(texts.sent, 'sent');
+          if (!shown && done) {
+            // Confirmarea mare, în locul câmpurilor, cu prenumele celui care a scris.
+            const first = name.split(/\s+/)[0].slice(0, 30);
+            const title = done.querySelector('[data-form-done-title]');
+            title.textContent = first ? done.dataset.title.replace(':name', first) : done.dataset.titlePlain;
+            form.dataset.state = 'done';
+            title.focus();
+          } else if (!shown) {
+            show(texts.sent, 'sent');
+          }
         }
         return;
       }

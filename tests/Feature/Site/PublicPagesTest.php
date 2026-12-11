@@ -71,6 +71,10 @@ class PublicPagesTest extends SiteTestCase
             ->assertSee('Conturile sunt ale tale')
             ->assertSeeInOrder(['Cât buget îmi trebuie?', 'Pot începe cu un serviciu?'])
             ->assertSee('name="service" value="Publicitate plătită"', false)
+            // Formularul serviciului pleacă doar pe email, cu confirmarea pregătită în locul câmpurilor.
+            ->assertSee('name="channel" value="email"', false)
+            ->assertSee('data-form-done', false)
+            ->assertSee('Trimite mesajul')
             ->assertSee('Dent Wolf · Auto')
             ->assertSee('href="'.url('/ro/servicii/seo-aeo').'"', false);
 
